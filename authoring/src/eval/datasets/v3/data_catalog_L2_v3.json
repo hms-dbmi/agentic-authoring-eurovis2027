@@ -1,0 +1,3856 @@
+[
+  {
+    "name": "H3K27ac-resgen.multivec",
+    "type": "multivec",
+    "id": "EX_DMC-DATA-BASIC-0001",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=UvVPeLHuRDiYA3qwFlm7xQ",
+    "assembly": "hg38",
+    "rowNames": [
+      "GSM2048305",
+      "GSM1375210",
+      "GSM2048292",
+      "GSM2048310"
+    ],
+    "tags": [
+      [
+        "project",
+        "Cistrome"
+      ],
+      [
+        "assay_type",
+        "ChIP-seq"
+      ],
+      [
+        "mark",
+        "H3K27ac"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "multivec"
+      ],
+      [
+        "n_samples",
+        "228"
+      ],
+      [
+        "histone_mark",
+        "H3K27ac"
+      ],
+      [
+        "cell_types",
+        "Lymphoblastoid, Epithelium, Embryonic Stem Cell, Fibroblast, T Lymphocyte"
+      ],
+      [
+        "tissues",
+        "Blood, Embryo, Foreskin, Brain, Mammary Gland"
+      ],
+      [
+        "gse_ids",
+        "GSE50893, GSE16256, GSE17312, GSE47991, GSE29611"
+      ],
+      [
+        "diseases",
+        "Neuroblastoma, Melanoma, Cancer, T-cell Acute Lymphoblastic Leukemia (T-ALL)"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "sample",
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          "GSM2048305",
+          0,
+          8000,
+          0,
+          16000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          24000,
+          16000,
+          32000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          40000,
+          32000,
+          48000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0.000171142578125,
+          56000,
+          48000,
+          64000,
+          0.000171142578125,
+          0.000171142578125
+        ],
+        [
+          "GSM2048305",
+          0.000136962890625,
+          72000,
+          64000,
+          80000,
+          0.000136962890625,
+          0.000136962890625
+        ]
+      ],
+      "stats": {
+        "sample": {
+          "unique": [
+            "GSM2048305",
+            "GSM1375210",
+            "GSM2048292",
+            "GSM2048310"
+          ]
+        },
+        "peak": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8000,
+          "max": 4088000,
+          "mean": 2048000
+        },
+        "start": {
+          "min": 0,
+          "max": 4080000,
+          "mean": 2040000
+        },
+        "end": {
+          "min": 16000,
+          "max": 4096000,
+          "mean": 2056000
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "H3K27ac.multivec",
+    "type": "multivec",
+    "id": "EX_DMC-DATA-CISTROME-0001",
+    "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=cistrome-multivec",
+    "assembly": "hg38",
+    "rowNames": [
+      "GSM2048305",
+      "GSM1375210",
+      "GSM2048292",
+      "GSM2048310"
+    ],
+    "tags": [
+      [
+        "project",
+        "Cistrome"
+      ],
+      [
+        "assay_type",
+        "ChIP-seq & ATAC-seq"
+      ],
+      [
+        "datatype",
+        "multivec"
+      ],
+      [
+        "n_samples",
+        "228"
+      ],
+      [
+        "histone_mark",
+        "H3K27ac"
+      ],
+      [
+        "cell_types",
+        "Lymphoblastoid, Epithelium, Embryonic Stem Cell, Fibroblast, T Lymphocyte"
+      ],
+      [
+        "tissues",
+        "Blood, Embryo, Foreskin, Brain, Mammary Gland"
+      ],
+      [
+        "gse_ids",
+        "GSE50893, GSE16256, GSE17312, GSE47991, GSE29611"
+      ],
+      [
+        "diseases",
+        "Neuroblastoma, Melanoma, Cancer, T-cell Acute Lymphoblastic Leukemia (T-ALL)"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "sample",
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          "GSM2048305",
+          0,
+          8000,
+          0,
+          16000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          24000,
+          16000,
+          32000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          40000,
+          32000,
+          48000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0.000171142578125,
+          56000,
+          48000,
+          64000,
+          0.000171142578125,
+          0.000171142578125
+        ],
+        [
+          "GSM2048305",
+          0.000136962890625,
+          72000,
+          64000,
+          80000,
+          0.000136962890625,
+          0.000136962890625
+        ]
+      ],
+      "stats": {
+        "sample": {
+          "unique": [
+            "GSM2048305",
+            "GSM1375210",
+            "GSM2048292",
+            "GSM2048310"
+          ]
+        },
+        "peak": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8000,
+          "max": 4088000,
+          "mean": 2048000
+        },
+        "start": {
+          "min": 0,
+          "max": 4080000,
+          "mean": 2040000
+        },
+        "end": {
+          "min": 16000,
+          "max": 4096000,
+          "mean": 2056000
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "SNV_test_tumor_normal_with_panel.vcf",
+    "type": "vcf",
+    "id": "EX_DMC-DATA-CANCER-0005",
+    "url": "https://s3.amazonaws.com/gosling-lang.org/data/SV/SNV_test_tumor_normal_with_panel.vcf.gz",
+    "indexURL": "https://s3.amazonaws.com/gosling-lang.org/data/SV/SNV_test_tumor_normal_with_panel.vcf.gz.tbi",
+    "assembly": "hg38",
+    "optionalFields": [
+      [
+        "SUBTYPE",
+        "nominal",
+        "Mutation subtype (e.g. C>A, C>G, C>T, T>A, T>C, T>G)"
+      ],
+      [
+        "DISTPREVLOGE",
+        "quantitative",
+        "Log-transformed distance to previous mutation"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Cancer"
+      ],
+      [
+        "data_type",
+        "SNV"
+      ]
+    ],
+    "fields": [
+      [
+        "POS",
+        "genomic"
+      ],
+      [
+        "ID",
+        "nominal"
+      ],
+      [
+        "REF",
+        "nominal"
+      ],
+      [
+        "ALT",
+        "nominal"
+      ],
+      [
+        "QUAL",
+        "quantitative"
+      ]
+    ],
+    "sampleLength": 5000,
+    "sampleData": {
+      "columns": [
+        "CHROM",
+        "POS",
+        "ALT",
+        "INFO",
+        "REF",
+        "FILTER",
+        "ID",
+        "QUAL",
+        "MUTTYPE",
+        "SUBTYPE",
+        "ORIGINALPOS",
+        "POSEND",
+        "DISTPREV",
+        "DISTPREVLOGE",
+        "ECNT",
+        "FS",
+        "HCNT",
+        "MAX_ED",
+        "MIN_ED",
+        "NLOD",
+        "NLODF",
+        "PV",
+        "PV2",
+        "SOR",
+        "TLOD"
+      ],
+      "rows": [
+        [
+          "chr1",
+          113821,
+          "C",
+          "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[12.93],\"NLODF\":[75.74],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.622],\"TLOD\":[85.22]}",
+          "G",
+          "PASS",
+          null,
+          107.34,
+          "substitution",
+          "C>G",
+          113820,
+          113822,
+          null,
+          null,
+          "1",
+          "0",
+          "1",
+          "",
+          "",
+          "12.93",
+          "75.74",
+          "0",
+          "0",
+          "0.622",
+          "85.22"
+        ],
+        [
+          "chr1",
+          590884,
+          "A",
+          "{\"ECNT\":[2],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[1],\"MIN_ED\":[1],\"NLOD\":[3.31],\"NLODF\":[9.5],\"PV\":[0.0013],\"PV2\":[0.0013],\"SOR\":[0.49],\"TLOD\":[27.59]}",
+          "C",
+          "PASS",
+          null,
+          11.44,
+          "substitution",
+          "C>A",
+          590883,
+          590885,
+          477063,
+          13.075403836620978,
+          "2",
+          "0",
+          "1",
+          "1",
+          "1",
+          "3.31",
+          "9.5",
+          "0.0013",
+          "0.0013",
+          "0.49",
+          "27.59"
+        ],
+        [
+          "chr1",
+          590885,
+          "T",
+          "{\"ECNT\":[2],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[1],\"MIN_ED\":[1],\"NLOD\":[3.31],\"NLODF\":[9.5],\"PV\":[0.0013],\"PV2\":[0.0013],\"SOR\":[0.602],\"TLOD\":[27.59]}",
+          "A",
+          "PASS",
+          null,
+          11.44,
+          "substitution",
+          "T>A",
+          590884,
+          590886,
+          1,
+          0,
+          "2",
+          "0",
+          "1",
+          "1",
+          "1",
+          "3.31",
+          "9.5",
+          "0.0013",
+          "0.0013",
+          "0.602",
+          "27.59"
+        ],
+        [
+          "chr1",
+          611236,
+          "A",
+          "{\"ECNT\":[2],\"FS\":[13.193],\"HCNT\":[12],\"MAX_ED\":[32],\"MIN_ED\":[32],\"NLOD\":[8.12],\"NLODF\":[4.04],\"PV\":[0.0087],\"PV2\":[0.0087],\"SOR\":[3.448],\"TLOD\":[13.65]}",
+          "G",
+          "PASS",
+          null,
+          59,
+          "substitution",
+          "C>T",
+          611235,
+          611237,
+          20351,
+          9.920885329712549,
+          "2",
+          "13.193",
+          "12",
+          "32",
+          "32",
+          "8.12",
+          "4.04",
+          "0.0087",
+          "0.0087",
+          "3.448",
+          "13.65"
+        ],
+        [
+          "chr1",
+          626284,
+          "A",
+          "{\"ECNT\":[1],\"FS\":[7.954],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[6.87],\"NLODF\":[4.99],\"PV\":[0.0043],\"PV2\":[0.0043],\"SOR\":[2.704],\"TLOD\":[14.7]}",
+          "C",
+          "PASS",
+          null,
+          46.71,
+          "substitution",
+          "C>A",
+          626283,
+          626285,
+          15048,
+          9.619000370980867,
+          "1",
+          "7.954",
+          "1",
+          "",
+          "",
+          "6.87",
+          "4.99",
+          "0.0043",
+          "0.0043",
+          "2.704",
+          "14.7"
+        ]
+      ],
+      "stats": {
+        "CHROM": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "POS": {
+          "min": 113821,
+          "max": 12061319,
+          "mean": 5903952.04
+        },
+        "ALT": {
+          "unique": [
+            "C",
+            "A",
+            "T",
+            "G"
+          ]
+        },
+        "INFO": {
+          "unique": [
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[12.93],\"NLODF\":[75.74],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.622],\"TLOD\":[85.22]}",
+            "{\"ECNT\":[2],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[1],\"MIN_ED\":[1],\"NLOD\":[3.31],\"NLODF\":[9.5],\"PV\":[0.0013],\"PV2\":[0.0013],\"SOR\":[0.49],\"TLOD\":[27.59]}",
+            "{\"ECNT\":[2],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[1],\"MIN_ED\":[1],\"NLOD\":[3.31],\"NLODF\":[9.5],\"PV\":[0.0013],\"PV2\":[0.0013],\"SOR\":[0.602],\"TLOD\":[27.59]}",
+            "{\"ECNT\":[2],\"FS\":[13.193],\"HCNT\":[12],\"MAX_ED\":[32],\"MIN_ED\":[32],\"NLOD\":[8.12],\"NLODF\":[4.04],\"PV\":[0.0087],\"PV2\":[0.0087],\"SOR\":[3.448],\"TLOD\":[13.65]}",
+            "{\"ECNT\":[1],\"FS\":[7.954],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[6.87],\"NLODF\":[4.99],\"PV\":[0.0043],\"PV2\":[0.0043],\"SOR\":[2.704],\"TLOD\":[14.7]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[3.61],\"NLODF\":[13.74],\"PV\":[0.0001],\"PV2\":[0.0001],\"SOR\":[0.368],\"TLOD\":[24.2]}",
+            "{\"ECNT\":[2],\"FS\":[0],\"HCNT\":[8],\"MAX_ED\":[5],\"MIN_ED\":[5],\"NLOD\":[10.79],\"NLODF\":[25.32],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.763],\"TLOD\":[106.03]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[9.63],\"NLODF\":[9.16],\"PV\":[0.0001],\"PV2\":[0.0002],\"SOR\":[0.91],\"TLOD\":[35.27]}",
+            "{\"ECNT\":[1],\"FS\":[8.365],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[8.88],\"NLODF\":[98],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.75],\"TLOD\":[100.67]}",
+            "{\"ECNT\":[1],\"FS\":[5.502],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[13.9],\"NLODF\":[155.89],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.302],\"TLOD\":[117.15]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[8.12],\"NLODF\":[11.94],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.678],\"TLOD\":[68.34]}",
+            "{\"ECNT\":[1],\"FS\":[5.703],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[14.7],\"NLODF\":[167.73],\"PV\":[0],\"PV2\":[0],\"SOR\":[1.432],\"TLOD\":[122.67]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[13.43],\"NLODF\":[135.14],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.69],\"TLOD\":[147.53]}",
+            "{\"ECNT\":[1],\"FS\":[0.946],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[8.12],\"NLODF\":[91.61],\"PV\":[0],\"PV2\":[0],\"SOR\":[1.048],\"TLOD\":[135.72]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[13.14],\"NLODF\":[4.24],\"PV\":[0.0094],\"PV2\":[0.0094],\"SOR\":[0.544],\"TLOD\":[13.59]}",
+            "{\"ECNT\":[1],\"FS\":[8.554],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[13.19],\"NLODF\":[146.64],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.825],\"TLOD\":[139.53]}",
+            "{\"ECNT\":[1],\"FS\":[6.415],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[10.44],\"NLODF\":[115.3],\"PV\":[0],\"PV2\":[0],\"SOR\":[1.485],\"TLOD\":[143.42]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[11.73],\"NLODF\":[128.19],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.844],\"TLOD\":[99.4]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[13.49],\"NLODF\":[4.35],\"PV\":[0.0123],\"PV2\":[0.0123],\"SOR\":[0.685],\"TLOD\":[11.7]}",
+            "{\"ECNT\":[1],\"FS\":[0],\"HCNT\":[1],\"MAX_ED\":[null],\"MIN_ED\":[null],\"NLOD\":[10.14],\"NLODF\":[110.09],\"PV\":[0],\"PV2\":[0],\"SOR\":[0.448],\"TLOD\":[151.34]}"
+          ],
+          "totalUnique": 137
+        },
+        "REF": {
+          "unique": [
+            "G",
+            "C",
+            "A",
+            "T"
+          ]
+        },
+        "FILTER": {
+          "unique": [
+            "PASS"
+          ]
+        },
+        "ID": {
+          "unique": [
+            "rs142957729",
+            "rs74049501",
+            "rs76551077"
+          ]
+        },
+        "QUAL": {
+          "min": 3.27,
+          "max": 171.91,
+          "mean": 65.77
+        },
+        "MUTTYPE": {
+          "unique": [
+            "substitution"
+          ]
+        },
+        "SUBTYPE": {
+          "unique": [
+            "C>G",
+            "C>A",
+            "T>A",
+            "C>T",
+            "T>G",
+            "T>C"
+          ]
+        },
+        "ORIGINALPOS": {
+          "min": 113820,
+          "max": 12061318,
+          "mean": 5903951.04
+        },
+        "POSEND": {
+          "min": 113822,
+          "max": 12061320,
+          "mean": 5903953.04
+        },
+        "DISTPREV": {
+          "min": 1,
+          "max": 559340,
+          "mean": 87849.25
+        },
+        "DISTPREVLOGE": {
+          "min": 0,
+          "max": 13.234512796221281,
+          "mean": 10.01
+        },
+        "ECNT": {
+          "min": 1,
+          "max": 11,
+          "mean": 1.49
+        },
+        "FS": {
+          "min": 0,
+          "max": 13.193,
+          "mean": 2.21
+        },
+        "HCNT": {
+          "min": 1,
+          "max": 12,
+          "mean": 1.33
+        },
+        "MAX_ED": {
+          "min": 1,
+          "max": 64,
+          "mean": 18.05
+        },
+        "MIN_ED": {
+          "min": 1,
+          "max": 32,
+          "mean": 4.57
+        },
+        "NLOD": {
+          "min": 2.41,
+          "max": 61.41,
+          "mean": 10.57
+        },
+        "NLODF": {
+          "min": 1.54,
+          "max": 216.08,
+          "mean": 45.85
+        },
+        "PV": {
+          "min": 0,
+          "max": 0.3814,
+          "mean": 0.03
+        },
+        "PV2": {
+          "min": 0,
+          "max": 0.319,
+          "mean": 0.03
+        },
+        "SOR": {
+          "min": 0.162,
+          "max": 3.448,
+          "mean": 0.92
+        },
+        "TLOD": {
+          "min": 6.35,
+          "max": 204.64,
+          "mean": 65.6
+        }
+      }
+    }
+  },
+  {
+    "name": "UCSC.HG38.Human.CytoBandIdeogram.csv",
+    "type": "csv",
+    "id": "EX_DMC-DATA-CYTOBAND-0002",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/UCSC.HG38.Human.CytoBandIdeogram.csv",
+    "assembly": "hg38",
+    "header": true,
+    "fields": [
+      [
+        "Chromosome",
+        "chromosome"
+      ],
+      [
+        "chromStart",
+        "genomic"
+      ],
+      [
+        "chromEnd",
+        "genomic"
+      ],
+      [
+        "Name",
+        "nominal"
+      ],
+      [
+        "Stain",
+        "nominal"
+      ]
+    ],
+    "chrToGenomicFields": {
+      "Chromosome": [
+        "chromStart",
+        "chromEnd"
+      ]
+    },
+    "tags": [
+      [
+        "project",
+        "Cytoband"
+      ],
+      [
+        "data_type",
+        "Cytoband"
+      ],
+      [
+        "stain_types",
+        "gneg, gpos25, gpos50, gpos75, gpos100, acen, gvar, stalk"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "Chromosome",
+        "chromStart",
+        "chromEnd",
+        "Name",
+        "Stain"
+      ],
+      "rows": [
+        [
+          "chr1",
+          "2300000",
+          "5300000",
+          "p36.32",
+          "gpos25"
+        ],
+        [
+          "chr1",
+          "5300000",
+          "7100000",
+          "p36.31",
+          "gneg"
+        ],
+        [
+          "chr1",
+          "7100000",
+          "9100000",
+          "p36.23",
+          "gpos25"
+        ],
+        [
+          "chr1",
+          "9100000",
+          "12500000",
+          "p36.22",
+          "gneg"
+        ],
+        [
+          "chr2",
+          "4400000",
+          "6900000",
+          "p25.2",
+          "gpos50"
+        ]
+      ],
+      "stats": {
+        "Chromosome": {
+          "unique": [
+            "chr1",
+            "chr2",
+            "chr3",
+            "chr4",
+            "chr5",
+            "chr6",
+            "chr7",
+            "chr8",
+            "chr9",
+            "chr10",
+            "chr11",
+            "chr12",
+            "chr13",
+            "chr14",
+            "chr15",
+            "chr16",
+            "chr17",
+            "chr18",
+            "chr19",
+            "chr20"
+          ],
+          "totalUnique": 24
+        },
+        "chromStart": {
+          "min": 300000,
+          "max": 12000000,
+          "mean": 6730985.92
+        },
+        "chromEnd": {
+          "min": 600000,
+          "max": 17900000,
+          "mean": 10370422.54
+        },
+        "Name": {
+          "unique": [
+            "p36.32",
+            "p36.31",
+            "p36.23",
+            "p36.22",
+            "p25.2",
+            "p25.1",
+            "p24.3",
+            "p26.2",
+            "p26.1",
+            "p25.3",
+            "p16.2",
+            "p16.1",
+            "p15.33",
+            "p15.32",
+            "p15.31",
+            "p15.2",
+            "p24.2",
+            "p24.1",
+            "p22.2",
+            "p22.1"
+          ],
+          "totalUnique": 47
+        },
+        "Stain": {
+          "unique": [
+            "gpos25",
+            "gneg",
+            "gpos50",
+            "gpos75",
+            "gpos100",
+            "stalk",
+            "gvar",
+            "acen"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "alignment_viewer_p53.conservation.csv",
+    "type": "csv",
+    "id": "EX_DMC-DATA-ALIGNMENT-0002",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/alignment_viewer_p53.conservation.csv",
+    "assembly": "unknown",
+    "separator": ",",
+    "header": true,
+    "fields": [
+      [
+        "pos",
+        "genomic"
+      ],
+      [
+        "conservation",
+        "quantitative"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Alignment Viewer"
+      ],
+      [
+        "data_type",
+        "Conservation"
+      ],
+      [
+        "gene",
+        "TP53"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "pos",
+        "start",
+        "end",
+        "conservation"
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "2",
+          "31"
+        ],
+        [
+          "2",
+          "2",
+          "3",
+          "24"
+        ],
+        [
+          "3",
+          "3",
+          "4",
+          "24"
+        ],
+        [
+          "4",
+          "4",
+          "5",
+          "11"
+        ],
+        [
+          "5",
+          "5",
+          "6",
+          "20"
+        ]
+      ],
+      "stats": {
+        "pos": {
+          "min": 1,
+          "max": 396,
+          "mean": 198.5
+        },
+        "start": {
+          "min": 1,
+          "max": 396,
+          "mean": 198.5
+        },
+        "end": {
+          "min": 2,
+          "max": 397,
+          "mean": 199.5
+        },
+        "conservation": {
+          "min": 2,
+          "max": 31,
+          "mean": 9.53
+        }
+      }
+    }
+  },
+  {
+    "name": "alignment_viewer_p53.fasta.csv",
+    "type": "csv",
+    "id": "EX_DMC-DATA-ALIGNMENT-0001",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/alignment_viewer_p53.fasta.csv",
+    "assembly": "unknown",
+    "separator": ",",
+    "header": true,
+    "fields": [
+      [
+        "pos",
+        "genomic"
+      ],
+      [
+        "base",
+        "nominal"
+      ],
+      [
+        "name",
+        "nominal"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Alignment Viewer"
+      ],
+      [
+        "data_type",
+        "Multiple Sequence Alignment"
+      ],
+      [
+        "gene",
+        "TP53"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "name",
+        "pos",
+        "start",
+        "end",
+        "base"
+      ],
+      "rows": [
+        [
+          "Q9W678",
+          "1",
+          "1",
+          "2",
+          "M"
+        ],
+        [
+          "Q9W678",
+          "2",
+          "2",
+          "3",
+          "A"
+        ],
+        [
+          "Q9W678",
+          "3",
+          "3",
+          "4",
+          "E"
+        ],
+        [
+          "Q9W678",
+          "4",
+          "4",
+          "5",
+          "S"
+        ],
+        [
+          "Q9W678",
+          "5",
+          "5",
+          "6",
+          "Q"
+        ]
+      ],
+      "stats": {
+        "name": {
+          "unique": [
+            "Q9W678",
+            "Q29537",
+            "P67938",
+            "P67939",
+            "P10360",
+            "Q9WUR6",
+            "P13481",
+            "O09185",
+            "P79734",
+            "Q8SPZ3",
+            "Q29480",
+            "P41685",
+            "P79892",
+            "P04637",
+            "O93379",
+            "P56423",
+            "P61260",
+            "P56424",
+            "O36006",
+            "Q00366"
+          ],
+          "totalUnique": 34
+        },
+        "pos": {
+          "min": 1,
+          "max": 396,
+          "mean": 187.81
+        },
+        "start": {
+          "min": 1,
+          "max": 396,
+          "mean": 187.81
+        },
+        "end": {
+          "min": 2,
+          "max": 397,
+          "mean": 188.81
+        },
+        "base": {
+          "unique": [
+            "M",
+            "A",
+            "E",
+            "S",
+            "Q",
+            "F",
+            "L",
+            "W",
+            "R",
+            "N",
+            "I",
+            "T",
+            "G",
+            "C",
+            "D",
+            "Y",
+            "P",
+            "V",
+            "H",
+            "K"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "alignment_viewer_p53.gap.csv",
+    "type": "csv",
+    "id": "EX_DMC-DATA-ALIGNMENT-0003",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/alignment_viewer_p53.gap.csv",
+    "assembly": "unknown",
+    "separator": ",",
+    "header": true,
+    "fields": [
+      [
+        "pos",
+        "genomic"
+      ],
+      [
+        "gap",
+        "quantitative"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Alignment Viewer"
+      ],
+      [
+        "data_type",
+        "Gap"
+      ],
+      [
+        "gene",
+        "TP53"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "pos",
+        "start",
+        "end",
+        "gap"
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "2",
+          "0"
+        ],
+        [
+          "2",
+          "2",
+          "3",
+          "0"
+        ],
+        [
+          "3",
+          "3",
+          "4",
+          "0"
+        ],
+        [
+          "4",
+          "4",
+          "5",
+          "0"
+        ],
+        [
+          "5",
+          "5",
+          "6",
+          "0"
+        ]
+      ],
+      "stats": {
+        "pos": {
+          "min": 1,
+          "max": 396,
+          "mean": 198.5
+        },
+        "start": {
+          "min": 1,
+          "max": 396,
+          "mean": 198.5
+        },
+        "end": {
+          "min": 2,
+          "max": 397,
+          "mean": 199.5
+        },
+        "gap": {
+          "min": 0,
+          "max": 32,
+          "mean": 2.17
+        }
+      }
+    }
+  },
+  {
+    "name": "chr1_CDS_BED12+1.bed.gz",
+    "type": "bed",
+    "id": "EX_DMC-DATA-BED-0002",
+    "url": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED12%2B1.bed.gz",
+    "indexURL": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED12%2B1.bed.gz.tbi",
+    "assembly": "hg38",
+    "optionalFields": [],
+    "tags": [
+      [
+        "project",
+        "BED Demo"
+      ],
+      [
+        "data_type",
+        "CDS BED12+1"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "chrom",
+        "chromStart",
+        "chromEnd",
+        "name",
+        "score",
+        "strand",
+        "thickStart",
+        "thickEnd",
+        "itemRgb",
+        "blockCount",
+        "blockSizes",
+        "blockStarts"
+      ],
+      "rows": [
+        [
+          "chr1",
+          925942,
+          944154,
+          "ENST00000616125.5",
+          0,
+          1,
+          925942,
+          944154,
+          "\"0,0,0\"",
+          11,
+          [
+            null,
+            182,
+            51,
+            125,
+            90,
+            141,
+            79,
+            500,
+            125,
+            111,
+            246,
+            null
+          ],
+          [
+            null,
+            4213,
+            5097,
+            9830,
+            13098,
+            13330,
+            16468,
+            16617,
+            17311,
+            17756,
+            17966,
+            null
+          ]
+        ],
+        [
+          "chr1",
+          3812086,
+          3857212,
+          "ENST00000378230.8",
+          0,
+          -1,
+          3815402,
+          3852408,
+          "\"0,0,0\"",
+          22,
+          [
+            null,
+            91,
+            68,
+            139,
+            109,
+            67,
+            37,
+            108,
+            207,
+            177,
+            174,
+            168,
+            198,
+            228,
+            156,
+            169,
+            77,
+            63,
+            139,
+            174,
+            127,
+            323,
+            null
+          ],
+          [
+            null,
+            4194,
+            11088,
+            11338,
+            13672,
+            14284,
+            14622,
+            17180,
+            17705,
+            18960,
+            21776,
+            22839,
+            24409,
+            25206,
+            26878,
+            27522,
+            32821,
+            33203,
+            35389,
+            36522,
+            40209,
+            44803,
+            null
+          ]
+        ],
+        [
+          "chr1",
+          1402182,
+          1406999,
+          "ENST00000492508.1",
+          0,
+          -1,
+          1402569,
+          1406999,
+          "\"0,0,0\"",
+          3,
+          [
+            null,
+            78,
+            90,
+            null
+          ],
+          [
+            null,
+            3627,
+            4727,
+            null
+          ]
+        ],
+        [
+          "chr1",
+          9651731,
+          9728907,
+          "ENST00000481137.2",
+          0,
+          1,
+          9710456,
+          9716583,
+          "\"0,0,0\"",
+          24,
+          [
+            null,
+            105,
+            173,
+            229,
+            393,
+            180,
+            150,
+            90,
+            222,
+            97,
+            131,
+            51,
+            165,
+            122,
+            144,
+            100,
+            179,
+            113,
+            79,
+            168,
+            124,
+            146,
+            133,
+            1998,
+            null
+          ],
+          [
+            null,
+            39736,
+            58693,
+            63810,
+            64118,
+            64709,
+            65228,
+            65806,
+            66963,
+            68190,
+            68381,
+            68880,
+            69014,
+            69396,
+            69713,
+            70030,
+            70244,
+            70513,
+            70797,
+            71394,
+            72238,
+            72545,
+            73073,
+            75178,
+            null
+          ]
+        ],
+        [
+          "chr1",
+          10230764,
+          10306758,
+          "ENST00000377083.5",
+          0,
+          1,
+          10232329,
+          10304648,
+          "\"0,0,0\"",
+          21,
+          [
+            null,
+            185,
+            77,
+            180,
+            66,
+            179,
+            112,
+            78,
+            66,
+            76,
+            79,
+            143,
+            134,
+            80,
+            76,
+            80,
+            107,
+            84,
+            181,
+            73,
+            3595,
+            null
+          ],
+          [
+            null,
+            1486,
+            25483,
+            27729,
+            31141,
+            36616,
+            37388,
+            40738,
+            41477,
+            44664,
+            45557,
+            47222,
+            51636,
+            60318,
+            61283,
+            64322,
+            64896,
+            65818,
+            66133,
+            66410,
+            72399,
+            null
+          ]
+        ]
+      ],
+      "stats": {
+        "chrom": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "chromStart": {
+          "min": 12010,
+          "max": 12063470,
+          "mean": 5012001.72
+        },
+        "chromEnd": {
+          "min": 13671,
+          "max": 12144206,
+          "mean": 5034926.16
+        },
+        "name": {
+          "unique": [
+            "ENST00000616125.5",
+            "ENST00000378230.8",
+            "ENST00000492508.1",
+            "ENST00000481137.2",
+            "ENST00000377083.5",
+            "ENST00000378486.8",
+            "ENST00000640892.1",
+            "ENST00000703706.1",
+            "ENST00000472414.2",
+            "ENST00000420522.1",
+            "ENST00000344843.12",
+            "ENST00000377414.7",
+            "ENST00000473600.1",
+            "ENST00000641006.1",
+            "ENST00000671208.1",
+            "ENST00000378598.4",
+            "ENST00000441245.5",
+            "ENST00000408156.1",
+            "ENST00000471765.1",
+            "ENST00000537325.6"
+          ],
+          "totalUnique": 500
+        },
+        "score": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "strand": {
+          "min": -1,
+          "max": 1,
+          "mean": -0.04
+        },
+        "thickStart": {
+          "min": 12010,
+          "max": 12104444,
+          "mean": 5014249.98
+        },
+        "thickEnd": {
+          "min": 12010,
+          "max": 12142532,
+          "mean": 5026461.11
+        },
+        "itemRgb": {
+          "unique": [
+            "\"0,0,0\""
+          ]
+        },
+        "blockCount": {
+          "min": 1,
+          "max": 57,
+          "mean": 7
+        },
+        "blockSizes": {
+          "unique": [
+            ",182,51,125,90,141,79,500,125,111,246,",
+            ",91,68,139,109,67,37,108,207,177,174,168,198,228,156,169,77,63,139,174,127,323,",
+            ",78,90,",
+            ",105,173,229,393,180,150,90,222,97,131,51,165,122,144,100,179,113,79,168,124,146,133,1998,",
+            ",185,77,180,66,179,112,78,66,76,79,143,134,80,76,80,107,84,181,73,3595,",
+            ",147,244,130,171,94,204,121,172,108,144,93,83,98,183,108,125,85,147,80,298,1611,",
+            ",156,172,310,",
+            ",116,217,202,67,163,64,107,39,103,49,146,81,",
+            ",130,143,58,70,156,112,938,74,123,129,102,74,130,94,",
+            ",123,298,96,83,",
+            ",78,111,163,",
+            ",125,161,99,101,",
+            ",96,235,94,304,",
+            ",",
+            ",1461,",
+            ",42,214,",
+            ",105,119,",
+            ",196,109,378,",
+            ",205,52,64,84,538,",
+            ",113,102,60,628,"
+          ],
+          "totalUnique": 452
+        },
+        "blockStarts": {
+          "unique": [
+            ",4213,5097,9830,13098,13330,16468,16617,17311,17756,17966,",
+            ",4194,11088,11338,13672,14284,14622,17180,17705,18960,21776,22839,24409,25206,26878,27522,32821,33203,35389,36522,40209,44803,",
+            ",3627,4727,",
+            ",39736,58693,63810,64118,64709,65228,65806,66963,68190,68381,68880,69014,69396,69713,70030,70244,70513,70797,71394,72238,72545,73073,75178,",
+            ",1486,25483,27729,31141,36616,37388,40738,41477,44664,45557,47222,51636,60318,61283,64322,64896,65818,66133,66410,72399,",
+            ",2187,3445,3894,8159,10618,10884,11309,12918,13471,14903,18567,19199,20318,20539,21213,22234,22455,22795,23352,25823,27633,",
+            ",2216,2696,3088,",
+            ",1493,3224,4566,7416,18590,20646,29927,32008,39568,53361,67323,104991,",
+            ",1933,3014,3263,4111,5718,10374,10857,17345,18645,19727,33525,44210,46724,67545,",
+            ",922,10729,11535,11791,",
+            ",3900,5000,5222,",
+            ",7530,17368,18072,29424,",
+            ",361,3212,4331,4850,",
+            ",",
+            ",5034,",
+            ",1048,1200,",
+            ",1749,18096,",
+            ",903,2565,6913,",
+            ",295,945,1594,2161,2614,",
+            ",1015,3576,7597,9146,"
+          ],
+          "totalUnique": 450
+        }
+      }
+    }
+  },
+  {
+    "name": "chr1_CDS_BED12.bed.gz",
+    "type": "bed",
+    "id": "EX_DMC-DATA-BED-0001",
+    "url": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED12.bed.gz",
+    "indexURL": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED12.bed.gz.tbi",
+    "assembly": "hg38",
+    "optionalFields": [],
+    "tags": [
+      [
+        "project",
+        "BED Demo"
+      ],
+      [
+        "data_type",
+        "CDS BED12"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "chrom",
+        "chromStart",
+        "chromEnd",
+        "name",
+        "score",
+        "strand",
+        "thickStart",
+        "thickEnd",
+        "itemRgb",
+        "blockCount",
+        "blockSizes",
+        "blockStarts"
+      ],
+      "rows": [
+        [
+          "chr1",
+          11022548,
+          11024274,
+          "ENST00000621573.1",
+          0,
+          0,
+          11022548,
+          11022655,
+          "0,0,0",
+          2,
+          [
+            782,
+            210
+          ],
+          [
+            0,
+            1516
+          ]
+        ],
+        [
+          "chr1",
+          9718850,
+          9720546,
+          "ENST00000698787.1",
+          0,
+          0,
+          9718850,
+          9718850,
+          "0,0,0",
+          3,
+          [
+            66,
+            97,
+            434
+          ],
+          [
+            0,
+            1071,
+            1262
+          ]
+        ],
+        [
+          "chr1",
+          6625225,
+          6633122,
+          "ENST00000487819.5",
+          0,
+          0,
+          6625225,
+          6630320,
+          "0,0,0",
+          6,
+          [
+            68,
+            193,
+            82,
+            66,
+            105,
+            326
+          ],
+          [
+            0,
+            3274,
+            4418,
+            5063,
+            7166,
+            7571
+          ]
+        ],
+        [
+          "chr1",
+          2497782,
+          2505529,
+          "ENST00000473964.5",
+          0,
+          0,
+          2497782,
+          2497782,
+          "0,0,0",
+          4,
+          [
+            866,
+            85,
+            147,
+            5888
+          ],
+          [
+            0,
+            962,
+            1302,
+            1859
+          ]
+        ],
+        [
+          "chr1",
+          6521347,
+          6554514,
+          "ENST00000377705.6",
+          0,
+          0,
+          6525854,
+          6554503,
+          "0,0,0",
+          12,
+          [
+            4657,
+            134,
+            178,
+            112,
+            298,
+            162,
+            98,
+            97,
+            136,
+            128,
+            220,
+            407
+          ],
+          [
+            0,
+            5349,
+            7647,
+            10621,
+            11116,
+            11933,
+            20483,
+            23479,
+            23698,
+            28224,
+            29049,
+            32760
+          ]
+        ]
+      ],
+      "stats": {
+        "chrom": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "chromStart": {
+          "min": 14404,
+          "max": 12063303,
+          "mean": 5006296.88
+        },
+        "chromEnd": {
+          "min": 17437,
+          "max": 12144208,
+          "mean": 5031087.85
+        },
+        "name": {
+          "unique": [
+            "ENST00000621573.1",
+            "ENST00000698787.1",
+            "ENST00000487819.5",
+            "ENST00000473964.5",
+            "ENST00000377705.6",
+            "ENST00000378529.7",
+            "ENST00000602477.1",
+            "ENST00000662815.1",
+            "ENST00000378598.4",
+            "ENST00000648526.1",
+            "ENST00000310991.8",
+            "ENST00000435243.2",
+            "ENST00000341991.7",
+            "ENST00000689025.1",
+            "ENST00000650293.1",
+            "ENST00000450390.6",
+            "ENST00000471853.1",
+            "ENST00000377205.6",
+            "ENST00000481933.1",
+            "ENST00000464985.5"
+          ],
+          "totalUnique": 500
+        },
+        "score": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "strand": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "thickStart": {
+          "min": 14404,
+          "max": 12063599,
+          "mean": 5009040.4
+        },
+        "thickEnd": {
+          "min": 14404,
+          "max": 12142532,
+          "mean": 5022488.01
+        },
+        "itemRgb": {
+          "unique": [
+            "0,0,0"
+          ]
+        },
+        "blockCount": {
+          "min": 1,
+          "max": 58,
+          "mean": 7.01
+        },
+        "blockSizes": {
+          "unique": [
+            "782,210",
+            "66,97,434",
+            "68,193,82,66,105,326",
+            "866,85,147,5888",
+            "4657,134,178,112,298,162,98,97,136,128,220,407",
+            "290,167,124,111,97,88,91,111,99,72,250",
+            "175,637,118,270,4390",
+            "563,121,1227,3736",
+            "227,42,214",
+            "32,178,291,155,108,130,299",
+            "572,179,42,44,98",
+            "565",
+            "1829,83,158,100,155,103,86,106,130,84,219,45",
+            "1517,130,143,58,70,156,112,86,1277",
+            "311,279,804,136,176,407,81,66",
+            "1579,81,139,103,41,193,131,188",
+            "197,290",
+            "41,171,184,140,3198",
+            "1455,884",
+            "124,161,99,91,129,72"
+          ],
+          "totalUnique": 499
+        },
+        "blockStarts": {
+          "unique": [
+            "0,1516",
+            "0,1071,1262",
+            "0,3274,4418,5063,7166,7571",
+            "0,962,1302,1859",
+            "0,5349,7647,10621,11116,11933,20483,23479,23698,28224,29049,32760",
+            "0,2257,3417,17306,19286,29803,30632,32244,33064,34750,36283",
+            "0,5081,7122,22215,23665",
+            "0,923,1130,2869",
+            "0,1048,1200",
+            "0,1415,2712,4722,7293,7550,10096",
+            "0,662,1302,1454,1591",
+            "0",
+            "0,2335,2819,3052,3312,4142,5026,5271,5949,10720,13996,27514",
+            "0,1933,3014,3263,4111,5718,10374,10857,11605",
+            "0,552,970,2423,2659,4391,6310,8330",
+            "0,2136,3083,3299,9437,12189,13953,19757",
+            "0,1630",
+            "0,28543,32117,37556,38826",
+            "0,3110",
+            "0,9837,10541,21893,37403,40761"
+          ],
+          "totalUnique": 465
+        }
+      }
+    }
+  },
+  {
+    "name": "chr1_CDS_BED6.bed.gz",
+    "type": "bed",
+    "id": "EX_DMC-DATA-BED-0003",
+    "url": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED6.bed.gz",
+    "indexURL": "https://s3.amazonaws.com/gosling-lang.org/data/bed/chr1_CDS_BED6.bed.gz.tbi",
+    "assembly": "hg38",
+    "optionalFields": [],
+    "tags": [
+      [
+        "project",
+        "BED Demo"
+      ],
+      [
+        "data_type",
+        "CDS BED6"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "chrom",
+        "chromStart",
+        "chromEnd",
+        "name",
+        "score",
+        "strand"
+      ],
+      "rows": [
+        [
+          "chr1",
+          4730211,
+          4733746,
+          "ENST00000658045.1",
+          0,
+          -1
+        ],
+        [
+          "chr1",
+          9710198,
+          9727233,
+          "ENST00000361110.6",
+          0,
+          1
+        ],
+        [
+          "chr1",
+          11152350,
+          11152453,
+          "ENST00000517277.1",
+          0,
+          1
+        ],
+        [
+          "chr1",
+          2321253,
+          2391555,
+          "ENST00000378531.8",
+          0,
+          -1
+        ],
+        [
+          "chr1",
+          1641772,
+          1658973,
+          "ENST00000341028.8",
+          0,
+          -1
+        ]
+      ],
+      "stats": {
+        "chrom": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "chromStart": {
+          "min": 17369,
+          "max": 12029158,
+          "mean": 5009330.56
+        },
+        "chromEnd": {
+          "min": 17437,
+          "max": 12029223,
+          "mean": 5030934.72
+        },
+        "name": {
+          "unique": [
+            "ENST00000658045.1",
+            "ENST00000361110.6",
+            "ENST00000517277.1",
+            "ENST00000378531.8",
+            "ENST00000341028.8",
+            "ENST00000503294.5",
+            "ENST00000478423.6",
+            "ENST00000473343.5",
+            "ENST00000576232.2",
+            "ENST00000609009.6",
+            "ENST00000445600.1",
+            "ENST00000461465.5",
+            "ENST00000478938.1",
+            "ENST00000475435.5",
+            "ENST00000422725.4",
+            "ENST00000618779.5",
+            "ENST00000356607.9",
+            "ENST00000376664.11",
+            "ENST00000622108.1",
+            "ENST00000484859.1"
+          ],
+          "totalUnique": 500
+        },
+        "score": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "strand": {
+          "min": -1,
+          "max": 1,
+          "mean": -0.05
+        }
+      }
+    }
+  },
+  {
+    "name": "circos-segdup-edited.txt",
+    "type": "csv",
+    "id": "EX_DMC-DATA-BASICLINK-0001",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/circos-segdup-edited.txt",
+    "assembly": "hg38",
+    "separator": ",",
+    "header": true,
+    "fields": [
+      [
+        "c1",
+        "chromosome"
+      ],
+      [
+        "s1",
+        "genomic"
+      ],
+      [
+        "e1",
+        "genomic"
+      ],
+      [
+        "c2",
+        "chromosome"
+      ],
+      [
+        "s2",
+        "genomic"
+      ],
+      [
+        "e2",
+        "genomic"
+      ]
+    ],
+    "chrToGenomicFields": {
+      "c1": [
+        "s1",
+        "e1"
+      ],
+      "c2": [
+        "s2",
+        "e2"
+      ]
+    },
+    "tags": [
+      [
+        "data_type",
+        "Segmental Duplications"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "c1",
+        "s1",
+        "e1",
+        "c2",
+        "s2",
+        "e2"
+      ],
+      "rows": [
+        [
+          "1",
+          "486",
+          "76975",
+          "15",
+          "100263879",
+          "100338121"
+        ],
+        [
+          "1",
+          "342608",
+          "393885",
+          "15",
+          "100218755",
+          "100268630"
+        ],
+        [
+          "1",
+          "576306",
+          "626811",
+          "15",
+          "100218755",
+          "100268630"
+        ],
+        [
+          "10",
+          "8595468",
+          "8597177",
+          "11",
+          "118978581",
+          "118980303"
+        ],
+        [
+          "11",
+          "50001",
+          "92822",
+          "15",
+          "100218755",
+          "100262921"
+        ]
+      ],
+      "stats": {
+        "c1": {
+          "min": 1,
+          "max": 12,
+          "mean": 6.71
+        },
+        "s1": {
+          "min": 486,
+          "max": 8595468,
+          "mean": 1935523.14
+        },
+        "e1": {
+          "min": 24322,
+          "max": 8597177,
+          "mean": 1968466.57
+        },
+        "c2": {
+          "min": 11,
+          "max": 15,
+          "mean": 14.29
+        },
+        "s2": {
+          "min": 100017034,
+          "max": 118978581,
+          "mean": 102889102.14
+        },
+        "e2": {
+          "min": 100018176,
+          "max": 118980303,
+          "mean": 102921632.57
+        }
+      }
+    }
+  },
+  {
+    "name": "clinvar_20200824_hg38.beddb",
+    "type": "beddb",
+    "id": "EX_DMC-DATA-CLINVAR-0001",
+    "url": "https://cgap-higlass.com/api/v1/tileset_info/?d=clinvar_20200824_hg38",
+    "assembly": "hg38",
+    "optionalFields": [],
+    "tags": [
+      [
+        "project",
+        "ClinVar"
+      ],
+      [
+        "version",
+        "2020-08-24"
+      ],
+      [
+        "data_type",
+        "ClinVar"
+      ],
+      [
+        "datatype",
+        "bedlike"
+      ]
+    ],
+    "genomicFields": [
+      {
+        "index": 1,
+        "name": "start"
+      },
+      {
+        "index": 2,
+        "name": "end"
+      }
+    ],
+    "valueFields": [
+      {
+        "index": 7,
+        "name": "significance",
+        "type": "nominal"
+      }
+    ],
+    "sampleData": {
+      "columns": [
+        "gosling-data-row-uid",
+        "start",
+        "end",
+        "significance",
+        "type"
+      ],
+      "rows": [
+        [
+          "0",
+          1022188,
+          1022189,
+          "Benign",
+          "gene"
+        ],
+        [
+          "1",
+          1041174,
+          1041175,
+          "Benign",
+          "gene"
+        ],
+        [
+          "2",
+          1043594,
+          1043595,
+          "Benign/Likely_benign",
+          "gene"
+        ],
+        [
+          "3",
+          1045244,
+          1045245,
+          "Uncertain_significance",
+          "gene"
+        ],
+        [
+          "4",
+          1045393,
+          1045394,
+          "Benign",
+          "gene"
+        ]
+      ],
+      "stats": {
+        "gosling-data-row-uid": {
+          "min": 0,
+          "max": 185,
+          "mean": 92.5
+        },
+        "start": {
+          "min": 1022188,
+          "max": 16148506,
+          "mean": 7485351.93
+        },
+        "end": {
+          "min": 1022189,
+          "max": 16148507,
+          "mean": 7485352.93
+        },
+        "significance": {
+          "unique": [
+            "Benign",
+            "Benign/Likely_benign",
+            "Uncertain_significance",
+            "Likely_benign",
+            "Pathogenic",
+            "Pathogenic/Likely_pathogenic",
+            "Likely_pathogenic"
+          ]
+        },
+        "type": {
+          "unique": [
+            "gene"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "example_higlass.bam",
+    "type": "bam",
+    "id": "EX_DMC-DATA-BAM-0001",
+    "url": "https://s3.amazonaws.com/gosling-lang.org/data/example_higlass.bam",
+    "indexURL": "https://s3.amazonaws.com/gosling-lang.org/data/example_higlass.bam.bai",
+    "assembly": "hg19",
+    "tags": [
+      [
+        "project",
+        "Pileup"
+      ],
+      [
+        "data_type",
+        "BAM"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "id",
+        "name",
+        "start",
+        "end",
+        "md",
+        "chrName",
+        "chrOffset",
+        "cigar",
+        "mapq",
+        "strand"
+      ],
+      "rows": [
+        [
+          "203390774",
+          "SRR4435251::::1369125",
+          134901,
+          135001,
+          "100",
+          "chr1",
+          0,
+          "100M",
+          "40",
+          "+"
+        ],
+        [
+          "203391048",
+          "SRR4435251::::455820758",
+          134902,
+          135002,
+          "100",
+          "chr1",
+          0,
+          "100M",
+          "0",
+          "+"
+        ],
+        [
+          "203391324",
+          "SRR4435251::::455820730",
+          134902,
+          135002,
+          "100",
+          "chr1",
+          0,
+          "100M",
+          "0",
+          "-"
+        ],
+        [
+          "203391600",
+          "SRR4435251::::1369186",
+          134903,
+          135003,
+          "100",
+          "chr1",
+          0,
+          "100M",
+          "21",
+          "+"
+        ],
+        [
+          "203391874",
+          "SRR4435251::::1369090",
+          134905,
+          135005,
+          "100",
+          "chr1",
+          0,
+          "100M",
+          "19",
+          "+"
+        ]
+      ],
+      "stats": {
+        "id": {
+          "min": 203390774,
+          "max": 203417955,
+          "mean": 203404358.68
+        },
+        "name": {
+          "unique": [
+            "SRR4435251::::1369125",
+            "SRR4435251::::455820758",
+            "SRR4435251::::455820730",
+            "SRR4435251::::1369186",
+            "SRR4435251::::1369090",
+            "SRR4435251::::1369094",
+            "SRR4435251::::1369126",
+            "SRR4435251::::1369160",
+            "SRR4435251::::1369177",
+            "SRR4435251::::1369129",
+            "SRR4435251::::1369066",
+            "SRR4435251::::1369167",
+            "SRR4435251::::1369181",
+            "SRR4435251::::1369199",
+            "SRR4435251::::1369119",
+            "SRR4435251::::1369067",
+            "SRR4435251::::1369165",
+            "SRR4435251::::1369169",
+            "SRR4435251::::1369182",
+            "SRR4435251::::1369146"
+          ],
+          "totalUnique": 98
+        },
+        "start": {
+          "min": 134901,
+          "max": 135035,
+          "mean": 134965.2
+        },
+        "end": {
+          "min": 135001,
+          "max": 135135,
+          "mean": 135065.16
+        },
+        "md": {
+          "unique": [
+            "100",
+            "94C5",
+            "35T64",
+            "74C12C5C3A2",
+            "2G61G35",
+            "98C1",
+            "0T99",
+            "17G21T60",
+            "46A53",
+            "5A39G50",
+            "39A60"
+          ]
+        },
+        "chrName": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "chrOffset": {
+          "min": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "cigar": {
+          "unique": [
+            "100M",
+            "4S96M"
+          ]
+        },
+        "mapq": {
+          "min": 0,
+          "max": 42,
+          "mean": 22.32
+        },
+        "strand": {
+          "unique": [
+            "+",
+            "-"
+          ]
+        }
+      }
+    },
+    "fields": [
+      [
+        "id",
+        "nominal"
+      ],
+      [
+        "name",
+        "nominal"
+      ],
+      [
+        "start",
+        "genomic"
+      ],
+      [
+        "end",
+        "genomic"
+      ],
+      [
+        "md",
+        "nominal"
+      ],
+      [
+        "chrName",
+        "chromosome"
+      ],
+      [
+        "chrOffset",
+        "quantitative"
+      ],
+      [
+        "cigar",
+        "nominal"
+      ],
+      [
+        "mapq",
+        "quantitative"
+      ],
+      [
+        "strand",
+        "nominal"
+      ],
+      [
+        "substitutions",
+        "nominal"
+      ],
+      [
+        "mateIds",
+        "nominal"
+      ],
+      [
+        "foundMate",
+        "nominal"
+      ],
+      [
+        "insertSize",
+        "quantitative"
+      ],
+      [
+        "largeInsertSize",
+        "nominal"
+      ],
+      [
+        "svType",
+        "nominal"
+      ],
+      [
+        "numMates",
+        "quantitative"
+      ],
+      [
+        "pileup-row",
+        "quantitative"
+      ],
+      [
+        "pos",
+        "quantitative"
+      ],
+      [
+        "length",
+        "quantitative"
+      ],
+      [
+        "type",
+        "nominal"
+      ],
+      [
+        "pos_start",
+        "genomic"
+      ],
+      [
+        "pos_end",
+        "genomic"
+      ],
+      [
+        "isParsedRow",
+        "nominal"
+      ]
+    ],
+    "chrToGenomicFields": {
+      "chrName": [
+        "start",
+        "end"
+      ]
+    }
+  },
+  {
+    "name": "genes.hg38.beddb",
+    "type": "beddb",
+    "id": "EX_DMC-DATA-GENERIC-0001",
+    "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=gene-annotation",
+    "assembly": "hg38",
+    "optionalFields": [],
+    "tags": [
+      [
+        "project",
+        "Generic"
+      ],
+      [
+        "data_type",
+        "Gene"
+      ],
+      [
+        "datatype",
+        "gene-annotation"
+      ]
+    ],
+    "genomicFields": [
+      {
+        "index": 1,
+        "name": "start"
+      },
+      {
+        "index": 2,
+        "name": "end"
+      }
+    ],
+    "valueFields": [
+      {
+        "index": 5,
+        "name": "strand",
+        "type": "nominal"
+      },
+      {
+        "index": 3,
+        "name": "name",
+        "type": "nominal"
+      }
+    ],
+    "exonIntervalFields": [
+      {
+        "index": 12,
+        "name": "start"
+      },
+      {
+        "index": 13,
+        "name": "end"
+      }
+    ],
+    "sampleData": {
+      "columns": [
+        "gosling-data-row-uid",
+        "start",
+        "end",
+        "strand",
+        "name",
+        "type"
+      ],
+      "rows": [
+        [
+          "0",
+          2050469,
+          2185399,
+          "+",
+          "PRKCZ",
+          "gene"
+        ],
+        [
+          "0",
+          2050469,
+          2050701,
+          "+",
+          "PRKCZ",
+          "exon"
+        ],
+        [
+          "0",
+          2050701,
+          2055440,
+          "+",
+          "PRKCZ",
+          "intron"
+        ],
+        [
+          "0",
+          2055440,
+          2055562,
+          "+",
+          "PRKCZ",
+          "exon"
+        ],
+        [
+          "0",
+          2055562,
+          2056483,
+          "+",
+          "PRKCZ",
+          "intron"
+        ]
+      ],
+      "stats": {
+        "gosling-data-row-uid": {
+          "min": 0,
+          "max": 47,
+          "mean": 24.18
+        },
+        "start": {
+          "min": 1013466,
+          "max": 16155847,
+          "mean": 8177641.69
+        },
+        "end": {
+          "min": 1013576,
+          "max": 16156109,
+          "mean": 8180505.17
+        },
+        "strand": {
+          "unique": [
+            "+",
+            "-"
+          ]
+        },
+        "name": {
+          "unique": [
+            "PRKCZ",
+            "SKI",
+            "TNFRSF14",
+            "TP73",
+            "DFFB",
+            "VAMP3",
+            "PER3",
+            "UTS2",
+            "TNFRSF9",
+            "PARK7",
+            "ERRFI1",
+            "ENO1",
+            "MIR34A",
+            "TARDBP",
+            "MASP2",
+            "EXOSC10",
+            "MTOR",
+            "MAD2L2",
+            "MTHFR",
+            "NPPA"
+          ],
+          "totalUnique": 48
+        },
+        "type": {
+          "unique": [
+            "gene",
+            "exon",
+            "intron"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "rearrangements.bulk.1639.simple.filtered.pub",
+    "type": "csv",
+    "id": "EX_DMC-DATA-CANCER-0001",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/rearrangements.bulk.1639.simple.filtered.pub",
+    "assembly": "hg19",
+    "separator": "\t",
+    "header": false,
+    "fields": [
+      [
+        "chr1",
+        "chromosome"
+      ],
+      [
+        "p1s",
+        "genomic"
+      ],
+      [
+        "p1e",
+        "genomic"
+      ],
+      [
+        "chr2",
+        "chromosome"
+      ],
+      [
+        "p2s",
+        "genomic"
+      ],
+      [
+        "p2e",
+        "genomic"
+      ],
+      [
+        "type",
+        "nominal"
+      ],
+      [
+        "id",
+        "key"
+      ]
+    ],
+    "chrToGenomicFields": {
+      "chr1": [
+        "p1s",
+        "p1e"
+      ],
+      "chr2": [
+        "p2s",
+        "p2e"
+      ]
+    },
+    "tags": [
+      [
+        "project",
+        "Cancer"
+      ],
+      [
+        "data_type",
+        "SV Rearrangements"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "chr1",
+        "p1s",
+        "p1e",
+        "chr2",
+        "p2s",
+        "p2e",
+        "type",
+        "id"
+      ],
+      "rows": [
+        [
+          "1",
+          "37923244",
+          "37923245",
+          "1",
+          "37941652",
+          "37941653",
+          "deletion",
+          "PD31028a"
+        ],
+        [
+          "1",
+          "226320683",
+          "226320686",
+          "6",
+          "43549502",
+          "43549505",
+          "translocation",
+          "PD31028a"
+        ],
+        [
+          "10",
+          "60816926",
+          "60816929",
+          "10",
+          "60837207",
+          "60837210",
+          "inversion",
+          "PD31028a"
+        ],
+        [
+          "10",
+          "62566116",
+          "62566117",
+          "10",
+          "63643337",
+          "63643338",
+          "deletion",
+          "PD31028a"
+        ],
+        [
+          "10",
+          "62762872",
+          "62762876",
+          "10",
+          "68517238",
+          "68517242",
+          "tandem-duplication",
+          "PD31028a"
+        ]
+      ],
+      "stats": {
+        "chr1": {
+          "unique": [
+            "1",
+            "10",
+            "11",
+            "12",
+            "13",
+            "18",
+            "19",
+            "2",
+            "20",
+            "22",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "9",
+            "X",
+            "14",
+            "15",
+            "16"
+          ],
+          "totalUnique": 23
+        },
+        "p1s": {
+          "min": 11280,
+          "max": 249120538,
+          "mean": 79590401.17
+        },
+        "p1e": {
+          "min": 11282,
+          "max": 249120540,
+          "mean": 79590403.86
+        },
+        "chr2": {
+          "unique": [
+            "1",
+            "6",
+            "10",
+            "11",
+            "12",
+            "22",
+            "13",
+            "18",
+            "19",
+            "17",
+            "20",
+            "3",
+            "4",
+            "7",
+            "9",
+            "X",
+            "15",
+            "2",
+            "14",
+            "16"
+          ],
+          "totalUnique": 23
+        },
+        "p2s": {
+          "min": 5863,
+          "max": 249168926,
+          "mean": 78911344.99
+        },
+        "p2e": {
+          "min": 5866,
+          "max": 249168931,
+          "mean": 78911347.67
+        },
+        "type": {
+          "unique": [
+            "deletion",
+            "translocation",
+            "inversion",
+            "tandem-duplication"
+          ]
+        },
+        "id": {
+          "unique": [
+            "PD31028a",
+            "PD31029a",
+            "PD31030a",
+            "PD31031a",
+            "PD31032a",
+            "PD31033a",
+            "PD31037a",
+            "PD31040a",
+            "PD31041a",
+            "PD31042a",
+            "PD31043a",
+            "PD31044a",
+            "PD31045a",
+            "PD31046a",
+            "PD31047a",
+            "PD31048a",
+            "PD31049a",
+            "PD31051a",
+            "PD31053a",
+            "PD31056a"
+          ],
+          "totalUnique": 235
+        }
+      }
+    }
+  },
+  {
+    "name": "sequence.hg38.multivec",
+    "type": "multivec",
+    "id": "EX_DMC-DATA-SEQUENCE-0001",
+    "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=sequence-multivec",
+    "assembly": "hg38",
+    "rowNames": [
+      "A",
+      "T",
+      "G",
+      "C",
+      "N"
+    ],
+    "tags": [
+      [
+        "project",
+        "Sequence"
+      ],
+      [
+        "data_type",
+        "DNA Sequence"
+      ],
+      [
+        "datatype",
+        "multivec"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "sample",
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          "A",
+          0.0797119140625,
+          8192,
+          0,
+          16384,
+          0.0797119140625,
+          0.0797119140625
+        ],
+        [
+          "A",
+          0.24365234375,
+          24576,
+          16384,
+          32768,
+          0.24365234375,
+          0.24365234375
+        ],
+        [
+          "A",
+          0.32421875,
+          40960,
+          32768,
+          49152,
+          0.32421875,
+          0.32421875
+        ],
+        [
+          "A",
+          0.29736328125,
+          57344,
+          49152,
+          65536,
+          0.29736328125,
+          0.29736328125
+        ],
+        [
+          "A",
+          0.339599609375,
+          73728,
+          65536,
+          81920,
+          0.339599609375,
+          0.339599609375
+        ]
+      ],
+      "stats": {
+        "sample": {
+          "unique": [
+            "A",
+            "T",
+            "G",
+            "C",
+            "N"
+          ]
+        },
+        "peak": {
+          "min": 0,
+          "max": 1,
+          "mean": 0.2
+        },
+        "position": {
+          "min": 8192,
+          "max": 4186112,
+          "mean": 2097152
+        },
+        "start": {
+          "min": 0,
+          "max": 4177920,
+          "mean": 2088960
+        },
+        "end": {
+          "min": 16384,
+          "max": 4194304,
+          "mean": 2105344
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 1,
+          "mean": 0.2
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 1,
+          "mean": 0.2
+        }
+      }
+    }
+  },
+  {
+    "name": "somatic.indel.sorted.vcf",
+    "type": "vcf",
+    "id": "EX_DMC-DATA-CHROMOSCOPE-0002",
+    "url": "https://somatic-browser-test.s3.amazonaws.com/browserExamples/7a921087-8e62-4a93-a757-fd8cdbe1eb8f.consensus.20161006.somatic.indel.sorted.vcf.gz",
+    "indexURL": "https://somatic-browser-test.s3.amazonaws.com/browserExamples/7a921087-8e62-4a93-a757-fd8cdbe1eb8f.consensus.20161006.somatic.indel.sorted.vcf.gz.tbi",
+    "assembly": "hg38",
+    "optionalFields": [
+      [
+        "MUTTYPE",
+        "nominal",
+        "Mutation type: insertion or deletion"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Chromoscope"
+      ],
+      [
+        "sample",
+        "SRR7890905"
+      ],
+      [
+        "data_type",
+        "Indel"
+      ]
+    ],
+    "fields": [
+      [
+        "POS",
+        "genomic"
+      ],
+      [
+        "REF",
+        "nominal"
+      ],
+      [
+        "ALT",
+        "nominal"
+      ],
+      [
+        "QUAL",
+        "quantitative"
+      ]
+    ],
+    "sampleLength": 5000,
+    "sampleData": {
+      "columns": [
+        "CHROM",
+        "POS",
+        "ALT",
+        "INFO",
+        "REF",
+        "FILTER",
+        "ID",
+        "QUAL",
+        "MUTTYPE",
+        "SUBTYPE",
+        "ORIGINALPOS",
+        "POSEND",
+        "DISTPREV",
+        "DISTPREVLOGE",
+        "Callers",
+        "NumCallers",
+        "VAF",
+        "t_alt_count",
+        "t_ref_count",
+        "model_score",
+        "Variant_Classification"
+      ],
+      "rows": [
+        [
+          "chr1",
+          968197,
+          "TGGTGCGGGA",
+          "{\"Callers\":[\"dkfz\",\"sanger\",\"smufin\"],\"NumCallers\":[3],\"VAF\":[0.3976],\"t_alt_count\":[33],\"t_ref_count\":[50],\"model_score\":[0.995],\"Variant_Classification\":[\"Intron\"]}",
+          "T",
+          null,
+          null,
+          null,
+          "insertion",
+          "unknown",
+          968196,
+          968198,
+          null,
+          null,
+          "dkfz, sanger, smufin",
+          "3",
+          "0.3976",
+          "33",
+          "50",
+          "0.995",
+          "Intron"
+        ],
+        [
+          "chr1",
+          4266930,
+          "C",
+          "{\"Callers\":[\"broad\",\"sanger\",\"smufin\"],\"NumCallers\":[3],\"repeat_masker\":[\"MLT1F2\"],\"VAF\":[0.2537],\"t_alt_count\":[17],\"t_ref_count\":[50],\"model_score\":[0.994],\"Variant_Classification\":[\"IGR\"]}",
+          "CAGGAGCTGGGACCCTGCTAGGGAGCATAACTTCTGCCAGTTGTCTGGGGTCATTG",
+          null,
+          null,
+          null,
+          "deletion",
+          "unknown",
+          4266929,
+          4266986,
+          3298733,
+          15.009049013319169,
+          "broad, sanger, smufin",
+          "3",
+          "0.2537",
+          "17",
+          "50",
+          "0.994",
+          "IGR"
+        ],
+        [
+          "chr1",
+          4677582,
+          "T",
+          "{\"Callers\":[\"broad\",\"dkfz\",\"sanger\",\"smufin\"],\"NumCallers\":[4],\"VAF\":[0.314],\"t_alt_count\":[27],\"t_ref_count\":[59],\"model_score\":[0.999],\"Variant_Classification\":[\"IGR\"]}",
+          "TTTGAGGTGGAATGAGTCACACAGTC",
+          null,
+          null,
+          null,
+          "deletion",
+          "unknown",
+          4677581,
+          4677608,
+          410652,
+          12.925501419484007,
+          "broad, dkfz, sanger, smufin",
+          "4",
+          "0.314",
+          "27",
+          "59",
+          "0.999",
+          "IGR"
+        ],
+        [
+          "chr1",
+          7596900,
+          "G",
+          "{\"Callers\":[\"broad\",\"dkfz\"],\"NumCallers\":[2],\"VAF\":[0.3034],\"t_alt_count\":[27],\"t_ref_count\":[62],\"model_score\":[0.98],\"Variant_Classification\":[\"Intron\"]}",
+          "GCTA",
+          null,
+          null,
+          null,
+          "deletion",
+          "unknown",
+          7596899,
+          7596904,
+          2919318,
+          14.88686058532086,
+          "broad, dkfz",
+          "2",
+          "0.3034",
+          "27",
+          "62",
+          "0.98",
+          "Intron"
+        ],
+        [
+          "chr1",
+          11622117,
+          "A",
+          "{\"Callers\":[\"broad\",\"dkfz\",\"sanger\"],\"NumCallers\":[3],\"repeat_masker\":[\"AluJo\"],\"VAF\":[0.4783],\"t_alt_count\":[33],\"t_ref_count\":[36],\"model_score\":[0.999],\"Variant_Classification\":[\"IGR\"]}",
+          "AGGAG",
+          null,
+          null,
+          null,
+          "deletion",
+          "unknown",
+          11622116,
+          11622122,
+          4025217,
+          15.208089380425022,
+          "broad, dkfz, sanger",
+          "3",
+          "0.4783",
+          "33",
+          "36",
+          "0.999",
+          "IGR"
+        ]
+      ],
+      "stats": {
+        "CHROM": {
+          "unique": [
+            "chr1"
+          ]
+        },
+        "POS": {
+          "min": 968197,
+          "max": 11622117,
+          "mean": 5826345.2
+        },
+        "ALT": {
+          "unique": [
+            "TGGTGCGGGA",
+            "C",
+            "T",
+            "G",
+            "A"
+          ]
+        },
+        "INFO": {
+          "unique": [
+            "{\"Callers\":[\"dkfz\",\"sanger\",\"smufin\"],\"NumCallers\":[3],\"VAF\":[0.3976],\"t_alt_count\":[33],\"t_ref_count\":[50],\"model_score\":[0.995],\"Variant_Classification\":[\"Intron\"]}",
+            "{\"Callers\":[\"broad\",\"sanger\",\"smufin\"],\"NumCallers\":[3],\"repeat_masker\":[\"MLT1F2\"],\"VAF\":[0.2537],\"t_alt_count\":[17],\"t_ref_count\":[50],\"model_score\":[0.994],\"Variant_Classification\":[\"IGR\"]}",
+            "{\"Callers\":[\"broad\",\"dkfz\",\"sanger\",\"smufin\"],\"NumCallers\":[4],\"VAF\":[0.314],\"t_alt_count\":[27],\"t_ref_count\":[59],\"model_score\":[0.999],\"Variant_Classification\":[\"IGR\"]}",
+            "{\"Callers\":[\"broad\",\"dkfz\"],\"NumCallers\":[2],\"VAF\":[0.3034],\"t_alt_count\":[27],\"t_ref_count\":[62],\"model_score\":[0.98],\"Variant_Classification\":[\"Intron\"]}",
+            "{\"Callers\":[\"broad\",\"dkfz\",\"sanger\"],\"NumCallers\":[3],\"repeat_masker\":[\"AluJo\"],\"VAF\":[0.4783],\"t_alt_count\":[33],\"t_ref_count\":[36],\"model_score\":[0.999],\"Variant_Classification\":[\"IGR\"]}"
+          ]
+        },
+        "REF": {
+          "unique": [
+            "T",
+            "CAGGAGCTGGGACCCTGCTAGGGAGCATAACTTCTGCCAGTTGTCTGGGGTCATTG",
+            "TTTGAGGTGGAATGAGTCACACAGTC",
+            "GCTA",
+            "AGGAG"
+          ]
+        },
+        "MUTTYPE": {
+          "unique": [
+            "insertion",
+            "deletion"
+          ]
+        },
+        "SUBTYPE": {
+          "unique": [
+            "unknown"
+          ]
+        },
+        "ORIGINALPOS": {
+          "min": 968196,
+          "max": 11622116,
+          "mean": 5826344.2
+        },
+        "POSEND": {
+          "min": 968198,
+          "max": 11622122,
+          "mean": 5826363.6
+        },
+        "DISTPREV": {
+          "min": 410652,
+          "max": 4025217,
+          "mean": 2663480
+        },
+        "DISTPREVLOGE": {
+          "min": 12.925501419484007,
+          "max": 15.208089380425022,
+          "mean": 14.51
+        },
+        "Callers": {
+          "unique": [
+            "dkfz, sanger, smufin",
+            "broad, sanger, smufin",
+            "broad, dkfz, sanger, smufin",
+            "broad, dkfz",
+            "broad, dkfz, sanger"
+          ]
+        },
+        "NumCallers": {
+          "min": 2,
+          "max": 4,
+          "mean": 3
+        },
+        "VAF": {
+          "min": 0.2537,
+          "max": 0.4783,
+          "mean": 0.35
+        },
+        "t_alt_count": {
+          "min": 17,
+          "max": 33,
+          "mean": 27.4
+        },
+        "t_ref_count": {
+          "min": 36,
+          "max": 62,
+          "mean": 51.4
+        },
+        "model_score": {
+          "min": 0.98,
+          "max": 0.999,
+          "mean": 0.99
+        },
+        "Variant_Classification": {
+          "unique": [
+            "Intron",
+            "IGR"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "Microglia-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0011",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=Zz3CBDSqQ3ySrOSe2yj1eg",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Microglia"
+      ],
+      [
+        "disease",
+        "Multiple Sclerosis"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.00003680586814880371,
+          8192,
+          0,
+          16384,
+          0.00003680586814880371,
+          0.00003680586814880371
+        ],
+        [
+          0.000015027821063995361,
+          24576,
+          16384,
+          32768,
+          0.000015027821063995361,
+          0.000015027821063995361
+        ],
+        [
+          1.234002411365509e-7,
+          40960,
+          32768,
+          49152,
+          1.234002411365509e-7,
+          1.234002411365509e-7
+        ],
+        [
+          0.0000035446137189865112,
+          57344,
+          49152,
+          65536,
+          0.0000035446137189865112,
+          0.0000035446137189865112
+        ],
+        [
+          0.000004407018423080444,
+          73728,
+          65536,
+          81920,
+          0.000004407018423080444,
+          0.000004407018423080444
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0012",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=dc_SOjdCRgq_8PYf6W--7w",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Oligodendrocytes"
+      ],
+      [
+        "disease",
+        "Multiple Sclerosis"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.000021159648895263672,
+          8192,
+          0,
+          16384,
+          0.000021159648895263672,
+          0.000021159648895263672
+        ],
+        [
+          0.000020429491996765137,
+          24576,
+          16384,
+          32768,
+          0.000020429491996765137,
+          0.000020429491996765137
+        ],
+        [
+          5.07105141878128e-7,
+          40960,
+          32768,
+          49152,
+          5.07105141878128e-7,
+          5.07105141878128e-7
+        ],
+        [
+          0.000006277114152908325,
+          57344,
+          49152,
+          65536,
+          0.000006277114152908325,
+          0.000006277114152908325
+        ],
+        [
+          0.000003859400749206543,
+          73728,
+          65536,
+          81920,
+          0.000003859400749206543,
+          0.000003859400749206543
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Astrocytes-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0013",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=Nolbrk9kS3CE0jJL_7OW1g",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Astrocytes"
+      ],
+      [
+        "disease",
+        "ALS"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.000024393200874328613,
+          8192,
+          0,
+          16384,
+          0.000024393200874328613,
+          0.000024393200874328613
+        ],
+        [
+          0.000017911195755004883,
+          24576,
+          16384,
+          32768,
+          0.000017911195755004883,
+          0.000017911195755004883
+        ],
+        [
+          4.870817065238953e-7,
+          40960,
+          32768,
+          49152,
+          4.870817065238953e-7,
+          4.870817065238953e-7
+        ],
+        [
+          0.000007353723049163818,
+          57344,
+          49152,
+          65536,
+          0.000007353723049163818,
+          0.000007353723049163818
+        ],
+        [
+          0.000006277114152908325,
+          73728,
+          65536,
+          81920,
+          0.000006277114152908325,
+          0.000006277114152908325
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "clinvar.beddb",
+    "type": "beddb",
+    "id": "EX_DMC-DATA-PATHOGENECITY-0001",
+    "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=clinvar-beddb",
+    "assembly": "hg38",
+    "optionalFields": [
+      [
+        "significance",
+        "nominal",
+        "Clinical significance (e.g. Pathogenic, Benign, Uncertain_significance)"
+      ]
+    ],
+    "tags": [
+      [
+        "project",
+        "Pathogenecity"
+      ],
+      [
+        "data_type",
+        "ClinVar"
+      ],
+      [
+        "datatype",
+        "bedlike"
+      ]
+    ],
+    "genomicFields": [
+      {
+        "index": 1,
+        "name": "start"
+      },
+      {
+        "index": 2,
+        "name": "end"
+      }
+    ],
+    "valueFields": [
+      {
+        "index": 7,
+        "name": "significance",
+        "type": "nominal"
+      }
+    ],
+    "sampleData": {
+      "columns": [
+        "gosling-data-row-uid",
+        "start",
+        "end",
+        "significance",
+        "type"
+      ],
+      "rows": [
+        [
+          "0",
+          1051753,
+          1051754,
+          "Likely_benign",
+          "gene"
+        ],
+        [
+          "1",
+          5877098,
+          5877099,
+          "Benign",
+          "gene"
+        ],
+        [
+          "2",
+          6467816,
+          6467817,
+          "Likely_benign",
+          "gene"
+        ],
+        [
+          "3",
+          9717541,
+          9717542,
+          "Benign",
+          "gene"
+        ],
+        [
+          "4",
+          11130747,
+          11130748,
+          "Pathogenic",
+          "gene"
+        ]
+      ],
+      "stats": {
+        "gosling-data-row-uid": {
+          "min": 0,
+          "max": 180,
+          "mean": 90
+        },
+        "start": {
+          "min": 1022188,
+          "max": 16150928,
+          "mean": 7684826.96
+        },
+        "end": {
+          "min": 1022189,
+          "max": 16150929,
+          "mean": 7684827.96
+        },
+        "significance": {
+          "unique": [
+            "Likely_benign",
+            "Benign",
+            "Pathogenic",
+            "Benign/Likely_benign",
+            "Uncertain_significance",
+            "Pathogenic/Likely_pathogenic"
+          ]
+        },
+        "type": {
+          "unique": [
+            "gene"
+          ]
+        }
+      }
+    }
+  }
+]

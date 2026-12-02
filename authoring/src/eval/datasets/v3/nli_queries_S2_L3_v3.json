@@ -1,0 +1,177 @@
+{
+  "breast_cancer_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me the copy number alterations, structural rearrangements, and gene annotations for this breast cancer sample on chr1.",
+      "Q": "Display a single linear view on chr1 with five tracks: an ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, gene annotations with strand-direction triangles in separate rows per strand from genes.hg38.beddb, copy number LOH rectangles in red and gain rectangles in green (two tracks) from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) with a tooltip showing start position, end position, and SV class from rearrangement.PD35930a.csv.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "cnv.PD35930a.csv",
+        "rearrangement.PD35930a.csv",
+        "genes.hg38.beddb"
+      ]
+    }
+  ],
+  "BTCA-SG-1e2dcbcc-771c-43c5-8c8d-e0eb77cb3494": [
+    {
+      "query": "I want to explore the somatic mutations in this biliary tract cancer sample in two views: a circular whole-genome overview and a linear chr1 detail.",
+      "Q": "Show a PCAWG biliary tract cancer sample in two views linked by brush: (1) a static circular overview with an ideogram, gain (sky blue) and LOH (burnt orange) copy number rectangles from BTCA-SG.somatic.cna.txt, and SV arcs colored by class (translocations in light gray, duplications in teal, deletions in blue, tail-to-tail inversions in pink, head-to-head inversions in amber) from BTCA-SG.somatic.sv.bedpe; (2) a linear chr1 detail with an ideogram from UCSC.HG19.Human.CytoBandIdeogram.csv, gene annotations from genes.hg19.beddb, a rainfall plot of SNVs from BTCA-SG.somatic.snv.vcf (y = log distance to the previous mutation, colored by mutation subtype, with a tooltip showing distance to the previous mutation, position, and subtype), indel rectangles stratified by mutation type from BTCA-SG.somatic.indel.vcf, a gray total copy number track (y = total_cn) and gain/LOH rectangles from BTCA-SG.somatic.cna.txt, and SV arcs from BTCA-SG.somatic.sv.bedpe stacked in one band per SV class (class derived from the breakpoint strands), with strand triangles at the breakpoints and a tooltip.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG19.Human.CytoBandIdeogram.csv",
+        "genes.hg19.beddb",
+        "BTCA-SG.somatic.indel.vcf",
+        "BTCA-SG.somatic.cna.txt",
+        "BTCA-SG.somatic.sv.bedpe",
+        "BTCA-SG.somatic.snv.vcf"
+      ]
+    }
+  ],
+  "EX_SPEC_CANCER_VARIANT_PROTOTYPE_sw_1_0_s_1_0": [
+    {
+      "query": "I want to explore this breast cancer genome in multiple views: a circular whole-genome overview, a linear chr1 detail, and BAM read pileups at two loci.",
+      "Q": "Build a breast cancer variant browser in four views: (1) a circular overview with an ideogram, driver gene text labels for sample PD35930a from driver.df.scanb.complete.csv, LOH rectangles in red and gain rectangles in green from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) from rearrangement.PD35930a.csv; (2) a linear chr1 detail linked by brush with an ideogram, gene annotations in separate rows per strand from genes.hg38.beddb, LOH and gain copy number rectangles from cnv.PD35930a.csv, and SV arcs and a tooltip showing start, end, and SV class from rearrangement.PD35930a.csv; (3) two side-by-side BAM pileup views from example_higlass.bam at chr1:205,000-207,000 and chr1:490,000-496,000, each with a coverage bar and read pileup rows colored by SV type, with clipped bases in dark gray, and a tooltip showing insert size and SV type on hover. Use UCSC.HG38.Human.CytoBandIdeogram.csv for the ideograms.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "driver.df.scanb.complete.csv",
+        "cnv.PD35930a.csv",
+        "rearrangement.PD35930a.csv",
+        "example_higlass.bam",
+        "genes.hg38.beddb"
+      ]
+    }
+  ],
+  "EX_SPEC_CIRCOS_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me the segmental duplication connections across the genome alongside my ATAC-seq signal.",
+      "Q": "Generate a static Circos layout with a circular bar chart of peak values in light yellow from ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector, a greyscale cytoband ideogram (centromeres included) from UCSC.HG38.Human.CytoBandIdeogram.csv, and two overlaid within-link tracks from segdup.txt: non-chr1 connections in light gray and chr1-originating connections colored by target chromosome.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "segdup.txt",
+        "ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector"
+      ]
+    }
+  ],
+  "EX_SPEC_CYTOBANDS_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to show the cytobands for chromosomes 1 through 5 and also see the H3K27ac signal.",
+      "Q": "Display a static layout of five parallel views for chromosomes 1 through 5, each containing a stacked area chart of the first four samples from H3K27ac.multivec (each in a distinct color), paired with a cytoband ideogram from cytogenetic_band.csv showing density-coded band rectangles (white for unstained through dark gray to black for fully stained), blue-purple variable-staining (gvar) bands, red centromere triangles, and band name text labels appearing when zoomed in.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "cytogenetic_band.csv",
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "EX_SPEC_MATRIX_HFFC6_sw_1_0_s_1_0": [
+    {
+      "query": "Show me the Micro-C and Hi-C contact maps for HFFc6 cells on chr7, with epigenomic tracks alongside each contact map.",
+      "Q": "I want to visualize Micro-C and Hi-C contact maps for HFFc6 cells on chr7:77,700,000-81,000,000 side by side, in three sections from left to right: (1) a rotated panel with H3K4me3 bars in dark green from HFFc6_H3K4me3.bigwig, ATAC-seq bars in orange from HFFc6_Atacseq.mRp.clN.bigWig, and CTCF bars in blue overlaid with gene strand-direction triangles (forward strand in mauve, reverse strand in teal) from hffc6_ctcf.mrp.cln.bigwig and genes.hg38.beddb; (2) a Micro-C column with the same three epigenomic tracks at top, the contact matrix from hffc6-microc-hg38.cooler in the middle in the \"warm\" color scale (purple to yellow), and epilogos bars stacking the 15 chromatin states in the standard epilogos palette from epilogos-hg38 at the bottom; (3) a Hi-C column with the same structure using hffc6-hic-hg38.cooler.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "hffc6_ctcf.mrp.cln.bigwig",
+        "HFFc6_Atacseq.mRp.clN.bigWig",
+        "HFFc6_H3K4me3.bigwig",
+        "epilogos-hg38",
+        "genes.hg38.beddb",
+        "hffc6-hic-hg38.cooler",
+        "hffc6-microc-hg38.cooler"
+      ]
+    }
+  ],
+  "EX_SPEC_TEMPLATE_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see gene annotations, a nucleotide sequence, and a chromosome ideogram in three separate views.",
+      "Q": "I want to build a three-view visualization: a gene annotation track at chr3:52,168,000-52,890,000 in translucent gray, showing gene body lines, exon blocks, strand-direction arrows, and gene name labels from genes.hg38.beddb; a sequence track at chr1:77,925,299-77,925,320 with nucleotide base-colored bars and individual letters appearing when zoomed in from sequence.hg38.multivec; and a chromosome 1 ideogram with band labels from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "genes.hg38.beddb",
+        "sequence.hg38.multivec"
+      ]
+    }
+  ],
+  "single-cell-epi-corces_p_0_sw_1_0_s_1_0": [
+    {
+      "query": "Show me the Corces single-cell ATAC-seq data for brain cell types on chr3, with a chromosome overview linked to the detail tracks and PLAC-seq interactions.",
+      "Q": "Plot single-cell ATAC-seq from Corces et al. in two views: (1) a chr3 overview ideogram with a brush from cytogenetic_band.csv linked to (2) a detail view at chr3:52,168,000-52,890,000 with eleven tracks: seven bar charts in order (excitatory neurons in orange, inhibitory neurons in green, dopaminergic neurons in dark indigo, microglia in sky blue, oligodendrocytes in purple, astrocytes in red, OPCs in pink) from ExcitatoryNeurons-insertions_bin100_RIPnorm.bw, InhibitoryNeurons-insertions_bin100_RIPnorm.bw, DopaNeurons_Cluster10_AllFrags_projSUNI2_insertions_bin100_RIPnorm.bw, Microglia-insertions_bin100_RIPnorm.bw, Oligodendrocytes-insertions_bin100_RIPnorm.bw, Astrocytes-insertions_bin100_RIPnorm.bw, and OPCs-insertions_bin100_RIPnorm.bw respectively; a gene annotation track from genes.hg38.beddb with + strand genes in blue and − strand genes in red, with gene names; and three overlaid PLAC-seq arc tracks from oligodendrocyte-plac-seq-bedpe (orange arcs), microglia-plac-seq-bedpe (light blue arcs), and neuron-plac-seq-bedpe (purple arcs).",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "cytogenetic_band.csv",
+        "Astrocytes-insertions_bin100_RIPnorm.bw",
+        "DopaNeurons_Cluster10_AllFrags_projSUNI2_insertions_bin100_RIPnorm.bw",
+        "ExcitatoryNeurons-insertions_bin100_RIPnorm.bw",
+        "InhibitoryNeurons-insertions_bin100_RIPnorm.bw",
+        "Microglia-insertions_bin100_RIPnorm.bw",
+        "OPCs-insertions_bin100_RIPnorm.bw",
+        "Oligodendrocytes-insertions_bin100_RIPnorm.bw",
+        "genes.hg38.beddb",
+        "microglia-plac-seq-bedpe",
+        "neuron-plac-seq-bedpe",
+        "oligodendrocyte-plac-seq-bedpe"
+      ]
+    }
+  ],
+  "chromoscope-sv-1": [
+    {
+      "query": "Show me the structural variant landscape in my tumor sample on chr6, around 50 to 130 Mb, with the cytoband context.",
+      "Q": "Show a linear view of chr6:50,000,000-130,000,000 with two tracks: a cytoband ideogram with rectangles spanning each band (with triangleRight and triangleLeft marks for centromeres) colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 gray, gpos75 gray, gpos100 black, gvar blue-gray, acen red) from UCSC.HG38.Human.CytoBandIdeogram.csv, and SV arcs as withinLink marks, stacked in one band per SV class with vertical lines marking each breakpoint, from SVTYPE_SV_test_tumor_normal_with_panel.bedpe, with SV class derived from breakpoint strands and colored per type (Translocation in light gray, Duplication in teal, Deletion in blue, Inversion TtT in pink, Inversion HtH in amber), with all breakpoints of the same structural variant highlighted together on hover, and a tooltip showing start1, end2, strand1, strand2, svclass, sv_id, and pe_support.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "SVTYPE_SV_test_tumor_normal_with_panel.bedpe"
+      ]
+    }
+  ],
+  "lollipop-plot-2": [
+    {
+      "query": "I want to see the ClinVar pathogenicity variants around the BRCA2 gene with gene annotations alongside.",
+      "Q": "Visualize ClinVar variants at chr13:32,314,000-32,402,500 in two stacked tracks: a stacked bar chart from clinvar.multivec colored by clinical significance (Pathogenic in magenta, Pathogenic/Likely_pathogenic in pink, Likely_pathogenic in light pink, Uncertain_significance in gray, Likely_benign in teal, Benign/Likely_benign in green-gray, Benign in green-gray); and a gene annotation track from genes.hg38.beddb with + strand genes in blue and - strand genes in pink in separate rows, showing gene body rule lines with directional arrows, exon blocks, strand-direction triangles, and gene name text labels, with gene annotations appearing when zoomed in via a visibility condition on mark width.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "clinvar.beddb",
+        "clinvar.multivec",
+        "genes.hg38.beddb"
+      ]
+    }
+  ],
+  "assembly-compare-1": [
+    {
+      "query": "I want to compare two cancer genomes (one on hg38 and one on hg19), showing the copy number changes and structural rearrangements for each in two views side by side.",
+      "Q": "Create two circular views side by side comparing cancer genomes on hg38 and hg19 assemblies. The hg38 view has four tracks: a cytoband ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, copy number gain rectangles in sky blue (filtered total_cn >= 5) and LOH rectangles in burnt orange (filtered minor_cn near 0) from SRR7890943.ascat.v3.cnv.tsv, and SV arcs as withinLink marks from SVTYPE_SV_test_tumor_normal_with_panel.bedpe in one ring band per SV class (class derived from the breakpoint strands, translocations innermost), colored by SV class (Translocation in light gray, Duplication in teal, Deletion in blue, Inversion TtT in pink, Inversion HtH in amber) with a tooltip showing start1, end2, strand1, strand2, svclass, sv_id, and pe_support. The hg19 view has the same four track types, with the same colors and filters: a cytoband ideogram from UCSC.HG19.Human.CytoBandIdeogram.csv, copy number gain and LOH rectangles from gosling-sv-7a921087.somatic.cna.annotated.txt, and SV arcs from gosling-sv-7a921087.somatic.sv.bedpe with a tooltip showing the same fields.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 3,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "UCSC.HG19.Human.CytoBandIdeogram.csv",
+        "SRR7890943.ascat.v3.cnv.tsv",
+        "SVTYPE_SV_test_tumor_normal_with_panel.bedpe",
+        "gosling-sv-7a921087.somatic.cna.annotated.txt",
+        "gosling-sv-7a921087.somatic.sv.bedpe"
+      ]
+    }
+  ]
+}

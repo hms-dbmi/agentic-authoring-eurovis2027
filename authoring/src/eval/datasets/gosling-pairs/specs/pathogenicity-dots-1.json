@@ -1,0 +1,56 @@
+{
+  "description": "Original",
+  "spacing": 1,
+  "centerRadius": 0.8,
+  "xDomain": {"chromosome": "chr17", "interval": [43080000, 43120000]},
+  "views": [
+    {
+      "tracks": [
+        {
+          "data": {
+            "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=clinvar-beddb",
+            "type": "beddb",
+            "genomicFields": [
+              {"index": 1, "name": "start"},
+              {"index": 2, "name": "end"}
+            ],
+            "valueFields": [
+              {"index": 7, "name": "significance", "type": "nominal"}
+            ]
+          },
+          "displacement": {"type": "pile", "padding": 3.5},
+          "mark": "point",
+          "x": {"field": "start", "type": "genomic"},
+          "xe": {"field": "end", "type": "genomic"},
+          "size": {"value": 3},
+          "color": {
+            "field": "significance",
+            "type": "nominal",
+            "domain": [
+              "Pathogenic",
+              "Pathogenic/Likely_pathogenic",
+              "Likely_pathogenic",
+              "Uncertain_significance",
+              "Likely_benign",
+              "Benign/Likely_benign",
+              "Benign"
+            ],
+            "range": [
+              "#CB3B8C",
+              "#CB71A3",
+              "#CB96B3",
+              "gray",
+              "#029F73",
+              "#5A9F8C",
+              "#5A9F8C"
+            ],
+            "legend": true
+          },
+          "width": 700,
+          "height": 260
+        }
+      ]
+    }
+  ],
+  "style": {"outlineWidth": 0}
+}

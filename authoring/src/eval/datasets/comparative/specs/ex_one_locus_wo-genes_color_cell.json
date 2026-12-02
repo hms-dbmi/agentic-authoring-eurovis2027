@@ -1,0 +1,88 @@
+{
+  "views": [
+    {
+      "xDomain": {"chromosome": "chr12", "interval": [10140000, 10210000]},
+      "linkingId": "2",
+      "tracks": [
+        {
+          "id": "2-1",
+          "title": "Microglia",
+          "data": {
+            "url": "https://resgen.io/api/v1/tileset_info/?d=Zz3CBDSqQ3ySrOSe2yj1eg",
+            "type": "vector",
+            "column": "position",
+            "value": "peak",
+            "binSize": 4
+          },
+          "mark": "bar",
+          "x": {
+            "field": "start",
+            "type": "genomic",
+            "axis": "top",
+            "linkingId": "2"
+          },
+          "xe": {"field": "end", "type": "genomic"},
+          "y": {"field": "peak", "type": "quantitative", "axis": "none"},
+          "color": {"value": "#E79F00"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 0.2},
+          "style": {"background": "lightgray", "backgroundOpacity": 0},
+          "width": 700,
+          "height": 100
+        },
+        {
+          "id": "2-2",
+          "title": "Oligodendrocytes",
+          "data": {
+            "url": "https://resgen.io/api/v1/tileset_info/?d=dc_SOjdCRgq_8PYf6W--7w",
+            "type": "vector",
+            "column": "position",
+            "value": "peak",
+            "binSize": 4
+          },
+          "mark": "bar",
+          "x": {
+            "field": "start",
+            "type": "genomic",
+            "axis": "none",
+            "linkingId": "2"
+          },
+          "xe": {"field": "end", "type": "genomic"},
+          "y": {"field": "peak", "type": "quantitative", "axis": "none"},
+          "color": {"value": "#029F73"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 0.2},
+          "style": {"background": "lightgray", "backgroundOpacity": 0},
+          "width": 700,
+          "height": 100
+        },
+        {
+          "id": "2-3",
+          "title": "Astrocytes",
+          "data": {
+            "url": "https://resgen.io/api/v1/tileset_info/?d=Nolbrk9kS3CE0jJL_7OW1g",
+            "type": "vector",
+            "column": "position",
+            "value": "peak",
+            "binSize": 4
+          },
+          "mark": "bar",
+          "x": {
+            "field": "start",
+            "type": "genomic",
+            "axis": "none",
+            "linkingId": "2"
+          },
+          "xe": {"field": "end", "type": "genomic"},
+          "y": {"field": "peak", "type": "quantitative", "axis": "none"},
+          "color": {"value": "#0072B2"},
+          "stroke": {"value": "white"},
+          "strokeWidth": {"value": 0.2},
+          "style": {"background": "lightgray", "backgroundOpacity": 0},
+          "width": 700,
+          "height": 100
+        }
+      ]
+    }
+  ]
+}

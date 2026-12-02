@@ -1,0 +1,1017 @@
+[
+  {
+    "name": "circos-segdup-edited.txt",
+    "type": "csv",
+    "id": "EX_DMC-DATA-BASICLINK-0001",
+    "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/circos-segdup-edited.txt",
+    "assembly": "hg38",
+    "separator": ",",
+    "header": true,
+    "fields": [
+      [
+        "c1",
+        "chromosome"
+      ],
+      [
+        "s1",
+        "genomic"
+      ],
+      [
+        "e1",
+        "genomic"
+      ],
+      [
+        "c2",
+        "chromosome"
+      ],
+      [
+        "s2",
+        "genomic"
+      ],
+      [
+        "e2",
+        "genomic"
+      ]
+    ],
+    "chrToGenomicFields": {
+      "c1": [
+        "s1",
+        "e1"
+      ],
+      "c2": [
+        "s2",
+        "e2"
+      ]
+    },
+    "tags": [
+      [
+        "data_type",
+        "Segmental Duplications"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "c1",
+        "s1",
+        "e1",
+        "c2",
+        "s2",
+        "e2"
+      ],
+      "rows": [
+        [
+          "1",
+          "486",
+          "76975",
+          "15",
+          "100263879",
+          "100338121"
+        ],
+        [
+          "1",
+          "342608",
+          "393885",
+          "15",
+          "100218755",
+          "100268630"
+        ],
+        [
+          "1",
+          "576306",
+          "626811",
+          "15",
+          "100218755",
+          "100268630"
+        ],
+        [
+          "10",
+          "8595468",
+          "8597177",
+          "11",
+          "118978581",
+          "118980303"
+        ],
+        [
+          "11",
+          "50001",
+          "92822",
+          "15",
+          "100218755",
+          "100262921"
+        ]
+      ],
+      "stats": {
+        "c1": {
+          "min": 1,
+          "max": 12,
+          "mean": 6.71
+        },
+        "s1": {
+          "min": 486,
+          "max": 8595468,
+          "mean": 1935523.14
+        },
+        "e1": {
+          "min": 24322,
+          "max": 8597177,
+          "mean": 1968466.57
+        },
+        "c2": {
+          "min": 11,
+          "max": 15,
+          "mean": 14.29
+        },
+        "s2": {
+          "min": 100017034,
+          "max": 118978581,
+          "mean": 102889102.14
+        },
+        "e2": {
+          "min": 100018176,
+          "max": 118980303,
+          "mean": 102921632.57
+        }
+      }
+    }
+  },
+  {
+    "name": "H3K27ac-resgen.multivec",
+    "type": "multivec",
+    "id": "EX_DMC-DATA-BASIC-0001",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=UvVPeLHuRDiYA3qwFlm7xQ",
+    "assembly": "hg38",
+    "rowNames": [
+      "GSM2048305",
+      "GSM1375210",
+      "GSM2048292",
+      "GSM2048310"
+    ],
+    "tags": [
+      [
+        "project",
+        "Cistrome"
+      ],
+      [
+        "assay_type",
+        "ChIP-seq"
+      ],
+      [
+        "mark",
+        "H3K27ac"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "multivec"
+      ],
+      [
+        "n_samples",
+        "228"
+      ],
+      [
+        "histone_mark",
+        "H3K27ac"
+      ],
+      [
+        "cell_types",
+        "Lymphoblastoid, Epithelium, Embryonic Stem Cell, Fibroblast, T Lymphocyte"
+      ],
+      [
+        "tissues",
+        "Blood, Embryo, Foreskin, Brain, Mammary Gland"
+      ],
+      [
+        "gse_ids",
+        "GSE50893, GSE16256, GSE17312, GSE47991, GSE29611"
+      ],
+      [
+        "diseases",
+        "Neuroblastoma, Melanoma, Cancer, T-cell Acute Lymphoblastic Leukemia (T-ALL)"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "sample",
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          "GSM2048305",
+          0,
+          8000,
+          0,
+          16000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          24000,
+          16000,
+          32000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          40000,
+          32000,
+          48000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0.000171142578125,
+          56000,
+          48000,
+          64000,
+          0.000171142578125,
+          0.000171142578125
+        ],
+        [
+          "GSM2048305",
+          0.000136962890625,
+          72000,
+          64000,
+          80000,
+          0.000136962890625,
+          0.000136962890625
+        ]
+      ],
+      "stats": {
+        "sample": {
+          "unique": [
+            "GSM2048305",
+            "GSM1375210",
+            "GSM2048292",
+            "GSM2048310"
+          ]
+        },
+        "peak": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8000,
+          "max": 4088000,
+          "mean": 2048000
+        },
+        "start": {
+          "min": 0,
+          "max": 4080000,
+          "mean": 2040000
+        },
+        "end": {
+          "min": 16000,
+          "max": 4096000,
+          "mean": 2056000
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "H3K27ac.multivec",
+    "type": "multivec",
+    "id": "EX_DMC-DATA-CISTROME-0001",
+    "url": "https://server.gosling-lang.org/api/v1/tileset_info/?d=cistrome-multivec",
+    "assembly": "hg38",
+    "rowNames": [
+      "GSM2048305",
+      "GSM1375210",
+      "GSM2048292",
+      "GSM2048310"
+    ],
+    "tags": [
+      [
+        "project",
+        "Cistrome"
+      ],
+      [
+        "assay_type",
+        "ChIP-seq & ATAC-seq"
+      ],
+      [
+        "datatype",
+        "multivec"
+      ],
+      [
+        "n_samples",
+        "228"
+      ],
+      [
+        "histone_mark",
+        "H3K27ac"
+      ],
+      [
+        "cell_types",
+        "Lymphoblastoid, Epithelium, Embryonic Stem Cell, Fibroblast, T Lymphocyte"
+      ],
+      [
+        "tissues",
+        "Blood, Embryo, Foreskin, Brain, Mammary Gland"
+      ],
+      [
+        "gse_ids",
+        "GSE50893, GSE16256, GSE17312, GSE47991, GSE29611"
+      ],
+      [
+        "diseases",
+        "Neuroblastoma, Melanoma, Cancer, T-cell Acute Lymphoblastic Leukemia (T-ALL)"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "sample",
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          "GSM2048305",
+          0,
+          8000,
+          0,
+          16000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          24000,
+          16000,
+          32000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0,
+          40000,
+          32000,
+          48000,
+          0,
+          0
+        ],
+        [
+          "GSM2048305",
+          0.000171142578125,
+          56000,
+          48000,
+          64000,
+          0.000171142578125,
+          0.000171142578125
+        ],
+        [
+          "GSM2048305",
+          0.000136962890625,
+          72000,
+          64000,
+          80000,
+          0.000136962890625,
+          0.000136962890625
+        ]
+      ],
+      "stats": {
+        "sample": {
+          "unique": [
+            "GSM2048305",
+            "GSM1375210",
+            "GSM2048292",
+            "GSM2048310"
+          ]
+        },
+        "peak": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8000,
+          "max": 4088000,
+          "mean": 2048000
+        },
+        "start": {
+          "min": 0,
+          "max": 4080000,
+          "mean": 2040000
+        },
+        "end": {
+          "min": 16000,
+          "max": 4096000,
+          "mean": 2056000
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.002646484375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CIRCOS-0001",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=VLFaiSVjTjW6mkbjRjWREA",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Excitatory Neurons"
+      ],
+      [
+        "disease",
+        "Alzheimer's Disease"
+      ],
+      [
+        "example",
+        "Circos"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.00003072619438171387,
+          8192,
+          0,
+          16384,
+          0.00003072619438171387,
+          0.00003072619438171387
+        ],
+        [
+          0.0000270158052444458,
+          24576,
+          16384,
+          32768,
+          0.0000270158052444458,
+          0.0000270158052444458
+        ],
+        [
+          7.092021405696869e-7,
+          40960,
+          32768,
+          49152,
+          7.092021405696869e-7,
+          7.092021405696869e-7
+        ],
+        [
+          0.000015616416931152344,
+          57344,
+          49152,
+          65536,
+          0.000015616416931152344,
+          0.000015616416931152344
+        ],
+        [
+          0.000012435019016265869,
+          73728,
+          65536,
+          81920,
+          0.000012435019016265869,
+          0.000012435019016265869
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.0032558441162109375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.0032558441162109375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.0032558441162109375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "hic-matrix-1.cooler",
+    "type": "cooler",
+    "fields": [
+      [
+        "xs",
+        "genomic"
+      ],
+      [
+        "xe",
+        "genomic"
+      ],
+      [
+        "ys",
+        "genomic"
+      ],
+      [
+        "ye",
+        "genomic"
+      ],
+      [
+        "value",
+        "quantitative"
+      ]
+    ],
+    "id": "EX_DMC-DATA-MATRIX-0001",
+    "url": "https://higlass.io/api/v1/tileset_info/?d=CQMd6V_cRw6iCI_-Unl3PQ",
+    "assembly": "hg19",
+    "tags": [
+      [
+        "project",
+        "Hi-C Matrix"
+      ],
+      [
+        "data_type",
+        "Hi-C"
+      ],
+      [
+        "assembly",
+        "hg19"
+      ],
+      [
+        "datatype",
+        "matrix"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "format",
+        "resolution",
+        "chromsizes_count",
+        "min_pos",
+        "max_pos"
+      ],
+      "rows": [
+        [
+          "cooler/matrix",
+          "377892.3319091797",
+          "25",
+          "0",
+          "3095693983"
+        ]
+      ],
+      "stats": {
+        "resolution": {
+          "value": 377892.3319091797,
+          "note": "base pair resolution of the matrix"
+        },
+        "chromsizes": {
+          "count": 25
+        },
+        "chromosomes": {
+          "unique": [
+            "chr1",
+            "chr2",
+            "chr3",
+            "chr4",
+            "chr5",
+            "chr6",
+            "chr7",
+            "chr8",
+            "chr9",
+            "chr10",
+            "chr11",
+            "chr12",
+            "chr13",
+            "chr14",
+            "chr15",
+            "chr16",
+            "chr17",
+            "chr18",
+            "chr19",
+            "chr20",
+            "chr21",
+            "chr22",
+            "chrX",
+            "chrY"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "name": "Microglia-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0011",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=Zz3CBDSqQ3ySrOSe2yj1eg",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Microglia"
+      ],
+      [
+        "disease",
+        "Multiple Sclerosis"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.00003680586814880371,
+          8192,
+          0,
+          16384,
+          0.00003680586814880371,
+          0.00003680586814880371
+        ],
+        [
+          0.000015027821063995361,
+          24576,
+          16384,
+          32768,
+          0.000015027821063995361,
+          0.000015027821063995361
+        ],
+        [
+          1.234002411365509e-7,
+          40960,
+          32768,
+          49152,
+          1.234002411365509e-7,
+          1.234002411365509e-7
+        ],
+        [
+          0.0000035446137189865112,
+          57344,
+          49152,
+          65536,
+          0.0000035446137189865112,
+          0.0000035446137189865112
+        ],
+        [
+          0.000004407018423080444,
+          73728,
+          65536,
+          81920,
+          0.000004407018423080444,
+          0.000004407018423080444
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.0037441253662109375,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0012",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=dc_SOjdCRgq_8PYf6W--7w",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Oligodendrocytes"
+      ],
+      [
+        "disease",
+        "Multiple Sclerosis"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.000021159648895263672,
+          8192,
+          0,
+          16384,
+          0.000021159648895263672,
+          0.000021159648895263672
+        ],
+        [
+          0.000020429491996765137,
+          24576,
+          16384,
+          32768,
+          0.000020429491996765137,
+          0.000020429491996765137
+        ],
+        [
+          5.07105141878128e-7,
+          40960,
+          32768,
+          49152,
+          5.07105141878128e-7,
+          5.07105141878128e-7
+        ],
+        [
+          0.000006277114152908325,
+          57344,
+          49152,
+          65536,
+          0.000006277114152908325,
+          0.000006277114152908325
+        ],
+        [
+          0.000003859400749206543,
+          73728,
+          65536,
+          81920,
+          0.000003859400749206543,
+          0.000003859400749206543
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.006084442138671875,
+          "mean": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "Astrocytes-insertions_bin100_RIPnorm-resgen.vector",
+    "type": "vector",
+    "id": "EX_DMC-DATA-CORCES-0013",
+    "url": "https://resgen.io/api/v1/tileset_info/?d=Nolbrk9kS3CE0jJL_7OW1g",
+    "assembly": "hg38",
+    "tags": [
+      [
+        "project",
+        "Corces"
+      ],
+      [
+        "data_type",
+        "ATAC-seq"
+      ],
+      [
+        "cell_type",
+        "Astrocytes"
+      ],
+      [
+        "disease",
+        "ALS"
+      ],
+      [
+        "assembly",
+        "hg38"
+      ],
+      [
+        "datatype",
+        "vector"
+      ]
+    ],
+    "sampleData": {
+      "columns": [
+        "peak",
+        "position",
+        "start",
+        "end",
+        "peak_min",
+        "peak_max"
+      ],
+      "rows": [
+        [
+          0.000024393200874328613,
+          8192,
+          0,
+          16384,
+          0.000024393200874328613,
+          0.000024393200874328613
+        ],
+        [
+          0.000017911195755004883,
+          24576,
+          16384,
+          32768,
+          0.000017911195755004883,
+          0.000017911195755004883
+        ],
+        [
+          4.870817065238953e-7,
+          40960,
+          32768,
+          49152,
+          4.870817065238953e-7,
+          4.870817065238953e-7
+        ],
+        [
+          0.000007353723049163818,
+          57344,
+          49152,
+          65536,
+          0.000007353723049163818,
+          0.000007353723049163818
+        ],
+        [
+          0.000006277114152908325,
+          73728,
+          65536,
+          81920,
+          0.000006277114152908325,
+          0.000006277114152908325
+        ]
+      ],
+      "stats": {
+        "peak": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        },
+        "position": {
+          "min": 8192,
+          "max": 16769024,
+          "mean": 8388608
+        },
+        "start": {
+          "min": 0,
+          "max": 16760832,
+          "mean": 8380416
+        },
+        "end": {
+          "min": 16384,
+          "max": 16777216,
+          "mean": 8396800
+        },
+        "peak_min": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        },
+        "peak_max": {
+          "min": 0,
+          "max": 0.00379180908203125,
+          "mean": 0
+        }
+      }
+    }
+  }
+]

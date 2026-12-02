@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Authoring of Multiscale and Multiview Visualizations in Genomics — Supplementary Materials</title>
+  <meta name="description" content="Supplementary materials: evaluation framework, experiment code and data, statistical analysis replication, and miscellaneous resources.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-nav="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">Agentic Authoring in Genomics<small>Supplementary Materials</small></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a data-nav="overview" href="evaluation/">Evaluation overview</a></li>
+          <li><a data-nav="comparative" href="evaluation/comparative.html">Comparative explorer</a></li>
+          <li><a data-nav="expert" href="evaluation/expert.html">Expert study explorer</a></li>
+          <li><a data-nav="replication" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb" rel="noopener">Replication</a></li>
+          <li><a data-nav="miscellaneous" href="miscellaneous.html">Miscellaneous</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-heading">
+        <p class="eyebrow">Supplementary Materials</p>
+        <h1>Agentic Authoring of Multiscale and Multiview Visualizations in Genomics — Supplementary Materials</h1>
+        <p class="lede">This site provides the supplementary materials accompanying the manuscript.</p>
+      </div>
+
+      <nav aria-label="Supplementary materials" class="section">
+        <ol class="grid toc-cards">
+          <li><a class="card soft" href="evaluation/index.html"><strong><span class="section-number">1</span>Evaluation Framework + Experiment Code &amp; Data</strong><span class="muted small">Evaluation overview, record explorers and source code</span></a></li>
+          <li><a class="card soft ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb" rel="noopener"><strong><span class="section-number">2</span>Statistical Analysis Replication</strong><span class="muted small">Notebook reproducing the reported statistical analyses</span></a></li>
+          <li><a class="card soft" href="miscellaneous.html"><strong><span class="section-number">3</span>Miscellaneous</strong><span class="muted small">Additional supporting materials</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Source repository: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027" rel="noopener">hms-dbmi/agentic-authoring-eurovis2027</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var cur = document.body.getAttribute('data-nav');
+      var links = document.querySelectorAll('.nav-links a[data-nav]');
+      for (var i = 0; i < links.length; i++) if (links[i].getAttribute('data-nav') === cur) links[i].setAttribute('aria-current', 'page');
+    })();
+  </script>
+</body>
+</html>

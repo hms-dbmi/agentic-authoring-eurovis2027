@@ -1,0 +1,221 @@
+{
+  "BAR_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me my H3K27ac ChIP-seq data across the whole genome.",
+      "Q": "Create a bar chart of peak values for sample 1 across the whole hg38 genome from H3K27ac-resgen.multivec.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ]
+    }
+  ],
+  "basic-link_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see the segmental duplications on chr1.",
+      "Q": "Display segmental duplications within chr1 (both ends on chr1) as blue arcs connecting the duplicated regions from circos-segdup-edited.txt.",
+      "task": "LOOKUP",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "circos-segdup-edited.txt"
+      ]
+    }
+  ],
+  "circular-arc_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see the genomic connections in the chr1:103.9-104.1 Mb region in a circular layout.",
+      "Q": "Visualize segmental duplications within chr1 (both ends on chr1) on chr1:103,900,000-104,100,000 as a static circular arc diagram from circos-segdup-edited.txt with distinct colors for each connection and a thin black outline.",
+      "task": "LOOKUP",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "circos-segdup-edited.txt"
+      ]
+    }
+  ],
+  "circular-area_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to explore my H3K27ac data for several samples on chr1 in a circular layout.",
+      "Q": "Give me a static circular area chart of the H3K27ac signal for the first four samples on chr1:1-3,000,500, with each sample in its own ring and in a distinct color, and a tooltip showing start position, end position, peak value, and sample on hover, using file H3K27ac.multivec.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "circular-comb-area-arc_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me my H3K27ac data and the segmental duplication connections on chr1 in two circular views.",
+      "Q": "Show two static circular views side by side: an area chart of the first four samples from H3K27ac.multivec on chr1:1-3,000,500, each sample in its own ring and in a distinct color, with a tooltip showing start position, end position, peak value, and sample on hover; and an arc diagram of segmental duplications within chr1 (both ends on chr1) on chr1:103,900,000-104,100,000 from circos-segdup-edited.txt, with distinct colors for each connection and a thin black outline.",
+      "task": "BROWSE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "circos-segdup-edited.txt",
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "circular-heat_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see the distribution of H3K27ac signal across samples on chr1 in a circular layout.",
+      "Q": "I want to see a static circular heatmap of the H3K27ac signal for the first four samples on chr1:1-3,000,500 from H3K27ac.multivec, one ring per sample, and a tooltip showing start position, end position, peak value, and sample on hover.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "combination-four_p_0_oc": [
+    {
+      "query": "I want to explore my H3K27ac data for multiple samples on chr1 in four different ways.",
+      "Q": "Show four views stacked vertically, all for the first four H3K27ac samples from H3K27ac.multivec on chr1:1-3,000,500, each sample in its own row: a line chart with overlaid points (point size encoding peak value), a heatmap, a bubble plot with point size encoding peak value, and a bar chart where each bar spans on the y axis from the minimum to the maximum peak value in its bin, with a black outline. Use a distinct color per sample in all charts except the heatmap. All views have a tooltip showing position, peak value, and sample on hover.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "EX_SPEC_CIRCULR_RANGE_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me my ATAC-seq signal genome-wide in a circular layout.",
+      "Q": "Create a static circular bar chart with a yellow fill for genome-wide ATAC-seq signal from ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector"
+      ]
+    }
+  ],
+  "gray_heatmap_sw_1_0_s_1_0_oc_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to explore my Hi-C data genome-wide.",
+      "Q": "Visualize a static Hi-C contact matrix as a grayscale heatmap across the whole hg19 genome from hic-matrix-1.cooler.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "hic-matrix-1.cooler"
+      ]
+    }
+  ],
+  "LINE_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to look at my H3K27ac signal trends across all chromosomes.",
+      "Q": "Create a genome-wide line chart of the H3K27ac signal for sample 1 from H3K27ac-resgen.multivec across all chromosomes in hg38.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ]
+    }
+  ],
+  "LINKING_TRACKS_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to look at my H3K27ac signal across several samples on chr2 in two different ways.",
+      "Q": "Show two linked tracks on chr2: a line chart for samples 1, 3, and 4 and an area chart for samples 1 and 2, each with samples in separate rows and with the same distinct color per sample across both tracks, from H3K27ac-resgen.multivec.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ]
+    }
+  ],
+  "OVERLAY_TRACKS_LINE_POINT_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me my H3K27ac signal for multiple samples on chr1.",
+      "Q": "Show a line chart with point chart overlaid for the first four H3K27ac samples with different colors and in separate rows on chr1:1-3,000,500, and with point size scaling with peak value from H3K27ac-resgen.multivec.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ]
+    }
+  ],
+  "scatterplot_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see the distribution of H3K27ac peak values for multiple samples on chr1.",
+      "Q": "Create a scatter plot of the H3K27ac signal on chr1:1-3,000,500 from H3K27ac.multivec, with the first four samples overlaid in a single track in distinct colors, point size encoding peak value, and a tooltip showing start position, end position, peak value, and sample on hover.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "stacked-bar_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me the combined H3K27ac signal from multiple samples on chr1.",
+      "Q": "I want to see a stacked bar chart of H3K27ac data with distinct colors for the first four samples on chr1:1-3,000,500 from H3K27ac.multivec, with a tooltip showing start position, end position, peak value, and sample on hover.",
+      "task": "SUMMARIZE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "stratified-area_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Display my H3K27ac signal for several samples on chr1.",
+      "Q": "Display a stratified area chart of the first four H3K27ac samples on chr1:1-3,000,500 from H3K27ac.multivec, each sample in its own row and its own color, with a tooltip showing start position, end position, peak value, and sample on hover.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "stratified-bar-alt_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show me the H3K27ac signal range for multiple samples on chr1.",
+      "Q": "Show a bar chart of the first four samples of H3K27ac.multivec on chr1:1-3,000,500, with a row for each sample in a different color, where each bar's height spans the range from the minimum to the maximum peak value in its bin, with a black outline, and a tooltip showing position, min value, max value, and sample on hover.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac.multivec"
+      ]
+    }
+  ],
+  "TEXT_sw_1_0_s_1_0_oc": [
+    {
+      "query": "I want to see my four H3K27ac samples across the genome drawn as colored letters.",
+      "Q": "Draw the first four samples of H3K27ac-resgen.multivec across the hg38 genome as text marks, relabelling the four samples as the letters A, T, G, and C, each letter in a distinct color and positioned on the y axis by its peak value.",
+      "task": "IDENTIFY",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ]
+    }
+  ],
+  "ex_one_locus_wo-genes_color_cell": [
+    {
+      "query": "Show me the ATAC-seq accessibility for three brain cell types around 10 Mb on chr12, each in a different color.",
+      "Q": "Plot the ATAC-seq insertion signal for Microglia, Oligodendrocytes, and Astrocytes at chr12:10,140,000-10,210,000 on hg38 as three stacked, linked bar chart tracks titled by cell type, from Microglia-insertions_bin100_RIPnorm-resgen.vector, Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector, and Astrocytes-insertions_bin100_RIPnorm-resgen.vector, with Microglia in amber, Oligodendrocytes in green, and Astrocytes in blue.",
+      "task": "COMPARE",
+      "scenario": "S2",
+      "authoring_difficulty": 1,
+      "datasets": [
+        "Microglia-insertions_bin100_RIPnorm-resgen.vector",
+        "Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector",
+        "Astrocytes-insertions_bin100_RIPnorm-resgen.vector"
+      ]
+    }
+  ]
+}
