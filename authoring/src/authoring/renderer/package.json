@@ -9,7 +9,7 @@
   "dependencies": {
     "@gmod/bam": "^1.1.18",
     "generic-filehandle": "^3.4.0",
-    "puppeteer": "^24.0.0"
+    "puppeteer": "^26.0.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
