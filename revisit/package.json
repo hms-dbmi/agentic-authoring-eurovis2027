@@ -107,7 +107,7 @@
     "@typescript-eslint/eslint-plugin": "^8.44.0",
     "@typescript-eslint/parser": "^8.44.0",
     "@vitejs/plugin-react-swc": "^4.1.0",
-    "@vitest/coverage-v8": "5.0.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "^9.36.0",
     "eslint-import-resolver-typescript": "^4.4.4",
     "eslint-plugin-import": "^2.32.0",
@@ -119,6 +119,6 @@
     "jsdom": "^29.1.1",
     "lint-staged": "^16.4.0",
     "typescript": "^5.9.2",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.2"
   }
 }
