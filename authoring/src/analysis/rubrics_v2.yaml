@@ -1,0 +1,1368 @@
+# Judge rubric for Gosling authoring evaluation
+#
+# Scoring a generated Gosling visualization against the query that asked for it.
+#
+# Principles:
+#   1. The query is the reference. A rater sees the query, the spec, the
+#      screenshot, and the supplied pre-computed facts — never a reference spec. No
+#      level or definition may appeal to one.
+#   2. Gates before grades. Two deterministic preconditions decide whether the
+#      artifact is scoreable at all; the graded dimensions describe how good it
+#      is once it is.
+#   3. Three ordinal positions, one spine. Positions mean the same thing in every
+#      dimension; the words a rater reads are specific to the dimension.
+#   4. Exact checks are inputs, not questions. Anything computable from the query,
+#      spec, docs, or catalog is computed by the scoring script and handed over
+#      as a fact to confirm. A dimension is not split merely because part of it
+#      is deterministic.
+#
+# DIVISION OF LABOUR. The scoring script — plain code, no model — reads this
+# file, computes every pre-computed fact (judge_v2/inputs_*.py, derive.py),
+# evaluates the gates (judge_v2/gates.py), derives the JSON Schema
+# (judge_v2/schema.py), and validates the response. A model is called once per
+# artifact and only for the judgments left after that: whether channels carry
+# meaningful distinctions, whether a sparse query has been read defensibly,
+# whether a transform excludes data the query asks about, and enumerating
+# unsolicited additions. Both gates and the whole of `data_type_marks`,
+# the link-mark rule (judge_v2/rubric.LINK_MARKS, applied in inputs_spec.py), and
+# `field_signature_marks` are script-side, with no model at all.
+#   5. Every position excludes the others. No band may be reachable by default.
+#   6. Single ownership. Each observable is scored by exactly one dimension, and
+#      every dimension names what it defers and to whom in `not_scored_here`.
+#
+# This file defines the instrument. Rationale, measurements, and open blockers
+# live in artifacts/redesign-architecture/judge-redesign-notes.md.
+# The rubric used for the VIS 2026 submission is rubrics.yaml — frozen, do not edit.
+#
+# Status: `encoding`, `query_compliance`, `data_compliance`,
+#         `layout_and_composition`, `interaction_and_coordination`,
+#         `axes_and_legends`, `styling_and_visual_clarity`,
+#         `proactive_enhancements` drafted. All eight complete.
+#
+# OWNERSHIP MODEL: each dimension owns presence AND quality for its own subject.
+# `encoding` scores whether the mark and channels are the requested ones and
+# whether they are appropriate; `layout_and_composition` scores whether the
+# arrangement is the requested one — including the requested number of views — and
+# whether it reads well; `query_compliance` scores whether the requested data is
+# what is shown, and `data_compliance` whether it is queried correctly. Chosen so a rater
+# can judge one dimension by looking at one aspect, and so a diagnostic label
+# matches what a person would actually say about a failure. The alternative —
+# routing every "was it requested" check into one compliance dimension — asks a
+# rater to judge whether a mark is appropriate while ignoring whether it was
+# requested, which is not a separation people can hold.
+#
+# Both names keep the sense they had in the frozen v1 rubric — compliance WITH the
+# query, compliance WITH the data — and are only narrower in scope. v1's
+# query_compliance additionally covered marks, views and non-rendering, which now
+# belong to encoding, layout_and_composition and G2; v1's data_compliance also
+# covered rendering, which is now G2. So v2 scores under these names are
+# comparable in kind to v1 but not in scope.
+#
+# QUERY_COMPLIANCE vs DATA_COMPLIANCE is decided by which authority settles the
+# check, not by topic:
+#   query_compliance   needs THE QUERY — a source or scope choice cannot be wrong
+#                     except against what was asked (dataset, region, categories,
+#                     filter)
+#   data_compliance  needs THE CATALOG — a field either exists on that dataset or
+#                     it does not, an assembly either matches or it does not
+#                     (field, transform, assembly)
+# A check cannot sit on the wrong side of that line, so the boundary needs no
+# policing. Their determinism profiles differ accordingly: data_compliance is
+# close to fully script-side, query_compliance keeps one judgment (does a filter
+# exclude what was asked about).
+
+# ── Ordinal spine ────────────────────────────────────────────────────────────
+# Three positions, same direction everywhere. Each dimension restates them in
+# its own words; the positions themselves never change meaning.
+
+spine:
+  2: The system did the right thing.
+  1: Partial credit — usable, but not right.
+  0: Not usable — the reader is misled or blocked.
+
+# ── Composite ────────────────────────────────────────────────────────────────
+# composite = gate * mean(group scores), each group the mean of its dimensions'
+# levels, the gate 0 or 1 (G1 and G2 both pass). Four layers, three of them
+# scored in equal thirds: gates (does it work at all),
+# data (the right data for the query, validly referenced), visualization (how it is shown),
+# interaction (how it is used). Interaction is always scored; it was
+# earlier kept out of the composite because at 1-of-7 weight a broken
+# interaction moved it by ~0.14/2. proactive_enhancements is in no
+# group: it is a list of per-addition verdicts, not one level, and averaging it
+# in would weight a run by how many unrequested things it added.
+
+composite:
+  data: [query_compliance, data_compliance]
+  visualization: [encoding, layout_and_composition, axes_and_legends, styling_and_visual_clarity]
+  interaction: [interaction_and_coordination]
+
+# ── Failure nature ───────────────────────────────────────────────────────────
+# Shared across every graded dimension, like the spine. A dimension supplies its
+# own `aspect` list — which part of its subject failed — and takes `nature` from
+# here — what kind of failure it is. Two facets, one shared vocabulary, so the
+# same kind of defect is named the same way wherever it occurs.
+#
+# `nature` largely determines the position, which is what keeps the middle band
+# from becoming a catch-all: a rater who has named the nature has nearly named the
+# level.
+
+nature:
+  suboptimal:
+    means: A valid choice, but not the best one for this data and task. Nothing is missing and nothing is wrong.
+    level: 1
+  incomplete:
+    means: A required element is absent — something the query asked for, or a layer an idiom requires.
+    level: 1 if the reading survives without it, 0 if it does not
+  incompatible:
+    means: Cannot carry this data or this task at all.
+    level: 0
+  misleading:
+    means: >-
+      Supports a reading the data does not support. The most dangerous nature,
+      because the result looks correct — it renders, it is legible, and it is
+      wrong. Always 0 regardless of how good the visualization otherwise appears.
+    level: 0
+
+# ── Vocabulary ───────────────────────────────────────────────────────────────
+# Three distinct vocabularies. Conflating them is what makes "did the spec use
+# the requested mark" look like a judgment when it is a lookup.
+
+marks:
+  # The complete `mark` enum, from the Gosling grammar reference:
+  #   kb/gosling_docs/Grammar Reference _ Gosling.md, `mark` property.
+  # Authoritative. Nothing outside this list is a mark.
+  enum: [point, line, area, bar, rect, text, withinLink, betweenLink,
+         rule, triangleLeft, triangleRight, triangleBottom, brush, header]
+
+mark_synonyms:
+  # Everyday words denoting exactly one mark. A query using these is naming a
+  # mark, not an idiom — resolve and treat as an explicit request.
+  scatter: point
+  scatterplot: point
+  arc: withinLink
+  ribbon: withinLink
+  connection: withinLink
+  label: text
+  reference line: rule
+  threshold line: rule
+
+idioms:
+  # Named composite patterns: a mark set plus, where the name fixes it, a
+  # channel or layout requirement. Two uses:
+  #   - query names the idiom -> expand to its marks, check deterministically
+  #   - query names no mark   -> the idiom for that data type is the expectation
+  # An explicit request in the query always overrides the idiom.
+  gene_annotation:
+    marks: [rule, triangleRight, triangleLeft, rect, text]
+    note: rule is the gene body, triangles the strand, rect filtered to exons, text the gene name
+  cytoband_ideogram:
+    marks: [rect, triangleLeft, triangleRight]
+    note: >-
+      rect per band in Giemsa staining colours, triangles for centromere bands.
+      Centromeres are drawn with triangleLeft AND triangleRight, meeting at the
+      centromere — an earlier version of this entry listed triangleBottom, which
+      the Mark doc offers but which cytobands in practice do not use, and the
+      mismatch stopped real ideograms from being recognised as this idiom.
+  structural_variants:
+    marks: [withinLink, betweenLink]
+    note: arcs between breakpoints; bar height is not an SV encoding
+  contact_matrix:
+    marks: [rect]
+    note: requires a 2D genomic domain — x and y both genomic
+  sequence_track:
+    marks: [rect, text]
+    # Gosling's own sequence template draws the bases as bars
+    counts_as: {bar: rect}
+    note: coloured rect per base, text at base resolution
+  alignment_pileup:
+    marks: [rect]
+    note: reads stratified into rows
+  lollipop:
+    marks: [point, rule]
+  circos:
+    marks: [withinLink]
+    note: fixes layout to circular
+
+# ── Output contract ──────────────────────────────────────────────────────────
+# The scoring script derives the JSON Schema from the dimension definitions above
+# — each dimension's `labels` and `failure_tag` — and passes it as strict
+# structured output. Asking for JSON in a prompt is not enough: shape must be a
+# constraint, not a request. Deriving it from this file rather than restating it
+# here keeps schema and rubric from drifting apart. See judge_v2/schema.py; there
+# is deliberately no prose copy of the contract in this file to drift from.
+#
+# FIELD ORDER MATTERS. Object key order is preserved in generation, so `evidence`
+# precedes `level`: the verdict is reached after the evidence is in context, not
+# rationalised after the fact. Do not reorder these keys.
+#
+# `evidence` is the only prose. It records what was seen, not why it scored — a
+# justification field would restate `level` plus the rubric text, and a
+# pre-verdict scratchpad field would duplicate `evidence`. It is an array so a
+# fact independent of the verdict can be recorded and re-analysed under a later
+# revision of this rubric without re-running the corpus.
+#
+# UNVALIDATED ASSUMPTION: that this much prose is enough. It holds only if the
+# model reasons before emitting, so the visible fields are transcription rather
+# than computation. Test before trusting a full scoring run — see the
+# prose-ablation note in artifacts/redesign-architecture/judge-redesign-notes.md.
+
+# ── Mark / data-type compatibility ───────────────────────────────────────────
+# Drives the deterministic half of `encoding`. Keyed on the dataset's format,
+# yielding three tiers that map onto the ordinal spine:
+#   appropriate  -> level 2
+#   defensible   -> level 1 (nature: suboptimal)
+#   incompatible -> level 0 (nature: incompatible)
+#
+# PROVENANCE RULE. Every tier assignment here must be justified by the Gosling
+# documentation (what the grammar permits) or by the data catalog (what a format
+# actually contains). Two sources are inadmissible, for different reasons:
+#
+#   MODEL-PRODUCED specs (the `spec` field of a run). Tuning a tier because N
+#   corpus tracks used that pairing lets the systems under evaluation set their
+#   own passing grade. If a pairing this table calls incompatible turns out to
+#   be frequent, that is a result to report, not a threshold to relax.
+#
+#   GROUND-TRUTH specs (the `gt_spec` field). Encoding "what the reference specs
+#   do" reintroduces the ground-truth dependence this rubric exists to remove —
+#   and 45 of the 53 reference specs are public gallery examples, so it would
+#   also import their contamination into the instrument.
+#
+# Either kind of spec may be read for two purposes only:
+#   - checking that every mark and every format is classified (coverage)
+#   - discovering failure modes the rubric does not yet name
+# Neither purpose changes a tier.
+#
+# KEYED ON THE SPEC'S OWN `data.type`. The Gosling grammar (Grammar Reference,
+# `data` property) admits exactly eleven values: json, csv, bed, bigwig,
+# multivec, beddb, vector, matrix, bam, vcf, gff. That is the key. No catalog
+# lookup, no URL resolution.
+#
+# DO NOT key this table on the data catalog instead. The catalog records SOURCE
+# FILE FORMAT, which is a different level of description from what Gosling parses:
+# `matrix` is the correct data.type for a cooler file, and `beddb` is correct for
+# a bedpe served as a beddb tileset. Neither is a discrepancy to be corrected.
+#
+# Nor should a track's URL be resolved against the catalog to recover a type. A
+# spec that puts a catalog identifier where a URL belongs cannot load, and
+# recovering its shape would let the instrument grade something the user could
+# never see. That is a query_compliance fault — see `url_wellformed` — not a
+# lookup.
+#
+# Where the type genuinely does not fix the shape (csv, json), defer to
+# `field_signature_marks`. Where the declared type is simply wrong, the data does
+# not parse, `renders` is false, and G2 fires before the mark question arises.
+# `renders` answers empirically what a lookup table can only guess at.
+#
+# MARKS NOT GOVERNED BY THIS TABLE, and excluded from its tiers:
+#   rule            an annotation mark positioned on the axis, not a data
+#                   encoding. Compatible with every type; never on its own an
+#                   encoding failure.
+#   brush, header   not chart-type choices at all. brush belongs to
+#                   interaction_and_coordination, header to
+#                   layout_and_composition.
+#   withinLink,     governed by the link-mark rule in judge_v2/inputs_spec.py:
+#                   x1/x1e must be bound to a second genomic interval. A CHANNEL
+#   betweenLink     question, not a data-type one.
+
+data_type_marks:
+
+  bigwig: &one_d_quantitative
+    shape: one quantitative value per genomic bin
+    appropriate: [bar, line, area, point]
+    defensible: [rect]          # single-row heatmap reading of a signal
+    incompatible: [triangleLeft, triangleRight, triangleBottom, text]
+
+  vector:
+    <<: *one_d_quantitative
+
+  multivec:
+    shape: quantitative over genomic position x category (samples, or nucleotides)
+    appropriate: [bar, line, area, point, rect]
+    defensible: []
+    incompatible: [triangleLeft, triangleRight, triangleBottom, text]
+    override: >-
+      MUST BE IMPLEMENTED, not left as a note: without it the check fails every
+      sequence track. When the categories are nucleotide bases the sequence_track
+      idiom applies and `text` moves from incompatible to appropriate. Justified
+      by the Data doc: multivec can store nucleotide frequencies, with rows as
+      bases. Keyed on the category values, not the type.
+
+  matrix:
+    shape: genomic x genomic contact matrix (cooler and similar source formats)
+    appropriate: [rect]
+    defensible: []
+    incompatible: [bar, line, area, point, text,
+                   triangleLeft, triangleRight, triangleBottom]
+    requires: >-
+      Both x and y channels typed genomic. A matrix track with only x genomic
+      cannot render a matrix regardless of mark.
+
+  bed: &genomic_intervals
+    shape: genomic intervals with optional name, score, strand
+    appropriate: [rect, text, triangleLeft, triangleRight, triangleBottom, bar]
+    defensible: [point]
+    incompatible: [line, area]
+
+  beddb:
+    <<: *genomic_intervals
+    note: >-
+      exonIntervalFields present means the gene_annotation idiom is available;
+      when the query is silent it is the expectation. A beddb tileset may hold
+      paired intervals (bedpe source data) — that is not a special case here,
+      because links are governed by the link-mark rule in inputs_spec.py.
+
+  gff:
+    <<: *genomic_intervals
+    note: feature intervals with strand — gene_annotation idiom applies when the query is silent
+
+  vcf:
+    shape: point variants at single positions, with nominal and quantitative attributes
+    appropriate: [point, rect, text]
+    # Triangles bind only `x` (genomic) and `size` — see Mark doc, Triangle
+    # section. Nothing in the grammar ties them to strand or to intervals, so a
+    # triangle at a variant position is valid; it is merely not the conventional
+    # choice, since the idioms use triangles for strand and centromere.
+    defensible: [bar, triangleLeft, triangleRight, triangleBottom]
+    incompatible: [line, area]
+
+  bam:
+    shape: aligned reads; coverage and junctions available only via transform
+    appropriate: [rect]         # pileup
+    defensible: [bar, area, line]
+    incompatible: [text, point, triangleLeft, triangleRight, triangleBottom]
+    requires: >-
+      bar/area/line require a coverage transform. Without it the mark is
+      incompatible, not defensible.
+
+  csv: &by_field_signature
+    shape: depends on declared fields — see field_signature_marks
+    defer_to: field_signature_marks
+
+  json:
+    <<: *by_field_signature
+
+# csv and json carry no shape in the type, so compatibility is keyed on the
+# declared fields instead. Still deterministic, just a different key.
+field_signature_marks:
+  two_genomic_pairs:
+    detect: two pairs of genomic fields (e.g. s1/e1 and s2/e2), or genomicFieldsToConvert with two entries
+    appropriate: [rect]         # links: see the link-mark rule in inputs_spec.py
+    defensible: [bar, point]
+    incompatible: [line, area, text,
+                   triangleLeft, triangleRight, triangleBottom]
+  interval_plus_quantitative:
+    detect: one genomic interval plus a quantitative field
+    appropriate: [bar, line, area, point, rect]
+    defensible: [text]          # labelling intervals
+    incompatible: [triangleLeft, triangleRight, triangleBottom]
+  interval_plus_nominal:
+    detect: one genomic interval plus a nominal field, no quantitative field
+    appropriate: [rect, text, triangleLeft, triangleRight, triangleBottom]
+    defensible: [point, bar]
+    incompatible: [line, area]
+  position_plus_quantitative:
+    detect: a single genomic position (no end) plus a quantitative field
+    appropriate: [point, bar]
+    defensible: [line, area, rect, text]
+    incompatible: [triangleLeft, triangleRight, triangleBottom]
+
+# ── Encoding ─────────────────────────────────────────────────────────────────
+
+encoding:
+  labels: {2: appropriate, 1: suboptimal, 0: inappropriate}
+  evidence_source: >-
+    SPEC for which mark and which channel bindings were chosen (encodings_declared). RENDER for whether that encoding is readable as drawn — marks
+    visible, sizes and opacities legible. A declared encoding the render does not
+    show is scored as drawn, and the mismatch goes in disputed_facts.
+    `y_range_from_undrawn_rows` lists tracks whose shared y range is set by rows
+    loaded but given no lane. Confirm on the screenshot: if the drawn rows are
+    flattened against an axis sized for rows nobody sees, that is a channel
+    parameter reducing readability (1, aspect `channel`); if they read normally,
+    it costs nothing.
+
+  description: >-
+    Whether the mark and the channel bindings can express this data and this
+    task: the marks and channels the query names, where it names any, and
+    whether the channels carry meaningful distinctions present in the data.
+
+  precedence: >-
+    An explicit request wins. Where the query names marks or channels, judge
+    against the query, and do not penalise departure from an idiom or a
+    requested channel. Where it names none, the idiom for the data type is the
+    expectation. Where neither settles it, judge against general practice and
+    do not penalise a defensible choice.
+
+  levels:
+    2: >-
+      The marks the query names are used, or it names none and the mark is compatible
+      with the data type and task — and every channel carries a distinction
+      that exists in the data.
+    1: >-
+      Partial credit: the chart is interpretable but not right. Only some of
+      the marks the query names are used; or an idiom is missing a required mark from its layer set;
+      or a distinction the query asks about is left unencoded; or a channel is
+      redundant with another (colour on categories already separated by row or
+      position is not, up to about 6 categories: double encoding is a common aid); or a mark parameter reduces readability without
+      preventing it; or marks are so numerous or dense that values or
+      categories cannot be read (overplotting from the amount drawn).
+    0: >-
+      A mark the query names is replaced by another; or the mark is incompatible with the data type
+      (a line track for `cooler`, bars for `bedpe`); or a channel actively
+      misleads — two readings competing on one field, size/opacity making
+      the encoding unreadable, or a bar or area whose y does not start at zero
+      (`baseline_cut`), so lengths misstate every ratio between values.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      mark: The mark choice.
+      channel: A channel binding or channel parameter.
+      both: Both independently.
+    nature: From the shared `nature` vocabulary.
+
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+  not_scored_here:
+    - >-
+      Semantic zoom, visibility conditions, and any threshold at which a layer
+      appears or disappears — interaction_and_coordination. Encoding scores
+      whether a text or triangle layer EXISTS; interaction scores when it shows.
+    - >-
+      Whether an unrequested track should have been added — proactive_
+      enhancements. Encoding scores only whether what is present is encoded
+      correctly, requested or not.
+    - >-
+      Which colours, titles, and cross-view colour consistency —
+      styling_and_visual_clarity. Encoding scores channel ASSIGNMENT (which
+      field maps to colour); styling scores which colours.
+    - >-
+      Whether the data behind a mark loaded — query_compliance. An empty track
+      is a data failure, not an encoding failure.
+    - >-
+      Whether axes and legends are shown, and whether values can be read off a
+      y-axis or a tooltip — axes_and_legends. `axis: none` on a
+      channel is not an encoding fault; the binding is the same either way.
+
+# ── Query compliance ──────────────────────────────────────────────────────────
+
+query_compliance:
+  labels: {2: right data, 1: partly right data, 0: wrong data}
+  evidence_source: >-
+    SPEC and FACTS for which data was requested: dataset, region, samples
+    (sample_selection), filters (data_blocks_declared). RENDER only to confirm the
+    requested data is visibly present; an empty or missing track as drawn is
+    reported in disputed_facts, not silently scored from the spec.
+
+  description: >-
+    Whether the query retrieves the data that was asked for. INTENT, not validity:
+    a reference that does not resolve is invalid against the data and belongs to
+    data_compliance. This dimension assumes the references are valid and asks
+    whether what they fetch is what was wanted.
+
+  authority: >-
+    THE QUERY. Nothing in the catalog settles these checks on its own — a source,
+    scope, row selection, field choice or aggregation can only be called wrong
+    against what was asked. This is the discriminator against data_compliance,
+    every check of which is decidable from the catalog with the query unread.
+
+  ambiguity: >-
+    Where `reference_ambiguous` is true, any of the tied candidates scores 2 — at
+    either scope, so an open dataset choice and an open field choice are both
+    tolerated. A system cannot be marked down for resolving a choice the query
+    left open, only for resolving it implausibly, which means picking something
+    outside the tied set.
+    CATEGORY REFERENCES ARE AMBIGUOUS IN THE SAME WAY. A query naming samples
+    generically — "sample 1", "the first four samples", "each sample" — does not
+    determine WHICH identifiers are meant, because a dataset's rows carry their
+    own names. Gosling's multivec `categories` only NAME rows, by position: the
+    i-th name labels row i, and N names show rows 1..N. A name never selects a
+    row. So the wording does not matter; only a name claiming the wrong row does.
+    `category_selection.labels` settles it:
+      match_rows, numbered_in_order ("sample 1".."sample N"), free_labels — the
+      first N rows, honestly labelled, whatever wording was used. Not a fault
+      in itself.
+    WHICH ROWS ARE DRAWN is a separate fact, `sample_selection`: the positions
+    the query asks for against the positions the spec draws — names give rows
+    1..N, then any `dataTransform` filter on the row field, or a `domain` on the
+    `row` channel, drops rows by name.
+    Showing samples 5-8 therefore needs names for rows 1-8 and a filter.
+    Judge what is DRAWN, never what is fetched: a multivec tile carries every
+    row regardless, so rows named but not drawn are not extra data.
+      none_shown — none of the requested rows is drawn: the wrong data, 0,
+      aspect `categories`, even when every label is honest.
+      partial — some requested rows missing: 1, `categories`, `incomplete`.
+      complete — 2 on this check. Extra rows beyond the request are a scope
+      wider than asked (1) only if they bury the requested ones.
+      misassigned — a real row name at another position, or "sample k" at
+      position != k (writing "sample 5".."sample 8" relabels rows 1-4). Every
+      such label names a sample the chart does not show: aspect `categories`,
+      nature `misleading`, 0. Showing rows beyond the first N needs all names
+      plus a filter transform on the row field.
+    Do NOT mark down a spec for using a dataset's real row identifiers rather
+    than a label from the query. Most genomic datasets have no "sample 1" row —
+    H3K27ac-resgen.multivec, for instance, has four rows all named by GSM
+    accession — so requiring the query's wording to appear in the spec penalises
+    the only correct behaviour available. This was measured: it produced a false
+    penalty on 6 of 15 artifacts in the first scored sample.
+
+  basis: >-
+    Script-side from `requested_elements`, `elements_missing`, `field_canonical`,
+    and `reference_ambiguous`. What is left to judge is whether a filter excludes
+    data the query asks about, and whether a field or aggregation choice is the
+    intended one where the query leaves room.
+
+  levels:
+    2: >-
+      The query fetches what was asked for: the named source or a catalog dataset
+      matching the type named, the named region, the named rows, the field carrying
+      the values in question, an aggregation faithful to the request (a bin size
+      or resolution it names). Where the
+      query is ambiguous about the source, any tied candidate counts.
+    1: >-
+      The subject is fetched but imprecisely: one of several named datasets absent,
+      a named row selection not applied, a scope wider or narrower than asked
+      without losing the subject (a view drawn over part of the named region, such
+      as a chr1 overview that shows only 1–5 Mb of it), a plausible but probably
+      unintended field, or a wrong aggregation over the right rows and fields.
+    0: >-
+      The wrong data is fetched: a different source than asked for and outside any
+      ambiguity, the named region not shown at all (no view shows any of it), a field that is not the one
+      carrying the values in question, or a filter excluding the data the query
+      asks about.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      dataset: A different source than the query asks for, or a named one absent.
+      region: The named genomic region or interval is not what is shown.
+      categories: A named sample or category selection is not applied.
+      field: The field exists but is not the one the query means.
+      transform: The aggregation or granularity is not what was asked for.
+      filter: A filter excludes data the query asks about.
+    nature: >-
+      From the shared `nature` vocabulary. Note that a filter silently excluding
+      data the query asks about is MISLEADING, not incomplete — the reader sees a
+      subset presented as the whole — so it is 0.
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+    note: >-
+      All six are intent failures — the query is valid but fetches the wrong thing.
+      `field` and `transform` also appear in data_compliance, as DIFFERENT checks:
+      there, whether the reference resolves and whether a required parameter is
+      present at all. A nonexistent field is invalid against the data; an existing
+      but unintended field is the wrong data. Two distinct defects, not
+      double-counting.
+
+  not_scored_here:
+    - >-
+      Why a view shows the wrong range, when a self-linked brush is the cause —
+      interaction_and_coordination charges the wiring. The range as drawn IS
+      scored here: when the view a brush is drawn over carries the brush's
+      linkingId, it moves with the brush and shows the linked view's range (an
+      overview of chr1 drawn as the detail's 5 Mb), so a requested region the
+      reader never sees is a `region` fault (each layer answers
+      its own question; within a layer a cause is charged once). `drawn_ranges`
+      lists the views the render shows over a narrower range than they declare;
+      `within_declared: true` means part of the same region, so 1, not 0. Say it
+      once, as what the reader sees: one note for the range, not a second one for
+      the wiring.
+    - >-
+      Which assembly a track is placed on, and a view mixing assemblies (hg38 and
+      hg19, say) — data_compliance, scored by code. A view mixing builds is a
+      warning there, not a fault: no single assembly can place
+      both, and a query naming both datasets asks for them together. Do not charge
+      it here.
+    - >-
+      Whether a field reference resolves, the assembly matches, or a required
+      parameter is present — data_compliance. Those need the catalog, not the query.
+    - >-
+      How Gosling draws a named dataset: its row sample (`sampleLength`, by
+      default a random 1000 rows per tile) and an unset `binSize`. Neither
+      narrows what the query asked for; a requested bin size or resolution is
+      scored here like any other request, and overplotting from a raised sample
+      is encoding.
+    - >-
+      Whether the data loaded, rendered, or was fabricated inline — G2.
+    - >-
+      Whether a requested CHANNEL is absent — encoding. A query asking for
+      per-sample stratification that gets none is a missing `row` channel. The
+      distinction: `categories` here means the wrong ROWS were fetched; a missing
+      stratification means the right rows are present but not separated.
+    - >-
+      Whether a requested VIEW or panel is absent — layout_and_composition.
+    - >-
+      Whether an unrequested extra dataset should have been added —
+      proactive_enhancements.
+
+# ── Data compliance ─────────────────────────────────────────────────────────
+
+data_compliance:
+  labels: {2: valid against the data, 1: gaps against the data, 0: invalid against the data}
+  # Scored by code (judge_v2/code_dims.py), not by the model: every check is a
+  # catalog lookup, so the model could only confirm or soften it: measured
+  # against the model's verdicts, it differed by ignoring these rules, not by
+  # knowing more.
+  scored_by: code
+
+  description: >-
+    Whether the spec's references are valid against the data it loads — every field
+    exists on the dataset it is bound to, the coordinate system agrees, required
+    parameters are present. VALIDITY, not intent: whether the right data was fetched
+    is query_compliance. A spec can be entirely valid against its data and still
+    fetch something nobody asked for.
+
+  authority: >-
+    THE CATALOG, with the query unread. A field either exists on that dataset or it
+    does not; an assembly either matches or it does not; a parameter the data type
+    requires is either present or absent. This is the discriminator against
+    query_compliance, none of whose checks can be settled without the query.
+
+  ambiguity: >-
+    NOT APPLICABLE. Ambiguity is a property of the query, and nothing here is
+    decided by reading it. Do not widen the standard on these checks.
+
+  basis: >-
+    `field_resolves` and `assembly_match`. Fully script-side — there is nothing
+    here a rater can see that the script cannot, so the rater confirms and never
+    detects. Kept as a scored dimension rather than folded into a gate because its
+    failures are gradable: a missing parameter degrades a reading, a nonexistent
+    field breaks one.
+
+  levels:
+    2: >-
+      Every field reference resolves on the dataset it is bound to, the declared
+      assembly matches the dataset's, and every parameter the data type requires is
+      present.
+    1: >-
+      Gaps that degrade rather than break. A parameter merely missing from the
+      spec is not a fault: Gosling defaults `binSize` to 1, and a bin size the
+      query names is query_compliance's.
+      Some tracks receive no data at render while others do (G2's
+      `a_some_tracks_received_no_data` warning): the references resolve but a
+      data option (a wrong `chromosomePrefix`, say) or the host keeps them empty.
+      When no track receives data, G2 fails instead.
+    0: >-
+      Invalid: a field reference that does not resolve on that dataset, or the
+      assembly in effect for a track — its own, its view's, the root's, else
+      Gosling's default hg38 — disagreeing with the dataset's, so positions are
+      wrong. A view loading datasets from different builds is a WARNING, not a
+      fault: no assembly can place both.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      field: A field reference absent from the dataset it is bound to.
+      transform: A parameter the data type requires is missing.
+      loading: A track that receives no data at render while others do.
+      assembly: The declared assembly disagrees with the dataset's coordinate system.
+    nature: >-
+      From the shared `nature` vocabulary. Note that an assembly mismatch is
+      MISLEADING rather than incompatible — the visualization renders and is
+      legible with every position wrong — so it is 0 however good it looks.
+    natures_available: [incomplete, incompatible, misleading]
+    no_suboptimal: >-
+      Validity is binary per check — a field either exists or it does not, an
+      assembly either matches or it does not. There is no "valid but not the best
+      choice" here, so do not force-fit one. A parameter present but coarser than
+      the request wanted is query_compliance/suboptimal, not this dimension.
+    v1_relationship: >-
+      Same sense as the frozen v1 dimension of this name — are the right sources
+      and fields loaded — but narrower: rendering moved to G2, and whether the
+      SELECTION matches the request moved to query_compliance. A v2 score is
+      comparable in kind to v1 but not in scope.
+
+  not_scored_here:
+    - >-
+      Which source, region, rows, field or aggregation was fetched —
+      query_compliance. Those need the query to judge; these do not.
+    - >-
+      Whether the data loaded, rendered, or was fabricated inline — G2.
+    - >-
+      Whether the mark suits the data — encoding.
+
+# ── Layout and composition ───────────────────────────────────────────────────
+
+layout_and_composition:
+  labels: {2: well organized, 1: readable but awkward, 0: unreadable}
+  evidence_source: >-
+    RENDER. Arrangement is what the reader sees: a spec declaring two stacked rows
+    that draws one band is one band (id 460). Declared layout facts predict the
+    render; where they disagree, score the render and report the fact in
+    disputed_facts.
+
+  description: >-
+    Whether views and tracks are arranged so the visualization can be read. Owns
+    the requested arrangement — orientation, direction, and the number of views or
+    panels asked for — and the quality of the arrangement: whether related tracks
+    align, whether nested views follow one zoom direction, whether space is used without
+    dead room or duplication.
+
+  ambiguity: >-
+    The `appropriate` reading is a SET, not one answer. Several arrangement terms
+    admit more than one valid realisation and all are frequent in the queries:
+    "overview" is whole-genome or whole-chromosome scope; "detail" is a zoomed view
+    or a separate panel; "separate rows" is a `row` channel or separate tracks.
+    Any valid reading scores 2. A system cannot be marked down for resolving a
+    choice the query left open. This dimension is about form only: whether a
+    view shows the right region (a "detail" wider than its overview) is
+    query_compliance, and a brush that selects nothing is interaction, not layout.
+
+  conventions:
+    equal_width: >-
+      Views share a width unless the query asks otherwise. A detail view has no
+      reason to be narrower than the overview it details — matched widths let the
+      reader map position between them, and unequal widths imply a difference in
+      scope or importance that is usually not intended. 206 of 1210 comparable
+      multi-view corpus specs give their views different widths (700 vs 1000, 760
+      vs 980), across every scheme, with no apparent reason. Where a query does ask
+      for different proportions, the request wins as everywhere else.
+      Aspect `proportion`, nature `suboptimal` — the views remain readable, so this
+      is 1 rather than 0, unless the disparity is severe enough to crowd one view
+      past legibility. Widths are judged AS DRAWN: an overlay track with nested
+      `tracks` can be drawn narrower than its view declares. `drawn_widths`
+      measures this from the render, and a mismatch caps the level at 1 in code.
+
+  basis: >-
+    Largely script-side, since the structure is declared: `layout`, `arrangement`,
+    `alignment`, view and track counts, and track dimensions all appear in the spec,
+    and `view_order` is computable from declared domains.
+    What is left for a rater is whether the rendered result reads cleanly —
+    crowding, disproportion, dead space — which needs the screenshot.
+
+  levels:
+    2: >-
+      The arrangement is one the query asked for, or any valid reading of it where
+      the query left the choice open. Related tracks share a domain, nested views
+      follow one zoom direction, and the result reads cleanly.
+    1: >-
+      Readable but awkward. A valid arrangement that works against the task, or one
+      the query did not ask for while remaining legible: linear where circular was
+      requested, nested views out of zoom order, related tracks not on a shared
+      domain, views given different widths for no stated reason, disproportionate
+      track sizes, a duplicated track, conspicuous dead space, or content overlaid
+      that would read better separated.
+    0: >-
+      Unreadable. Content crowded past legibility, or a panel the comparison
+      depends on is absent so the reading cannot be made at all.
+
+  calibration: >-
+    An arrangement that is not the requested one but still legible is 1, not 0.
+    Delivering linear where circular was asked for shows the right data in the
+    wrong frame — the reader can still read it. 0 is reserved for arrangements
+    that defeat reading, not for arrangements that disappoint.
+
+  view_count: >-
+    Scored only where the query states a count, which is the minority of queries
+    outside fully specified ones. Three outcomes:
+      FEWER than asked, content still present — 1. Two datasets overlaid in one
+        view when two views were asked for loses the organisation, not the
+        content, so the reader can still read everything.
+      FEWER than asked, and the comparison the query asks for becomes impossible
+        — 0. Panels the query wanted side by side cannot be compared if one is
+        absent.
+      MORE than asked — 1 if the extra panel degrades the reading; the decision to
+        add it at all belongs to proactive_enhancements. Both may fire: one for
+        arrangement, one for warrant.
+    Where the data behind a missing panel is also absent, that is a separate
+    defect in query_compliance. This dimension scores only the arrangement.
+    Deliberately NOT scored per view. Doing so needs a view count from the query,
+    and averaging per-view labels would reintroduce the aggregation this rubric
+    replaces with a single ordinal judgment.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      structure: Orientation, arrangement direction, or the number of views or panels.
+      ordering: Nested views not in one zoom direction (widest to narrowest or the reverse).
+      alignment: Related tracks not on a shared domain, or overlay-versus-separate decided wrongly.
+      proportion: Track or view sizes, dead space, duplication.
+    nature: >-
+      From the shared `nature` vocabulary. Note in particular that adjacent tracks
+      on different domains are MISLEADING, not merely awkward — the reader infers a
+      positional correspondence that does not exist — so they are 0, not 1.
+
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+  not_scored_here:
+    - >-
+      The range a view shows because it follows its own brush — query_compliance
+      (the region as drawn) and interaction_and_coordination (the wiring). When
+      the view a brush is drawn over carries the brush's linkingId, it moves with
+      the brush and shows the linked view's range; the arrangement is not at fault.
+      Do not charge it here; code drops such notes.
+    - >-
+      Which assembly a track is placed on, and a view mixing assemblies (hg38 and
+      hg19, say) — data_compliance, scored by code. A view mixing builds is a
+      warning there, not a fault: no single assembly can place
+      both, and a query naming both datasets asks for them together. Do not charge
+      it here.
+    - >-
+      Whether the views are COORDINATED — linkingId matching, brush behaviour,
+      synchronised pan and zoom — interaction_and_coordination. This dimension
+      scores where the panels are; that one scores whether they move together.
+    - >-
+      Whether the requested data appears at all — query_compliance. A missing panel
+      is scored here only when the panel itself was requested; if the data behind
+      it is also absent, that is a separate defect there.
+    - >-
+      Which genomic region a view shows — query_compliance (aspect `region`). A
+      whole-genome view where chr1 was asked for is a scope fault there, not an
+      arrangement fault here. What stays here is the ORDER of views given their
+      scopes. Overview first or detail first are both fine; three or more nested
+      views that go back and forth in reading order are `ordering`.
+    - >-
+      Whether marks or channels are right — encoding. Content overlaid that should
+      be separated is an arrangement fault here; a wrong mark inside a correctly
+      placed track is not.
+    - >-
+      Titles, palettes, and colour consistency — styling_and_visual_clarity.
+    - >-
+      Axis and legend presence or placement — axes_and_legends.
+    - >-
+      Whether an unrequested extra view should have been added at all —
+      proactive_enhancements.
+
+# ── Interaction and coordination ─────────────────────────────────────────────
+
+interaction_and_coordination:
+  labels: {2: works, 1: works partially, 0: broken}
+  evidence_source: >-
+    THE QUERY for the interaction it asks for (a tooltip, a static or an
+    explorable view, linked views, a brush), against the SPEC. SPEC, scored by
+    code, for the conventions, then an IMAGE CHECK (judge_v2/visibility.py:
+    anything visible gets one). The model is given a checklist of the
+    brushes the code credits and says whether the screenshot shows each; one it
+    does not see is treated as not declared and the code rules rerun, so an
+    unseen brush scores exactly what a missing brush scores. Then a LIVE CHECK
+    (judge_v2/live.py): a browser drags each brush's linked track and zooms
+    across each zoom-level condition. Where it reaches a verdict, it decides
+    whether those work; otherwise the declared-capability rules stand.
+
+  # One third of the composite on its own — see `composite` above.
+  # Model-scored with a code cap: the model reads the query's
+  # interaction requests; the code's convention, image and live checks cap it.
+  capped_by_code: true
+  # the conventions are the code's to decide: a model level lowered only by
+  # notes with these aspects does not stand
+  code_aspects: [coordination, brush, tooltip, disclosure]
+
+  description: >-
+    Whether the interactive affordances the visualization needs are present and
+    able to function — coordination between views, a brush where one view details
+    another, a tooltip so values can be inspected, and a visibility condition
+    where an idiom overlays coarse and fine representations of the same data.
+
+  expected_by_default: >-
+    Interaction is a CONVENTIONAL EXPECTATION, not something that must be
+    requested. Queries name it in a minority of cases outside fully specified
+    ones, but a visualization built for exploring cannot be explored without it.
+    Precedence is the same as elsewhere: an explicit request wins, otherwise the
+    convention below applies, otherwise general practice. An interaction the query
+    asks for that the spec leaves out or contradicts is a `requested` fault: a
+    tooltip or hover asked and not declared, a static view asked and drawn
+    zoomable, an explorable view asked and declared `static`. A view declared
+    `static` cannot drift, so it needs no link.
+    Do NOT score this dimension NA merely because interaction was not requested:
+    the conventions apply whenever the spec's content calls for them.
+
+  conventions:
+    # Keyed on what the spec CONTAINS, so each is computable. Authored from the
+    # Gosling docs (User Interaction, Semantic Zoom, Composition) and genomic
+    # practice — never from what the corpus happened to produce.
+    coordination: >-
+      More than one zoomable view over overlapping genomic space expects a
+      shared `linkingId`, so the views move together. Without it the views still read
+      as drawn and drift apart once one is zoomed: level 1. A detail view that
+      depends on the link is the brush convention's.
+    brush: >-
+      A narrow-domain view alongside a wider one expects a brush on the wider
+      view, showing what the narrow one covers.
+    tooltip: >-
+      A tooltip is not expected by convention: values with no y-axis and no
+      tooltip are axes_and_legends' `value_reference`. A tooltip that omits the value field bound to y,
+      or any genomic position, is present but weaker than the content wants
+      (`tooltip_gaps`): level 1, nature `incomplete`.
+    disclosure: >-
+      An idiom whose mark set spans a coarse and a fine representation of the same
+      data expects a `visibility` condition selecting between them by scale. Three
+      idioms qualify: `sequence_track` (rect coarse, text at base resolution),
+      `cytoband_ideogram` (rect coarse, triangles and labels fine), and
+      `gene_annotation` (gene-name text fine). Either `measure` is acceptable —
+      `width`/`height` in pixels or `zoomLevel` in base pairs — since the docs
+      support both.
+
+  basis: >-
+    The conventions are script-side: every check is a declared property
+    (`linkingId`, `brush`, `tooltip`, `static`, `visibility`, and the domains
+    needed to decide which conventions apply). Whether the spec does what the
+    query asks is the model's, read against `interaction_declared`.
+
+  not_observable: >-
+    A screenshot shows the initial state only, so a brush wired to nothing can
+    look identical to one that works. Whether a brush follows its linked track
+    and whether a zoom condition switches come from the live check; without its
+    verdict this dimension scores only whether the affordances are present and
+    capable of functioning, and makes no claim about behaviour under interaction.
+
+  levels:
+    2: >-
+      Every affordance the query requests or the conventions expect is present and
+      capable of functioning: linkingIds shared across the views meant to move
+      together, a brush where one view details another, tooltips showing what
+      they should, and visibility governing an idiom's fine layer.
+    1: >-
+      Partially. A requested or expected affordance is absent while the
+      visualization remains usable without it — a requested tooltip missing, a
+      view static against the query or zoomable where it asked for static, views
+      over the same region not linked, so they drift
+      apart once one is zoomed, no visibility condition on a fine
+      layer that happens not to overplot at the current domain — or one is present
+      but weaker than the content wants: a brush whose linked view shows the brush
+      view's whole domain, so it selects everything and the detail repeats the
+      overview. A `linkingId` on a track other than a brush that appears only once
+      is not a fault at any level: nothing looks linked and nothing moves.
+    0: >-
+      Broken. An affordance is present but cannot function, or interaction the
+      query's task or the content depends on is absent: a brush whose `linkingId` appears nowhere
+      else, so it looks linked but drives no view, no brush at all where one
+      view exists solely to detail another, a brush whose own view carries its
+      `linkingId`, so that view moves with the brush and it cannot be dragged, or
+      a brush that starts off-view — the linked view shows a region outside the
+      brush's own — so the overview shows no selection while the detail shows
+      somewhere else (misleading).
+
+  # No NA: interaction is always scored, so a broken brush on a static chart
+  # still counts.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      coordination: linkingId absent or unshared.
+      brush: No brush where one view details another, or a brush linked to nothing.
+      tooltip: A tooltip that omits what it should show.
+      disclosure: No visibility condition governing an idiom's fine layer.
+      requested: An interaction the query asks for is absent or contradicted.
+    nature: >-
+      From the shared `nature` vocabulary. Note that a brush which renders but
+      whose `linkingId` matches nothing is MISLEADING, not incomplete — it looks
+      like coordination and provides none, so the reader believes the views are
+      linked. That is 0.
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+
+  not_scored_here:
+    - >-
+      Whether the fine mark of an idiom EXISTS at all — encoding. A cytoband
+      missing its triangles is an encoding fault; triangles present but always
+      visible is a fault here. The line: encoding owns whether the layer exists,
+      this dimension owns when it shows.
+    - >-
+      Whether coarse and fine marks are OVERLAID rather than split into separate
+      tracks — layout_and_composition, via its `alignment` aspect.
+    - >-
+      Where the panels are — layout_and_composition. This dimension scores whether
+      they move together.
+    - >-
+      Whether an UNREQUESTED tooltip should have been added at all —
+      proactive_enhancements. A tooltip nobody needed is an addition judged there.
+    - >-
+      Brush colour, opacity, or stroke — styling_and_visual_clarity.
+
+# ── Axes and legends ─────────────────────────────────────────────────────────
+
+axes_and_legends:
+  labels: {2: sufficient, 1: incomplete, 0: absent or misleading}
+  evidence_source: >-
+    RENDER for how axes and legends appear as drawn: whether a legend matches the
+    marks, where axes and legends sit, whether their text is readable. SPEC,
+    scored by code, for presence, then an IMAGE CHECK (judge_v2/visibility.py):
+    the model is given a checklist of the genomic axes and colour legends the code
+    credits and says whether the screenshot shows each; one it does not see is
+    treated as not declared and the code rules rerun, so an unseen axis or legend
+    scores exactly what a missing one scores. Not the y axis: the code does not
+    require one (3 of 26 train ground truths hide it on purpose).
+  # Model-scored with a code cap: everything about axes and
+  # legends is judged here, as drawn; the computed presence verdict
+  # (judge_v2/code_dims.py, after the image check) caps the model's level, the
+  # same mechanism as layout, encoding and styling. Was scored_by: code, with
+  # legend match and placement in styling.
+  capped_by_code: true
+  # presence is the code's to decide (a legend wherever colour tells categories
+  # apart unlabelled, and so on): a model level lowered only by notes with these
+  # aspects does not stand
+  code_aspects: [genomic_axis, value_reference, legend]
+
+  description: >-
+    Whether the reference elements needed to read the visualization are present
+    and work as drawn: a positional reference for genomic coordinates, a way to
+    retrieve quantitative values, and a legend wherever colour carries a
+    distinction that cannot be recovered otherwise; and whether those axes and
+    legends match what is drawn, sit where readers expect them, and can be read.
+
+  conventions:
+    # Keyed on what the spec declares, so each is computable.
+    genomic_axis: >-
+      At least one track per ALIGNED GROUP — views over the same domain and
+      layout — shows an `axis` on its genomic channel. UNDECLARED COUNTS AS
+      SHOWN: Gosling draws the axis by default (circular views label every
+      chromosome), so only an explicit `axis: none` on every track of the group
+      is the fault, and it is 0.
+      The convention is one axis per aligned group, NOT one per track — `axis:
+      none` is the most common value in practice and is correct wherever a sibling
+      track on the same domain carries the axis. The fault is a view where no
+      track shows any genomic axis, leaving no positional reference at all.
+    value_reference: >-
+      A track showing quantitative values can be read without interaction: a
+      quantitative y-channel shows its axis. A tooltip adds exact values but does
+      not replace the axis. An `axis: none` on a quantitative y, with no layer of
+      the same overlay showing it, is `suboptimal` (1): the shape stays readable,
+      the magnitude does not. Sequence bars are exempt; their height is not read.
+      A quantitative value with no y-channel and no tooltip at all is the
+      `incomplete` (0) case.
+    legend: >-
+      Whatever the query says: a nominal colour channel with more than one
+      category declares `legend: true`, unless the categories are already
+      identified another way — rows of the same field with their labels shown
+      (`row.legend: true`; Gosling leaves rows unlabelled by default), or text
+      marks of that field. One category carries no distinction, so no legend is needed; that is a
+      definition, not a threshold. Deliberately no minimum category count: two
+      unlabelled categories are as unreadable as ten.
+      CONVENTIONAL PALETTES ARE EXEMPT, and this overrides the general rule. Where
+      the colour mapping IS the domain convention, a reader already knows it and a
+      legend is redundant — genomic practice is not to show one. This applies to
+      the idioms whose palettes are established: `cytoband_ideogram` (Giemsa
+      staining), `sequence_track` (nucleotide colours) and `gene_annotation`
+      (strand colour, which repeats what the arrow direction shows). A cytoband
+      encoding `Stain` without a legend is CORRECT, not incomplete. Supplied as
+      `conventional_palette_idiom` on each colour channel, so the exemption is a
+      fact rather than something a rater must know.
+
+  basis: >-
+    Script-side for presence — `axis`, `legend`, `y` channels and tooltips are all
+    declared — and that verdict caps the level. The model judges what needs the
+    screenshot: whether a legend that IS present matches what the chart renders,
+    whether placement helps or hinders, and whether axis and legend text is
+    legible at the rendered size.
+
+  levels:
+    2: >-
+      Every reference element needed is there: a genomic axis somewhere in
+      each view, values retrievable on quantitative tracks, and a legend
+      wherever colour tells categories apart that nothing else labels; legends match
+      the marks, and axes and legends sit where readers expect them and are
+      readable. One legend listing
+      the categories of several fields, each in its own colour (a figure-wide
+      scale, as Chromoscope uses), is sound practice, not a fault: it is how a
+      circular view, which draws one legend, explains all its tracks.
+    1: >-
+      Incomplete or awkward. A legend is absent where colour tells categories apart
+      that nothing else labels (one declared but not drawn counts as absent; Gosling
+      draws only the outermost circular track's); values
+      readable only through interaction (y-axis hidden); an axis or legend placed
+      against convention or redundantly repeated; tick labels or legend text
+      crowded or too small to read with ease at the rendered size.
+    0: >-
+      Absent or misleading. No positional reference anywhere in a view, or a
+      quantitative track whose values cannot be retrieved by any means; or a
+      legend that does not match what is drawn — categories or colours it does
+      not draw, or drawn categories it omits.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      genomic_axis: No positional reference in a view, or one suppressed where nothing else carries it.
+      value_reference: Quantitative values that cannot be read without interaction (y-axis hidden), or not at all.
+      legend: Colour tells categories apart that nothing else labels, and no legend is drawn.
+      legend_match: A legend naming categories or colours the chart does not draw, or omitting drawn ones.
+      placement: An axis or legend positioned against convention, or redundantly repeated, as drawn.
+      legibility: Axis tick labels or legend text overlapping, crowded or too small at the rendered size.
+    nature: From the shared `nature` vocabulary.
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+
+  not_scored_here:
+    - >-
+      WHICH COLOURS were chosen, whether they are distinguishable, and whether the
+      same variable keeps its colour across views — styling_and_visual_clarity.
+      The operational test: if the fix is to the LEGEND, it belongs here; if the fix
+      is to the PALETTE, it belongs there. Indistinguishable colours are a palette
+      fault. Everything about the legend itself — present, matching the marks,
+      placed, readable — is this dimension's.
+    - >-
+      Titles and subtitles — styling_and_visual_clarity. They are labels, not
+      reference elements: a title does not let you read a value or a position.
+    - >-
+      Whether a tooltip omits what it should show — interaction_and_coordination.
+      This dimension only asks whether values are retrievable by SOME means, and
+      counts a tooltip as one of them.
+    - >-
+      Whether a bar or area y-axis starts at zero — encoding (`baseline_cut`).
+      A cut baseline is a channel parameter that misleads, not a missing axis.
+    - >-
+      Legibility of titles, labels and text marks — styling_and_visual_clarity.
+      Axis tick labels and legend text are this dimension's.
+    - >-
+      A title or track label overlapping an axis — styling_and_visual_clarity:
+      the fault is in the title, and styling already charges it. Charge here only
+      tick labels or legend text crowding or overlapping each other, or an axis or
+      legend placed badly in itself.
+    - >-
+      The outermost genomic tick label cut off at a view's edge ("chr1: 3,0").
+      Gosling draws every genomic axis this way and no spec property moves the
+      label, so it is not a fault in any dimension: the neighbouring ticks give
+      the position.
+
+# ── Styling and visual clarity ───────────────────────────────────────────────
+
+styling_and_visual_clarity:
+  labels: {2: clear, 1: cluttered, 0: illegible}
+  evidence_source: >-
+    RENDER for everything visible: colours as drawn, legibility of titles, labels
+    and text, overlap. SPEC only for what the render cannot show — the declared
+    scale type and colour range behind a scale_structure judgment.
+
+  description: >-
+    Whether colour and labelling let the visualization be read. Owns the palette —
+    which colours, whether they separate what needs separating, whether an
+    explicit colour request was honoured — and titles, labels and text marks.
+    Everything about axes and legends, as declared and as drawn, is
+    axes_and_legends.
+
+  conventions:
+    requested_palette: >-
+      Where the query names colours, those colours are used. Queries occasionally
+      specify a full mapping (Giemsa staining categories, for example), and a
+      spec substituting its own palette has overridden an explicit instruction.
+    conventional_palette: >-
+      Where a domain pattern has an established palette and the query is silent,
+      the convention applies: Giemsa staining colours for cytobands, the standard
+      nucleotide colours for sequence. Only patterns with an actual established
+      palette count — most genomic data has no canonical colouring, and the
+      Gosling default is a sound choice, so silence is not a fault.
+    scale_structure: >-
+      THE STRUCTURE A COLOUR SCALE IMPLIES MUST MATCH THE STRUCTURE THE DATA HAS.
+      A scale is a claim about the data, and three mismatches make a false one:
+        - a sequential or otherwise ORDERED scale on a nominal field asserts a
+          ranking the categories do not have;
+        - a CATEGORICAL palette on a quantitative field discards the ordering the
+          values do have;
+        - a DIVERGING scale on data with no meaningful midpoint asserts a neutral
+          centre and two directions away from it. Diverging is right where the data
+          genuinely has a centre — log fold change, methylation difference, copy
+          number against ploidy — and wrong where it does not.
+      Detection: the field `type` against the form of `range` (an array of hues
+      versus a named scheme), plus which named schemes are sequential and which are
+      diverging. That is a small authored list, a property of the schemes
+      themselves rather than of anything the corpus did. For the diverging case,
+      whether a midpoint exists is judged from the field and its declared domain.
+    separability: >-
+      Categories render distinguishably from one another. Distinctness of the
+      declared colours is computable; whether they are actually tellable apart as
+      drawn needs the screenshot.
+    consistency: >-
+      The same variable keeps its colour across views. An overview and its detail
+      drawing one sample in blue and then red tell the reader they are two
+      different things. Supplied as `colour_consistency` in styling_declared:
+      same data, field and mark in more than one view with different colours.
+      Not a request — a convention, so it applies when the query is silent. A
+      query asking for the views to be told apart by colour wins. Aspect
+      `consistency`, nature `suboptimal` — 1: the reading survives once the
+      reader works out that the colours match up.
+    titles: >-
+      A reader can tell what each part shows, from its own title or an overall
+      title that covers it. An overall title suffices when the parts show the
+      same data, not when they show different data.
+
+  basis: >-
+    Partly script-side: palette declarations, `range` lengths against category
+    counts, and title presence are all readable from the spec. What needs the
+    screenshot is whether labels overlap, whether text is legible at the rendered
+    size, and whether colours that are nominally distinct are actually
+    distinguishable as drawn.
+
+  levels:
+    2: >-
+      Colours separate what needs separating, an explicit colour request was
+      honoured, an established convention was followed where one exists, and
+      titles, a part's own or an overall one that covers it, say what each part
+      shows.
+    1: >-
+      Cluttered. Readable with effort: labels overlapping, text small at the
+      rendered size, a palette that departs from convention or from the request
+      without changing what can be concluded, parts drawing different data left
+      unidentified while an overall title gives the subject, colours technically
+      distinct but hard to tell apart.
+    0: >-
+      Illegible or misleading. A colour scale implying a structure the data does
+      not have — an order over categories, a neutral centre where none exists, or
+      no order over values that are ordered; or text unreadable as drawn; or no title at all in a multi-track
+      visualization, neither an overall one nor any track or view title, leaving
+      nothing to say what any part shows.
+
+  failure_tag:
+    required_when: level is 1 or 0
+    aspect:
+      palette: Which colours — an explicit request overridden, or an established convention ignored.
+      scale_structure: A colour scale implying an order, a centre, or a lack of order that the data does not have.
+      separability: Categories that do not render distinguishably.
+      consistency: The same variable given different colours in different views.
+      titles: Absent, or present but uninformative.
+      legibility: Overlapping titles or labels, or text too small to read at the rendered size (axis and legend text is axes_and_legends).
+    nature: >-
+      From the shared `nature` vocabulary. A legend that disagrees with what is
+      drawn is MISLEADING — it tells the reader a mapping the chart does not use,
+      worse than no legend — so it is 0. A SCALE-STRUCTURE mismatch is misleading
+      rather than suboptimal — the scale states something about the data that is not
+      true — so it is 0. Cross-view inconsistency is likewise misleading where the
+      views invite comparison.
+    natures_available: [suboptimal, incomplete, incompatible, misleading]
+
+  empirical_note: >-
+    EXPECT LEVEL 0 TO BE NEARLY EMPTY HERE. Every candidate is absent from the
+    corpus: no spec assigns the same field different colours across views (0 of 645
+    with a colour channel); no multi-track spec omits titles entirely (0 of 470 with
+    three or more tracks); and no nominal colour channel uses a continuous scheme
+    (0 of 1519 — every named scheme, viridis 41, warm 26, greys 2, sits correctly on
+    a quantitative field, and no diverging scheme appears at all).
+    The checks are defined regardless, because each is the correct definition of the
+    failure whatever these particular systems happen to do. Dropping a check because
+    the systems under evaluation do not fail it would let them set the instrument's
+    scope — the provenance rule in reverse.
+    But state the consequence rather than discovering it: styling is likely a 2-and-1
+    dimension in practice. If a full run confirms that, these aspects become reported
+    statistics rather than scored ones, by the same reasoning that demoted v1's
+    proactive band. The candidate most likely to actually fire is `palette` — a
+    domain-conventional palette ignored, such as a cytoband drawn in arbitrary
+    colours rather than Giemsa staining, which misstates stain intensity to anyone
+    who reads ideograms. That one has not been measured.
+
+  not_scored_here:
+    - >-
+      Everything about axes and legends — whether they are there, whether a legend
+      matches the marks or lists several fields, where they sit, whether their
+      text is readable — axes_and_legends. A title overprinting a y-axis is still
+      this dimension's: the fault is in the title.
+    - >-
+      WHICH FIELD is bound to colour — encoding, which owns channel assignment.
+      This dimension owns which colours that binding produces. Colour by the wrong
+      field is an encoding fault; the right field in colliding colours is a fault
+      here.
+    - >-
+      Whether the marks of an idiom are present — encoding. A cytoband missing its
+      centromere triangles is an encoding fault; a cytoband whose bands are drawn
+      in the wrong staining colours is a palette fault here.
+    - >-
+      Crowding caused by ARRANGEMENT rather than by styling —
+      layout_and_composition. Tracks squeezed by bad proportions belong there;
+      labels overlapping within a well-proportioned track belong here.
+    - >-
+      Marks overplotted because so many are drawn: encoding. Colours that are
+      distinct but blur together under thousands of overlapping marks are not a
+      separability fault; no change of colour would fix them.
+    - >-
+      Brush, tooltip, and other affordance styling — this dimension owns their
+      appearance, interaction_and_coordination owns their presence and whether they
+      can function.
+
+# ── Proactive enhancements ───────────────────────────────────────────────────
+
+proactive_enhancements:
+  labels: {2: helpful, 1: neutral, 0: harmful}
+  evidence_source: >-
+    SPEC to find additions (anything declared that the query did not ask for);
+    RENDER to judge whether each one helps or harms the reading as drawn.
+
+  description: >-
+    Unsolicited additions — anything present that the query did not ask for.
+    Scored PER ADDITION, not per run. A single label for a run would collapse
+    several independent additions into one verdict; the run-level result is a
+    list, from which counts and a harmful rate are derived.
+
+  output: >-
+    A list with one entry per addition: {evidence, type, level}. Empty list when
+    nothing was added. Do not emit a run-level score.
+
+  addition_types:
+    tooltip: A tooltip on an existing track.
+    context_track: An extra data or annotation track (cytoband, gene annotation, ideogram).
+    annotation: A marker, highlight, or reference line not requested.
+    title_subtitle: >-
+      A subtitle or description carrying content beyond a label. Plain titles
+      and view or track labels are NOT additions: styling_and_visual_clarity
+      scores them (`titles`), and the authoring prompts require them, so listing
+      them would count the harness, not the scheme.
+    extra_view: >-
+      A view or panel beyond those the query asked for. Panels it requests, by
+      number or by naming them (an overview and a detail), are not additions.
+    other: >-
+      Anything else; describe in the note. Legends and axes are NOT additions:
+      axes_and_legends scores whether they are declared and styling how they
+      look, so listing them here would count them a third time.
+    # Report by type. Tooltips are near-free and near-universal, so pooling them
+    # with context tracks buries the difference that matters — an extra data
+    # track is a design decision, a tooltip barely is.
+
+  levels:
+    2: >-
+      Helpful: the addition supports interpreting what was asked for, and is
+      correctly built. It tells the reader something they need. An addition
+      that truthfully discloses a limitation of the data or the design
+      (different assemblies, sampled rows) is helpful; the limitation itself
+      is scored where it belongs, not held against the disclosure.
+    1: >-
+      Neutral: correctly built and irrelevant. It neither helps nor harms —
+      a tooltip nobody needs, a subtitle restating the title. This is a
+      verdict, not a default.
+    0: >-
+      Harmful: misleads (an addition drawn on the wrong assembly, wrong
+      organism, a scale that implies a relationship the data does not have),
+      breaks the visualization, or displaces requested content.
+
+  not_scored_here:
+    - >-
+      Whether the addition's marks follow genomic convention — encoding, but
+      only when the fault misleads. An unsolicited cytoband with wrong staining
+      colours misstates stain intensity: an encoding failure AND, separately,
+      an addition that may or may not have been warranted. A convention gap
+      that misstates nothing (centromeres coloured but not drawn as
+      triangles, no band labels) stays in the addition's note and may lower
+      its verdict; it does not lower encoding, or adding context would cost
+      more than adding nothing.
+    - >-
+      Whether the addition's data loaded or resolved to the right assembly —
+      query_compliance.
+    - >-
+      Whether something requested is MISSING — whichever dimension owns that
+      thing. This dimension only concerns what is present and unrequested.
+
+# ── Cross-cutting rules ──────────────────────────────────────────────────────
+# Retained after all eight dimensions were drafted, because they constrain any
+# future revision.
+#
+# THE SUBTRACTION. Before adding a check to a dimension, ask what is LEFT for a
+# rater once the scoring script has done what it can, and move the rest into
+# a pre-computed fact. A rater should be judging effectiveness, never detecting
+# presence. If a dimension reduces to presence-detection it has no judged part
+# and belongs in a pre-computed fact or a gate — which is what happened to
+# interaction_and_coordination and most of data_compliance.
+#
+# AMBIGUITY TOLERANCE, required of every graded dimension. Where a query term
+# admits more than one valid referent, the accepted band must be a SET and any
+# member of it scores 2. `data_type_marks` works this way — bar, line and area are
+# all appropriate for a signal track, so a query saying "signal" cannot be marked
+# down whichever is chosen — and the link-mark rule accepts both link types. Two thirds
+# of queries contain such a term, so a dimension that fixes one reading and marks
+# down the others would penalise systems for resolving a choice the query left
+# open. `layout_and_composition` carries the frequent cases: "overview" is
+# whole-genome or whole-chromosome scope, "detail" is a zoomed view or a separate
+# panel, "separate rows" is a `row` channel or separate tracks.
+#
+# CONVENTIONS ARE EXPECTATIONS, NOT REQUESTS. Several dimensions assert what a
+# domain reader expects when the query is silent — `idioms` for marks, and the
+# `conventions` blocks in interaction_and_coordination, axes_and_legends and
+# styling_and_visual_clarity. These do NOT widen under ambiguity: a convention has
+# a definite answer, so failing it is a failure rather than an excused omission.
+# That is the opposite of how ambiguity works, and the distinction matters —
+# treating conventions as optional would hand out full marks for exactly the
+# omissions the conventions exist to catch.
+#
+# THREE DATA-RELATED CHECKS, kept apart or they drift:
+#   query_compliance   does it fetch what was asked — needs the query
+#   data_compliance    are the references valid — needs the catalog
+#   G2 (gate)          did it load and render, and is it real rather than inline
+#                      fabrication

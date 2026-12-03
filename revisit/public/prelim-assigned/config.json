@@ -1,0 +1,2099 @@
+{
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.4.4/src/parser/StudyConfigSchema.json",
+  "studyMetadata": {
+    "title": "Genomics Visualization Feedback",
+    "version": "assigned-20261124",
+    "authors": [
+      "HIDIVE Lab"
+    ],
+    "date": "2026-11-24",
+    "description": "Human evaluation of automatically generated genomics visualizations. Raters see a request, a preview of the input data and an interactive rendering, and score how usable the visualization is on a five-point scale.",
+    "organizations": [
+      "Harvard Medical School"
+    ]
+  },
+  "uiConfig": {
+    "contactEmail": "",
+    "logoPath": "revisitAssets/revisitLogoSquare.svg",
+    "helpTextPath": "prelim-assigned/assets/help.md",
+    "withProgressBar": true,
+    "withSidebar": true,
+    "sidebarWidth": 460,
+    "autoDownloadStudy": false,
+    "nextButtonLocation": "sidebar",
+    "urlParticipantIdParam": "invite",
+    "windowEventDebounceTime": 200,
+    "studyEndMsg": "Thank you for your thoughtful feedback. Your responses have been saved. You may now close this page."
+  },
+  "studyRules": {
+    "display": {
+      "minWidth": 1000,
+      "minHeight": 600
+    },
+    "devices": {
+      "allowed": [
+        "desktop"
+      ]
+    },
+    "inputs": {
+      "allowed": [
+        "mouse"
+      ]
+    }
+  },
+  "baseComponents": {
+    "rate": {
+      "type": "website",
+      "path": "prelim-assigned/assets/stimulus.html",
+      "nextButtonLocation": "sidebar",
+      "instructionLocation": "sidebar",
+      "style": {
+        "height": "820px"
+      },
+      "nextButtonEnableTime": 0,
+      "response": [
+        {
+          "id": "framing",
+          "type": "textOnly",
+          "location": "sidebar",
+          "prompt": "Thank you for sharing your expertise. Please rate how useful the visualization is for the request above. Your feedback will help us improve these tools.",
+          "withDivider": true
+        },
+        {
+          "id": "rating",
+          "type": "radio",
+          "location": "sidebar",
+          "prompt": "How useful is this visualization for the request shown?",
+          "secondaryText": "3 is a real midpoint. Use it when you are undecided, not as a default. The last option is not part of the scale; pick it only if the interface itself failed and you could not see the visualization.",
+          "required": true,
+          "options": [
+            {
+              "value": "5",
+              "label": "5: Use as-is",
+              "infoText": "No changes needed."
+            },
+            {
+              "value": "4",
+              "label": "4: Minor tweaks",
+              "infoText": "Cosmetic fixes only (labels, colours, sizing)."
+            },
+            {
+              "value": "3",
+              "label": "3: Borderline",
+              "infoText": "Could go either way. Use this when you are genuinely undecided."
+            },
+            {
+              "value": "2",
+              "label": "2: Major rework",
+              "infoText": "Substantial work needed before it could be used."
+            },
+            {
+              "value": "1",
+              "label": "1: Unusable",
+              "infoText": "Does not render, or is fundamentally wrong (wrong data, wrong encoding, misleading)."
+            },
+            {
+              "value": "cannot_judge",
+              "label": "Cannot evaluate: technical problems with the interface",
+              "infoText": "The page did not load, or nothing appeared at all. This is not a rating of the visualization."
+            }
+          ]
+        },
+        {
+          "id": "render_status",
+          "type": "reactive",
+          "location": "sidebar",
+          "prompt": "Render status (recorded automatically)",
+          "required": false,
+          "hidden": true
+        },
+        {
+          "id": "failure_dimensions",
+          "type": "matrix-checkbox",
+          "location": "sidebar",
+          "prompt": "Which aspects need improvement?",
+          "secondaryText": "For every visualization, mark any issues you notice. Leave a row blank if it is fine; choose Cannot assess when you cannot judge it.",
+          "required": false,
+          "questionOptions": [
+            {
+              "value": "query_compliance",
+              "label": "Does not do what was asked",
+              "infoText": "A requested view, track, or data field is missing, or something different was produced."
+            },
+            {
+              "value": "data_compliance",
+              "label": "Wrong or mishandled data",
+              "infoText": "The wrong dataset, sample, or field is shown, or values look wrong."
+            },
+            {
+              "value": "mark_encoding_appropriateness",
+              "label": "Wrong mark or encoding",
+              "infoText": "The chart type or the mapping from data to position/colour/size is inappropriate."
+            },
+            {
+              "value": "layout_and_composition",
+              "label": "Poor layout or composition",
+              "infoText": "Tracks or views are arranged so that the visualization is hard to read or compare."
+            },
+            {
+              "value": "axes_and_legends",
+              "label": "Missing or wrong axes, legends, or labels",
+              "infoText": "A needed axis, legend, or label is absent, unreadable, or incorrect."
+            },
+            {
+              "value": "styling_and_visual_clarity",
+              "label": "Styling harms readability",
+              "infoText": "Colours, sizes, or spacing make the visualization unclear or misleading."
+            },
+            {
+              "value": "proactive_enhancements",
+              "label": "Unhelpful additions",
+              "infoText": "Things were added that were not asked for and that clutter or distract."
+            },
+            {
+              "value": "interaction",
+              "label": "Interaction broken or missing",
+              "infoText": "Panning, zooming, brushing, or tooltips do not work, or are needed and absent."
+            }
+          ],
+          "answerOptions": [
+            {
+              "value": "wrong",
+              "label": "Wrong"
+            },
+            {
+              "value": "cannot_assess",
+              "label": "Cannot assess"
+            }
+          ]
+        },
+        {
+          "id": "comment",
+          "type": "longText",
+          "location": "sidebar",
+          "prompt": "Comments (optional)",
+          "placeholder": "What works well, or what could be improved?",
+          "required": false
+        }
+      ],
+      "previousButton": true
+    }
+  },
+  "components": {
+    "item_v001": {
+      "baseComponent": "rate",
+      "instruction": "I want to visualize Micro-C and Hi-C contact maps for HFFc6 cells on chr7:77,700,000-81,000,000 side by side, in three sections from left to right: (1) a rotated panel with H3K4me3 bars in dark green from HFFc6_H3K4me3.bigwig, ATAC-seq bars in orange from HFFc6_Atacseq.mRp.clN.bigWig, and CTCF bars in blue overlaid with gene strand-direction triangles (forward strand in mauve, reverse strand in teal) from hffc6_ctcf.mrp.cln.bigwig and genes.hg38.beddb; (2) a Micro-C column with the same three epigenomic tracks at top, the contact matrix from hffc6-microc-hg38.cooler in the middle in the \"warm\" color scale (purple to yellow), and epilogos bars stacking the 15 chromatin states in the standard epilogos palette from epilogos-hg38 at the bottom; (3) a Hi-C column with the same structure using hffc6-hic-hg38.cooler.",
+      "meta": {
+        "recordId": "v001"
+      },
+      "parameters": {
+        "itemId": "v001"
+      }
+    },
+    "item_v002": {
+      "baseComponent": "rate",
+      "instruction": "Show me my H3K27ac signal genome-wide with reference lines at specific signal thresholds and chromosome positions.",
+      "meta": {
+        "recordId": "v002"
+      },
+      "parameters": {
+        "itemId": "v002"
+      }
+    },
+    "item_v003": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore this breast cancer genome in multiple views: a circular whole-genome overview, a linear chr1 detail, and BAM read pileups at two loci.",
+      "meta": {
+        "recordId": "v003"
+      },
+      "parameters": {
+        "itemId": "v003"
+      }
+    },
+    "item_v004": {
+      "baseComponent": "rate",
+      "instruction": "What are the individual nucleotide bases on chr1 just after position 3,000,000?",
+      "meta": {
+        "recordId": "v004"
+      },
+      "parameters": {
+        "itemId": "v004"
+      }
+    },
+    "item_v005": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore my p53 sequence alignment with an overview and a zoomed detail view.",
+      "meta": {
+        "recordId": "v005"
+      },
+      "parameters": {
+        "itemId": "v005"
+      }
+    },
+    "item_v006": {
+      "baseComponent": "rate",
+      "instruction": "Generate a static Circos layout with a circular bar chart of peak values in light yellow from ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector, a greyscale cytoband ideogram (centromeres included) from UCSC.HG38.Human.CytoBandIdeogram.csv, and two overlaid within-link tracks from segdup.txt: non-chr1 connections in light gray and chr1-originating connections colored by target chromosome.",
+      "meta": {
+        "recordId": "v006"
+      },
+      "parameters": {
+        "itemId": "v006"
+      }
+    },
+    "item_v007": {
+      "baseComponent": "rate",
+      "instruction": "Create a two-panel line chart of sample 1 from H3K27ac-resgen.multivec where I can brush over an overview of chr1 to zoom into a smaller region of chr1 in the detail view below.",
+      "meta": {
+        "recordId": "v007"
+      },
+      "parameters": {
+        "itemId": "v007"
+      }
+    },
+    "item_v008": {
+      "baseComponent": "rate",
+      "instruction": "What somatic mutations, copy number changes, and structural variants are present in this biliary tract cancer genome, and how do they look on chromosome 1 in detail?",
+      "meta": {
+        "recordId": "v008"
+      },
+      "parameters": {
+        "itemId": "v008"
+      }
+    },
+    "item_v009": {
+      "baseComponent": "rate",
+      "instruction": "Give me a circular view of my H3K27ac signal on chr1 with an ideogram.",
+      "meta": {
+        "recordId": "v009"
+      },
+      "parameters": {
+        "itemId": "v009"
+      }
+    },
+    "item_v010": {
+      "baseComponent": "rate",
+      "instruction": "Create a BAM pileup visualization for chr1:136,750-139,450 with a light gray coverage bar chart on top and individual read rectangles below, colored by structural variant type (normal reads in light gray, deletions in orange, inversions in green and blue, duplications in pink, reads with more than two mates in light blue, reads whose mate is not found on the chromosome in red, clipping in dark gray) from example_higlass.bam, with a tooltip on each read showing start position, end position, insert size, SV type, strand, number of mates, and mate IDs.",
+      "meta": {
+        "recordId": "v010"
+      },
+      "parameters": {
+        "itemId": "v010"
+      }
+    },
+    "item_v011": {
+      "baseComponent": "rate",
+      "instruction": "Plot single-cell ATAC-seq from Corces et al. in two views: (1) a chr3 overview ideogram with a brush from cytogenetic_band.csv linked to (2) a detail view at chr3:52,168,000-52,890,000 with eleven tracks: seven bar charts in order (excitatory neurons in orange, inhibitory neurons in green, dopaminergic neurons in dark indigo, microglia in sky blue, oligodendrocytes in purple, astrocytes in red, OPCs in pink) from ExcitatoryNeurons-insertions_bin100_RIPnorm.bw, InhibitoryNeurons-insertions_bin100_RIPnorm.bw, DopaNeurons_Cluster10_AllFrags_projSUNI2_insertions_bin100_RIPnorm.bw, Microglia-insertions_bin100_RIPnorm.bw, Oligodendrocytes-insertions_bin100_RIPnorm.bw, Astrocytes-insertions_bin100_RIPnorm.bw, and OPCs-insertions_bin100_RIPnorm.bw respectively; a gene annotation track from genes.hg38.beddb with + strand genes in blue and \u2212 strand genes in red, with gene names; and three overlaid PLAC-seq arc tracks from oligodendrocyte-plac-seq-bedpe (orange arcs), microglia-plac-seq-bedpe (light blue arcs), and neuron-plac-seq-bedpe (purple arcs).",
+      "meta": {
+        "recordId": "v011"
+      },
+      "parameters": {
+        "itemId": "v011"
+      }
+    },
+    "item_v012": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ATAC-seq accessibility for three brain cell types at two loci side by side, with gene annotations, color-coded by chromosome.",
+      "meta": {
+        "recordId": "v012"
+      },
+      "parameters": {
+        "itemId": "v012"
+      }
+    },
+    "item_v013": {
+      "baseComponent": "rate",
+      "instruction": "Are there segmental duplications linking intervals around 104 Mb on chr1 (103.9 to 104.1 Mb), and what are the boundaries of each duplicated interval?",
+      "meta": {
+        "recordId": "v013"
+      },
+      "parameters": {
+        "itemId": "v013"
+      }
+    },
+    "item_v014": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac enrichment compare across chromosomes 1 through 5, alongside the cytogenetic banding pattern for each chromosome?",
+      "meta": {
+        "recordId": "v014"
+      },
+      "parameters": {
+        "itemId": "v014"
+      }
+    },
+    "item_v015": {
+      "baseComponent": "rate",
+      "instruction": "What copy number alterations, structural rearrangements, and gene annotations are present on chromosome 1 of this breast cancer sample?",
+      "meta": {
+        "recordId": "v015"
+      },
+      "parameters": {
+        "itemId": "v015"
+      }
+    },
+    "item_v016": {
+      "baseComponent": "rate",
+      "instruction": "Create two circular views side by side comparing cancer genomes on hg38 and hg19 assemblies. The hg38 view has four tracks: a cytoband ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, copy number gain rectangles in sky blue (filtered total_cn >= 5) and LOH rectangles in burnt orange (filtered minor_cn near 0) from SRR7890943.ascat.v3.cnv.tsv, and SV arcs as withinLink marks from SVTYPE_SV_test_tumor_normal_with_panel.bedpe in one ring band per SV class (class derived from the breakpoint strands, translocations innermost), colored by SV class (Translocation in light gray, Duplication in teal, Deletion in blue, Inversion TtT in pink, Inversion HtH in amber) with a tooltip showing start1, end2, strand1, strand2, svclass, sv_id, and pe_support. The hg19 view has the same four track types, with the same colors and filters: a cytoband ideogram from UCSC.HG19.Human.CytoBandIdeogram.csv, copy number gain and LOH rectangles from gosling-sv-7a921087.somatic.cna.annotated.txt, and SV arcs from gosling-sv-7a921087.somatic.sv.bedpe with a tooltip showing the same fields.",
+      "meta": {
+        "recordId": "v016"
+      },
+      "parameters": {
+        "itemId": "v016"
+      }
+    },
+    "item_v017": {
+      "baseComponent": "rate",
+      "instruction": "What is the chromosomal organization of the human genome, and what are the individual cytogenetic band names and boundaries when zoomed into a chromosome?",
+      "meta": {
+        "recordId": "v017"
+      },
+      "parameters": {
+        "itemId": "v017"
+      }
+    },
+    "item_v018": {
+      "baseComponent": "rate",
+      "instruction": "Display the gene annotations on chr3.",
+      "meta": {
+        "recordId": "v018"
+      },
+      "parameters": {
+        "itemId": "v018"
+      }
+    },
+    "item_v019": {
+      "baseComponent": "rate",
+      "instruction": "Show me the structural variant landscape in my tumor sample on chr6, around 50 to 130 Mb, with the cytoband context.",
+      "meta": {
+        "recordId": "v019"
+      },
+      "parameters": {
+        "itemId": "v019"
+      }
+    },
+    "item_v020": {
+      "baseComponent": "rate",
+      "instruction": "What genes are annotated around chromosome 3 at 52 Mb, and what is the nucleotide sequence at chr1 around position 77.9 Mb?",
+      "meta": {
+        "recordId": "v020"
+      },
+      "parameters": {
+        "itemId": "v020"
+      }
+    },
+    "item_v021": {
+      "baseComponent": "rate",
+      "instruction": "Show the segmental duplications in the chr1:103.9-104.1 Mb region.",
+      "meta": {
+        "recordId": "v021"
+      },
+      "parameters": {
+        "itemId": "v021"
+      }
+    },
+    "item_v022": {
+      "baseComponent": "rate",
+      "instruction": "Display a static layout of five parallel views for chromosomes 1 through 5, each containing a stacked area chart of the first four samples from H3K27ac.multivec (each in a distinct color), paired with a cytoband ideogram from cytogenetic_band.csv showing density-coded band rectangles (white for unstained through dark gray to black for fully stained), blue-purple variable-staining (gvar) bands, red centromere triangles, and band name text labels appearing when zoomed in.",
+      "meta": {
+        "recordId": "v022"
+      },
+      "parameters": {
+        "itemId": "v022"
+      }
+    },
+    "item_v023": {
+      "baseComponent": "rate",
+      "instruction": "I want to visualize Micro-C and Hi-C contact maps for HFFc6 cells on chr7:77,700,000-81,000,000 side by side, in three sections from left to right: (1) a rotated panel with H3K4me3 bars in dark green from HFFc6_H3K4me3.bigwig, ATAC-seq bars in orange from HFFc6_Atacseq.mRp.clN.bigWig, and CTCF bars in blue overlaid with gene strand-direction triangles (forward strand in mauve, reverse strand in teal) from hffc6_ctcf.mrp.cln.bigwig and genes.hg38.beddb; (2) a Micro-C column with the same three epigenomic tracks at top, the contact matrix from hffc6-microc-hg38.cooler in the middle in the \"warm\" color scale (purple to yellow), and epilogos bars stacking the 15 chromatin states in the standard epilogos palette from epilogos-hg38 at the bottom; (3) a Hi-C column with the same structure using hffc6-hic-hg38.cooler.",
+      "meta": {
+        "recordId": "v023"
+      },
+      "parameters": {
+        "itemId": "v023"
+      }
+    },
+    "item_v024": {
+      "baseComponent": "rate",
+      "instruction": "Show me the somatic insertions and deletions across all chromosomes.",
+      "meta": {
+        "recordId": "v024"
+      },
+      "parameters": {
+        "itemId": "v024"
+      }
+    },
+    "item_v025": {
+      "baseComponent": "rate",
+      "instruction": "I want an overview and detail view of my H3K27ac signal on chr1.",
+      "meta": {
+        "recordId": "v025"
+      },
+      "parameters": {
+        "itemId": "v025"
+      }
+    },
+    "item_v026": {
+      "baseComponent": "rate",
+      "instruction": "What genes are annotated around chromosome 3 at 52 Mb, and what is the nucleotide sequence at chr1 around position 77.9 Mb?",
+      "meta": {
+        "recordId": "v026"
+      },
+      "parameters": {
+        "itemId": "v026"
+      }
+    },
+    "item_v027": {
+      "baseComponent": "rate",
+      "instruction": "What CDS intervals are annotated in the first 2 Mb of chromosome 1 across standard and extended BED annotation formats?",
+      "meta": {
+        "recordId": "v027"
+      },
+      "parameters": {
+        "itemId": "v027"
+      }
+    },
+    "item_v028": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ClinVar variants on chr3 with pathogenicity on the y-axis.",
+      "meta": {
+        "recordId": "v028"
+      },
+      "parameters": {
+        "itemId": "v028"
+      }
+    },
+    "item_v029": {
+      "baseComponent": "rate",
+      "instruction": "Create a 3-view layout with a static circular genome overview on top showing H3K27ac bar charts for samples 1-4 in separate rows, with SV rearrangement arcs on the inner ring in distinct colors by SV type from rearrangements.bulk.1639.simple.filtered.pub, keeping only SVs with both ends on chromosomes 1, 3, 5, 6, 9, 14, or 16; and two linear bar chart detail views of the same samples in separate rows, side by side below it, using H3K27ac.multivec. Add two brushes on the circular overview: a blue one on chr5 that sets the left detail view and a red one on chr16 that sets the right detail view, with each detail view's background tinted to match its brush.",
+      "meta": {
+        "recordId": "v029"
+      },
+      "parameters": {
+        "itemId": "v029"
+      }
+    },
+    "item_v030": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac signal compare across samples from all of chr1 down to a specific region on it?",
+      "meta": {
+        "recordId": "v030"
+      },
+      "parameters": {
+        "itemId": "v030"
+      }
+    },
+    "item_v031": {
+      "baseComponent": "rate",
+      "instruction": "Does the genome-wide H3K27ac signal exceed certain abundance levels, and where do specific chromosomes begin?",
+      "meta": {
+        "recordId": "v031"
+      },
+      "parameters": {
+        "itemId": "v031"
+      }
+    },
+    "item_v032": {
+      "baseComponent": "rate",
+      "instruction": "I want to see my somatic point mutations distributed across the genome.",
+      "meta": {
+        "recordId": "v032"
+      },
+      "parameters": {
+        "itemId": "v032"
+      }
+    },
+    "item_v033": {
+      "baseComponent": "rate",
+      "instruction": "Plot two views side by side, one at chr8:127,734,000-127,744,000 and one at chr12:10,140,000-10,210,000 (hg38), each with a gene annotation track from genes.hg38.beddb and bar charts of ATAC-seq insertion signal for Microglia, Oligodendrocytes, and Astrocytes from Microglia-insertions_bin100_RIPnorm-resgen.vector, Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector, and Astrocytes-insertions_bin100_RIPnorm-resgen.vector, with all tracks in the chr8 view in amber and all tracks in the chr12 view in blue.",
+      "meta": {
+        "recordId": "v033"
+      },
+      "parameters": {
+        "itemId": "v033"
+      }
+    },
+    "item_v034": {
+      "baseComponent": "rate",
+      "instruction": "What is the pathogenicity landscape of ClinVar variants across the BRCA2 gene on chromosome 13 between 32.3 and 32.4 Mb, and which genes overlap that region?",
+      "meta": {
+        "recordId": "v034"
+      },
+      "parameters": {
+        "itemId": "v034"
+      }
+    },
+    "item_v035": {
+      "baseComponent": "rate",
+      "instruction": "What are the copy number changes, structural rearrangements, and driver gene alterations in this breast cancer genome, and what do the sequencing reads look like at the variant breakpoint loci?",
+      "meta": {
+        "recordId": "v035"
+      },
+      "parameters": {
+        "itemId": "v035"
+      }
+    },
+    "item_v036": {
+      "baseComponent": "rate",
+      "instruction": "Show me the copy number alterations, structural rearrangements, and gene annotations for this breast cancer sample on chr1.",
+      "meta": {
+        "recordId": "v036"
+      },
+      "parameters": {
+        "itemId": "v036"
+      }
+    },
+    "item_v037": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore my p53 sequence alignment with an overview and a zoomed detail view.",
+      "meta": {
+        "recordId": "v037"
+      },
+      "parameters": {
+        "itemId": "v037"
+      }
+    },
+    "item_v038": {
+      "baseComponent": "rate",
+      "instruction": "What is the relative H3K27ac contribution of each sample across chr1, alongside the cytoband ideogram?",
+      "meta": {
+        "recordId": "v038"
+      },
+      "parameters": {
+        "itemId": "v038"
+      }
+    },
+    "item_v039": {
+      "baseComponent": "rate",
+      "instruction": "What is the mutational spectrum of this tumor sample, and are there any hypermutation clusters across the genome?",
+      "meta": {
+        "recordId": "v039"
+      },
+      "parameters": {
+        "itemId": "v039"
+      }
+    },
+    "item_v040": {
+      "baseComponent": "rate",
+      "instruction": "Show me my BED annotation tracks in the first 2 Mb of chr1 in different formats.",
+      "meta": {
+        "recordId": "v040"
+      },
+      "parameters": {
+        "itemId": "v040"
+      }
+    },
+    "item_v041": {
+      "baseComponent": "rate",
+      "instruction": "I want to show the cytobands for chromosomes 1 through 5 and also see the H3K27ac signal.",
+      "meta": {
+        "recordId": "v041"
+      },
+      "parameters": {
+        "itemId": "v041"
+      }
+    },
+    "item_v042": {
+      "baseComponent": "rate",
+      "instruction": "Where are pathogenic versus benign ClinVar variants located on chr3, and how are they distributed along the chromosome?",
+      "meta": {
+        "recordId": "v042"
+      },
+      "parameters": {
+        "itemId": "v042"
+      }
+    },
+    "item_v043": {
+      "baseComponent": "rate",
+      "instruction": "Generate a static Circos layout with a circular bar chart of peak values in light yellow from ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector, a greyscale cytoband ideogram (centromeres included) from UCSC.HG38.Human.CytoBandIdeogram.csv, and two overlaid within-link tracks from segdup.txt: non-chr1 connections in light gray and chr1-originating connections colored by target chromosome.",
+      "meta": {
+        "recordId": "v043"
+      },
+      "parameters": {
+        "itemId": "v043"
+      }
+    },
+    "item_v044": {
+      "baseComponent": "rate",
+      "instruction": "Create a 3-view layout with a static circular genome overview on top showing H3K27ac bar charts for samples 1-4 in separate rows, with SV rearrangement arcs on the inner ring in distinct colors by SV type from rearrangements.bulk.1639.simple.filtered.pub, keeping only SVs with both ends on chromosomes 1, 3, 5, 6, 9, 14, or 16; and two linear bar chart detail views of the same samples in separate rows, side by side below it, using H3K27ac.multivec. Add two brushes on the circular overview: a blue one on chr5 that sets the left detail view and a red one on chr16 that sets the right detail view, with each detail view's background tinted to match its brush.",
+      "meta": {
+        "recordId": "v044"
+      },
+      "parameters": {
+        "itemId": "v044"
+      }
+    },
+    "item_v045": {
+      "baseComponent": "rate",
+      "instruction": "Show segmental duplications within chr1 (both ends on chr1) at chr1:103,900,000-104,100,000 from circos-segdup-edited.txt as four stacked interval rows (first region, second region, first region, second region) of translucent green rectangles, joined by translucent green link bands between neighbouring rows, with a tooltip showing the start and end position of each interval rectangle on hover.",
+      "meta": {
+        "recordId": "v045"
+      },
+      "parameters": {
+        "itemId": "v045"
+      }
+    },
+    "item_v046": {
+      "baseComponent": "rate",
+      "instruction": "Show me the somatic insertions and deletions across all chromosomes.",
+      "meta": {
+        "recordId": "v046"
+      },
+      "parameters": {
+        "itemId": "v046"
+      }
+    },
+    "item_v047": {
+      "baseComponent": "rate",
+      "instruction": "What are the copy number changes, structural rearrangements, and driver gene alterations in this breast cancer genome, and what do the sequencing reads look like at the variant breakpoint loci?",
+      "meta": {
+        "recordId": "v047"
+      },
+      "parameters": {
+        "itemId": "v047"
+      }
+    },
+    "item_v048": {
+      "baseComponent": "rate",
+      "instruction": "I want to see the nucleotide sequence at a specific region on chr1.",
+      "meta": {
+        "recordId": "v048"
+      },
+      "parameters": {
+        "itemId": "v048"
+      }
+    },
+    "item_v049": {
+      "baseComponent": "rate",
+      "instruction": "Visualize ClinVar variants at chr13:32,314,000-32,402,500 in two stacked tracks: a stacked bar chart from clinvar.multivec colored by clinical significance (Pathogenic in magenta, Pathogenic/Likely_pathogenic in pink, Likely_pathogenic in light pink, Uncertain_significance in gray, Likely_benign in teal, Benign/Likely_benign in green-gray, Benign in green-gray); and a gene annotation track from genes.hg38.beddb with + strand genes in blue and - strand genes in pink in separate rows, showing gene body rule lines with directional arrows, exon blocks, strand-direction triangles, and gene name text labels, with gene annotations appearing when zoomed in via a visibility condition on mark width.",
+      "meta": {
+        "recordId": "v049"
+      },
+      "parameters": {
+        "itemId": "v049"
+      }
+    },
+    "item_v050": {
+      "baseComponent": "rate",
+      "instruction": "What is the chromosomal organization of the human genome, and what are the individual cytogenetic band names and boundaries when zoomed into a chromosome?",
+      "meta": {
+        "recordId": "v050"
+      },
+      "parameters": {
+        "itemId": "v050"
+      }
+    },
+    "item_v051": {
+      "baseComponent": "rate",
+      "instruction": "I want to compare two cancer genomes (one on hg38 and one on hg19), showing the copy number changes and structural rearrangements for each in two views side by side.",
+      "meta": {
+        "recordId": "v051"
+      },
+      "parameters": {
+        "itemId": "v051"
+      }
+    },
+    "item_v052": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac signal compare across samples from all of chr1 down to a specific region on it?",
+      "meta": {
+        "recordId": "v052"
+      },
+      "parameters": {
+        "itemId": "v052"
+      }
+    },
+    "item_v053": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ClinVar variants on chr3 with pathogenicity on the y-axis.",
+      "meta": {
+        "recordId": "v053"
+      },
+      "parameters": {
+        "itemId": "v053"
+      }
+    },
+    "item_v054": {
+      "baseComponent": "rate",
+      "instruction": "Show four stacked BED tracks on chr1:1-2,000,000, each drawing its intervals as rectangles with black outlines and titled by its BED format: BED12 from chr1_CDS_BED12.bed.gz; BED6 from chr1_CDS_BED6.bed.gz; BED6+6 from chr1_CDS_BED12.bed.gz, drawing columns 7-8 (the coding span) instead of chromStart-chromEnd; and BED12+1 from chr1_CDS_BED12+1.bed.gz.",
+      "meta": {
+        "recordId": "v054"
+      },
+      "parameters": {
+        "itemId": "v054"
+      }
+    },
+    "item_v055": {
+      "baseComponent": "rate",
+      "instruction": "I want to show the cytobands for chromosomes 1 through 5 and also see the H3K27ac signal.",
+      "meta": {
+        "recordId": "v055"
+      },
+      "parameters": {
+        "itemId": "v055"
+      }
+    },
+    "item_v056": {
+      "baseComponent": "rate",
+      "instruction": "I want to see my somatic point mutations distributed across the genome.",
+      "meta": {
+        "recordId": "v056"
+      },
+      "parameters": {
+        "itemId": "v056"
+      }
+    },
+    "item_v057": {
+      "baseComponent": "rate",
+      "instruction": "What structural variants are present in the chromosome 6 region between 50 and 130 Mb of this tumor sample, and what are the rearrangement types (deletions, duplications, inversions, translocations)?",
+      "meta": {
+        "recordId": "v057"
+      },
+      "parameters": {
+        "itemId": "v057"
+      }
+    },
+    "item_v058": {
+      "baseComponent": "rate",
+      "instruction": "Give me a circular view of my H3K27ac signal on chr1 with an ideogram.",
+      "meta": {
+        "recordId": "v058"
+      },
+      "parameters": {
+        "itemId": "v058"
+      }
+    },
+    "item_v059": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ATAC-seq accessibility for three brain cell types at two loci side by side, with gene annotations, color-coded by chromosome.",
+      "meta": {
+        "recordId": "v059"
+      },
+      "parameters": {
+        "itemId": "v059"
+      }
+    },
+    "item_v060": {
+      "baseComponent": "rate",
+      "instruction": "What does the H3K27ac signal profile look like across chromosome 1, and can I zoom into a region of interest for more detail?",
+      "meta": {
+        "recordId": "v060"
+      },
+      "parameters": {
+        "itemId": "v060"
+      }
+    },
+    "item_v061": {
+      "baseComponent": "rate",
+      "instruction": "How conserved is the p53 sequence around positions 350 to 396, and what are the gaps and amino acid composition across aligned sequences?",
+      "meta": {
+        "recordId": "v061"
+      },
+      "parameters": {
+        "itemId": "v061"
+      }
+    },
+    "item_v062": {
+      "baseComponent": "rate",
+      "instruction": "Show a genome-wide bar chart of H3K27ac sample 1 from H3K27ac.multivec in light gray, overlaid with dashed red horizontal rule marks at signal values 0.0001, 0.0004, and 0.0009, and dashed blue vertical rule marks at chr2, chr5, and chr10 positions.",
+      "meta": {
+        "recordId": "v062"
+      },
+      "parameters": {
+        "itemId": "v062"
+      }
+    },
+    "item_v063": {
+      "baseComponent": "rate",
+      "instruction": "How do chromatin contacts in HFFc6 cells differ between Micro-C and Hi-C on chromosome 7 from 77.7 to 81 Mb, and how do they relate to the epigenomic landscape at that locus?",
+      "meta": {
+        "recordId": "v063"
+      },
+      "parameters": {
+        "itemId": "v063"
+      }
+    },
+    "item_v064": {
+      "baseComponent": "rate",
+      "instruction": "Visualize ClinVar variants at chr13:32,314,000-32,402,500 in two stacked tracks: a stacked bar chart from clinvar.multivec colored by clinical significance (Pathogenic in magenta, Pathogenic/Likely_pathogenic in pink, Likely_pathogenic in light pink, Uncertain_significance in gray, Likely_benign in teal, Benign/Likely_benign in green-gray, Benign in green-gray); and a gene annotation track from genes.hg38.beddb with + strand genes in blue and - strand genes in pink in separate rows, showing gene body rule lines with directional arrows, exon blocks, strand-direction triangles, and gene name text labels, with gene annotations appearing when zoomed in via a visibility condition on mark width.",
+      "meta": {
+        "recordId": "v064"
+      },
+      "parameters": {
+        "itemId": "v064"
+      }
+    },
+    "item_v065": {
+      "baseComponent": "rate",
+      "instruction": "Display a single linear view on chr1 with five tracks: an ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, gene annotations with strand-direction triangles in separate rows per strand from genes.hg38.beddb, copy number LOH rectangles in red and gain rectangles in green (two tracks) from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) with a tooltip showing start position, end position, and SV class from rearrangement.PD35930a.csv.",
+      "meta": {
+        "recordId": "v065"
+      },
+      "parameters": {
+        "itemId": "v065"
+      }
+    },
+    "item_v066": {
+      "baseComponent": "rate",
+      "instruction": "What types of somatic insertions and deletions are present in this sample, and how are they distributed across chromosomes?",
+      "meta": {
+        "recordId": "v066"
+      },
+      "parameters": {
+        "itemId": "v066"
+      }
+    },
+    "item_v067": {
+      "baseComponent": "rate",
+      "instruction": "Show me the segmental duplication connections across the genome alongside my ATAC-seq signal.",
+      "meta": {
+        "recordId": "v067"
+      },
+      "parameters": {
+        "itemId": "v067"
+      }
+    },
+    "item_v068": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac signal compare across samples from all of chr1 down to a specific region on it?",
+      "meta": {
+        "recordId": "v068"
+      },
+      "parameters": {
+        "itemId": "v068"
+      }
+    },
+    "item_v069": {
+      "baseComponent": "rate",
+      "instruction": "Show segmental duplications within chr1 (both ends on chr1) at chr1:103,900,000-104,100,000 from circos-segdup-edited.txt as four stacked interval rows (first region, second region, first region, second region) of translucent green rectangles, joined by translucent green link bands between neighbouring rows, with a tooltip showing the start and end position of each interval rectangle on hover.",
+      "meta": {
+        "recordId": "v069"
+      },
+      "parameters": {
+        "itemId": "v069"
+      }
+    },
+    "item_v070": {
+      "baseComponent": "rate",
+      "instruction": "Show me my H3K27ac signal genome-wide with reference lines at specific signal thresholds and chromosome positions.",
+      "meta": {
+        "recordId": "v070"
+      },
+      "parameters": {
+        "itemId": "v070"
+      }
+    },
+    "item_v071": {
+      "baseComponent": "rate",
+      "instruction": "What is the genome-wide H3K27ac signal distribution across samples, and how does it look at the regions on chr5 and chr16 on either side of a structural variant breakpoint?",
+      "meta": {
+        "recordId": "v071"
+      },
+      "parameters": {
+        "itemId": "v071"
+      }
+    },
+    "item_v072": {
+      "baseComponent": "rate",
+      "instruction": "How does ATAC-seq accessibility in excitatory neurons relate to the pattern of segmental duplications across the genome?",
+      "meta": {
+        "recordId": "v072"
+      },
+      "parameters": {
+        "itemId": "v072"
+      }
+    },
+    "item_v073": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ClinVar variants on chr3 with pathogenicity on the y-axis.",
+      "meta": {
+        "recordId": "v073"
+      },
+      "parameters": {
+        "itemId": "v073"
+      }
+    },
+    "item_v074": {
+      "baseComponent": "rate",
+      "instruction": "Create a genome-wide ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv with semantic zoom: at overview level, chromosomes alternate between off-white and gray; when zoomed in, each band is colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender), with red centromere triangles and band name text labels appearing at high zoom.",
+      "meta": {
+        "recordId": "v074"
+      },
+      "parameters": {
+        "itemId": "v074"
+      }
+    },
+    "item_v075": {
+      "baseComponent": "rate",
+      "instruction": "Show me the Micro-C and Hi-C contact maps for HFFc6 cells on chr7, with epigenomic tracks alongside each contact map.",
+      "meta": {
+        "recordId": "v075"
+      },
+      "parameters": {
+        "itemId": "v075"
+      }
+    },
+    "item_v076": {
+      "baseComponent": "rate",
+      "instruction": "I want to see gene annotations, a nucleotide sequence, and a chromosome ideogram in three separate views.",
+      "meta": {
+        "recordId": "v076"
+      },
+      "parameters": {
+        "itemId": "v076"
+      }
+    },
+    "item_v077": {
+      "baseComponent": "rate",
+      "instruction": "Display insertions and deletions from somatic.indel.sorted.vcf across the whole genome as rectangles spanning each variant, stratified into separate rows by mutation type in distinct colors, with white \"REF \u2192 ALT\" text labels appearing when zoomed in, and a tooltip on hover showing position, end position, mutation type, REF and ALT alleles, and quality score.",
+      "meta": {
+        "recordId": "v077"
+      },
+      "parameters": {
+        "itemId": "v077"
+      }
+    },
+    "item_v078": {
+      "baseComponent": "rate",
+      "instruction": "Show a linear view of chr6:50,000,000-130,000,000 with two tracks: a cytoband ideogram with rectangles spanning each band (with triangleRight and triangleLeft marks for centromeres) colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 gray, gpos75 gray, gpos100 black, gvar blue-gray, acen red) from UCSC.HG38.Human.CytoBandIdeogram.csv, and SV arcs as withinLink marks, stacked in one band per SV class with vertical lines marking each breakpoint, from SVTYPE_SV_test_tumor_normal_with_panel.bedpe, with SV class derived from breakpoint strands and colored per type (Translocation in light gray, Duplication in teal, Deletion in blue, Inversion TtT in pink, Inversion HtH in amber), with all breakpoints of the same structural variant highlighted together on hover, and a tooltip showing start1, end2, strand1, strand2, svclass, sv_id, and pe_support.",
+      "meta": {
+        "recordId": "v078"
+      },
+      "parameters": {
+        "itemId": "v078"
+      }
+    },
+    "item_v079": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ATAC-seq accessibility for three brain cell types at two loci side by side, with gene annotations, color-coded by chromosome.",
+      "meta": {
+        "recordId": "v079"
+      },
+      "parameters": {
+        "itemId": "v079"
+      }
+    },
+    "item_v080": {
+      "baseComponent": "rate",
+      "instruction": "How do the copy number aberrations and structural rearrangement patterns differ between two cancer samples analyzed on different reference assemblies?",
+      "meta": {
+        "recordId": "v080"
+      },
+      "parameters": {
+        "itemId": "v080"
+      }
+    },
+    "item_v081": {
+      "baseComponent": "rate",
+      "instruction": "What are the individual nucleotide bases on chr1 just after position 3,000,000?",
+      "meta": {
+        "recordId": "v081"
+      },
+      "parameters": {
+        "itemId": "v081"
+      }
+    },
+    "item_v082": {
+      "baseComponent": "rate",
+      "instruction": "What are the copy number changes, structural rearrangements, and driver gene alterations in this breast cancer genome, and what do the sequencing reads look like at the variant breakpoint loci?",
+      "meta": {
+        "recordId": "v082"
+      },
+      "parameters": {
+        "itemId": "v082"
+      }
+    },
+    "item_v083": {
+      "baseComponent": "rate",
+      "instruction": "What CDS intervals are annotated in the first 2 Mb of chromosome 1 across standard and extended BED annotation formats?",
+      "meta": {
+        "recordId": "v083"
+      },
+      "parameters": {
+        "itemId": "v083"
+      }
+    },
+    "item_v084": {
+      "baseComponent": "rate",
+      "instruction": "I want an overview and detail view of my H3K27ac signal on chr1.",
+      "meta": {
+        "recordId": "v084"
+      },
+      "parameters": {
+        "itemId": "v084"
+      }
+    },
+    "item_v085": {
+      "baseComponent": "rate",
+      "instruction": "Create a genome-wide ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv with semantic zoom: at overview level, chromosomes alternate between off-white and gray; when zoomed in, each band is colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender), with red centromere triangles and band name text labels appearing at high zoom.",
+      "meta": {
+        "recordId": "v085"
+      },
+      "parameters": {
+        "itemId": "v085"
+      }
+    },
+    "item_v086": {
+      "baseComponent": "rate",
+      "instruction": "Show a circular stacked bar chart of the first four samples from H3K27ac-resgen.multivec on chr1 in distinct colors, with a cytoband ideogram on the inner ring made of rectangles spanning each band, colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender) and omitting centromere bands, from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "meta": {
+        "recordId": "v086"
+      },
+      "parameters": {
+        "itemId": "v086"
+      }
+    },
+    "item_v087": {
+      "baseComponent": "rate",
+      "instruction": "Build a breast cancer variant browser in four views: (1) a circular overview with an ideogram, driver gene text labels for sample PD35930a from driver.df.scanb.complete.csv, LOH rectangles in red and gain rectangles in green from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) from rearrangement.PD35930a.csv; (2) a linear chr1 detail linked by brush with an ideogram, gene annotations in separate rows per strand from genes.hg38.beddb, LOH and gain copy number rectangles from cnv.PD35930a.csv, and SV arcs and a tooltip showing start, end, and SV class from rearrangement.PD35930a.csv; (3) two side-by-side BAM pileup views from example_higlass.bam at chr1:205,000-207,000 and chr1:490,000-496,000, each with a coverage bar and read pileup rows colored by SV type, with clipped bases in dark gray, and a tooltip showing insert size and SV type on hover. Use UCSC.HG38.Human.CytoBandIdeogram.csv for the ideograms.",
+      "meta": {
+        "recordId": "v087"
+      },
+      "parameters": {
+        "itemId": "v087"
+      }
+    },
+    "item_v088": {
+      "baseComponent": "rate",
+      "instruction": "How do the copy number aberrations and structural rearrangement patterns differ between two cancer samples analyzed on different reference assemblies?",
+      "meta": {
+        "recordId": "v088"
+      },
+      "parameters": {
+        "itemId": "v088"
+      }
+    },
+    "item_v089": {
+      "baseComponent": "rate",
+      "instruction": "I want to build a three-view visualization: a gene annotation track at chr3:52,168,000-52,890,000 in translucent gray, showing gene body lines, exon blocks, strand-direction arrows, and gene name labels from genes.hg38.beddb; a sequence track at chr1:77,925,299-77,925,320 with nucleotide base-colored bars and individual letters appearing when zoomed in from sequence.hg38.multivec; and a chromosome 1 ideogram with band labels from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "meta": {
+        "recordId": "v089"
+      },
+      "parameters": {
+        "itemId": "v089"
+      }
+    },
+    "item_v090": {
+      "baseComponent": "rate",
+      "instruction": "How conserved is the p53 sequence around positions 350 to 396, and what are the gaps and amino acid composition across aligned sequences?",
+      "meta": {
+        "recordId": "v090"
+      },
+      "parameters": {
+        "itemId": "v090"
+      }
+    },
+    "item_v091": {
+      "baseComponent": "rate",
+      "instruction": "Show the segmental duplications in the chr1:103.9-104.1 Mb region.",
+      "meta": {
+        "recordId": "v091"
+      },
+      "parameters": {
+        "itemId": "v091"
+      }
+    },
+    "item_v092": {
+      "baseComponent": "rate",
+      "instruction": "I want to see the nucleotide sequence at a specific region on chr1.",
+      "meta": {
+        "recordId": "v092"
+      },
+      "parameters": {
+        "itemId": "v092"
+      }
+    },
+    "item_v093": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac enrichment compare across chromosomes 1 through 5, alongside the cytogenetic banding pattern for each chromosome?",
+      "meta": {
+        "recordId": "v093"
+      },
+      "parameters": {
+        "itemId": "v093"
+      }
+    },
+    "item_v094": {
+      "baseComponent": "rate",
+      "instruction": "What is the pathogenicity landscape of ClinVar variants across the BRCA2 gene on chromosome 13 between 32.3 and 32.4 Mb, and which genes overlap that region?",
+      "meta": {
+        "recordId": "v094"
+      },
+      "parameters": {
+        "itemId": "v094"
+      }
+    },
+    "item_v095": {
+      "baseComponent": "rate",
+      "instruction": "What copy number alterations, structural rearrangements, and gene annotations are present on chromosome 1 of this breast cancer sample?",
+      "meta": {
+        "recordId": "v095"
+      },
+      "parameters": {
+        "itemId": "v095"
+      }
+    },
+    "item_v096": {
+      "baseComponent": "rate",
+      "instruction": "Show me the structural variant landscape in my tumor sample on chr6, around 50 to 130 Mb, with the cytoband context.",
+      "meta": {
+        "recordId": "v096"
+      },
+      "parameters": {
+        "itemId": "v096"
+      }
+    },
+    "item_v097": {
+      "baseComponent": "rate",
+      "instruction": "I want a genome overview of my H3K27ac data and SV rearrangements linked to two linear detail views.",
+      "meta": {
+        "recordId": "v097"
+      },
+      "parameters": {
+        "itemId": "v097"
+      }
+    },
+    "item_v098": {
+      "baseComponent": "rate",
+      "instruction": "Show me my H3K27ac data in three coordinated views: a circular overview, a linear overview, and a zoomed detail.",
+      "meta": {
+        "recordId": "v098"
+      },
+      "parameters": {
+        "itemId": "v098"
+      }
+    },
+    "item_v099": {
+      "baseComponent": "rate",
+      "instruction": "What is the mutational spectrum of this tumor sample, and are there any hypermutation clusters across the genome?",
+      "meta": {
+        "recordId": "v099"
+      },
+      "parameters": {
+        "itemId": "v099"
+      }
+    },
+    "item_v100": {
+      "baseComponent": "rate",
+      "instruction": "I want an overview and detail view of my H3K27ac signal on chr1.",
+      "meta": {
+        "recordId": "v100"
+      },
+      "parameters": {
+        "itemId": "v100"
+      }
+    },
+    "item_v101": {
+      "baseComponent": "rate",
+      "instruction": "What is the genome-wide H3K27ac signal distribution across samples, and how does it look at the regions on chr5 and chr16 on either side of a structural variant breakpoint?",
+      "meta": {
+        "recordId": "v101"
+      },
+      "parameters": {
+        "itemId": "v101"
+      }
+    },
+    "item_v102": {
+      "baseComponent": "rate",
+      "instruction": "Display a static layout of five parallel views for chromosomes 1 through 5, each containing a stacked area chart of the first four samples from H3K27ac.multivec (each in a distinct color), paired with a cytoband ideogram from cytogenetic_band.csv showing density-coded band rectangles (white for unstained through dark gray to black for fully stained), blue-purple variable-staining (gvar) bands, red centromere triangles, and band name text labels appearing when zoomed in.",
+      "meta": {
+        "recordId": "v102"
+      },
+      "parameters": {
+        "itemId": "v102"
+      }
+    },
+    "item_v103": {
+      "baseComponent": "rate",
+      "instruction": "How do the copy number aberrations and structural rearrangement patterns differ between two cancer samples analyzed on different reference assemblies?",
+      "meta": {
+        "recordId": "v103"
+      },
+      "parameters": {
+        "itemId": "v103"
+      }
+    },
+    "item_v104": {
+      "baseComponent": "rate",
+      "instruction": "I want to see the ClinVar pathogenicity variants around the BRCA2 gene with gene annotations alongside.",
+      "meta": {
+        "recordId": "v104"
+      },
+      "parameters": {
+        "itemId": "v104"
+      }
+    },
+    "item_v105": {
+      "baseComponent": "rate",
+      "instruction": "How does ATAC-seq accessibility in excitatory neurons relate to the pattern of segmental duplications across the genome?",
+      "meta": {
+        "recordId": "v105"
+      },
+      "parameters": {
+        "itemId": "v105"
+      }
+    },
+    "item_v106": {
+      "baseComponent": "rate",
+      "instruction": "Show me my BED annotation tracks in the first 2 Mb of chr1 in different formats.",
+      "meta": {
+        "recordId": "v106"
+      },
+      "parameters": {
+        "itemId": "v106"
+      }
+    },
+    "item_v107": {
+      "baseComponent": "rate",
+      "instruction": "Are there segmental duplications linking intervals around 104 Mb on chr1 (103.9 to 104.1 Mb), and what are the boundaries of each duplicated interval?",
+      "meta": {
+        "recordId": "v107"
+      },
+      "parameters": {
+        "itemId": "v107"
+      }
+    },
+    "item_v108": {
+      "baseComponent": "rate",
+      "instruction": "Show me the ATAC-seq accessibility for three brain cell types at two loci side by side, with gene annotations, color-coded by chromosome.",
+      "meta": {
+        "recordId": "v108"
+      },
+      "parameters": {
+        "itemId": "v108"
+      }
+    },
+    "item_v109": {
+      "baseComponent": "rate",
+      "instruction": "Display a single linear view on chr1 with five tracks: an ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, gene annotations with strand-direction triangles in separate rows per strand from genes.hg38.beddb, copy number LOH rectangles in red and gain rectangles in green (two tracks) from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) with a tooltip showing start position, end position, and SV class from rearrangement.PD35930a.csv.",
+      "meta": {
+        "recordId": "v109"
+      },
+      "parameters": {
+        "itemId": "v109"
+      }
+    },
+    "item_v110": {
+      "baseComponent": "rate",
+      "instruction": "What is the relative H3K27ac contribution of each sample across chr1, alongside the cytoband ideogram?",
+      "meta": {
+        "recordId": "v110"
+      },
+      "parameters": {
+        "itemId": "v110"
+      }
+    },
+    "item_v111": {
+      "baseComponent": "rate",
+      "instruction": "Create a p53 sequence alignment viewer from alignment_viewer_p53.fasta.csv, alignment_viewer_p53.conservation.csv, and alignment_viewer_p53.gap.csv in two linked views: (1) a zoomable detail at positions 350-396 with gray bars whose height encodes the gap value, bars whose height and color encode the conservation score, and the aligned sequences as one row per sequence of base-colored rectangles with amino acid letters appearing when zoomed in; (2) a static overview of positions 0-396 below it with the same sequence rows, conservation bars, and gap bars, and a brush that sets the detail view's region.",
+      "meta": {
+        "recordId": "v111"
+      },
+      "parameters": {
+        "itemId": "v111"
+      }
+    },
+    "item_v112": {
+      "baseComponent": "rate",
+      "instruction": "Show me the structural variant landscape in my tumor sample on chr6, around 50 to 130 Mb, with the cytoband context.",
+      "meta": {
+        "recordId": "v112"
+      },
+      "parameters": {
+        "itemId": "v112"
+      }
+    },
+    "item_v113": {
+      "baseComponent": "rate",
+      "instruction": "Show me the Micro-C and Hi-C contact maps for HFFc6 cells on chr7, with epigenomic tracks alongside each contact map.",
+      "meta": {
+        "recordId": "v113"
+      },
+      "parameters": {
+        "itemId": "v113"
+      }
+    },
+    "item_v114": {
+      "baseComponent": "rate",
+      "instruction": "Plot ClinVar variants on chr3 from clinvar_20200824_hg38.beddb as a lollipop plot, a point on a thin vertical stem for each variant, with a diverging y-axis centered on Uncertain_significance as baseline: Pathogenic, Pathogenic/Likely_pathogenic, and Likely_pathogenic above (orange), Uncertain_significance at center (black), and Likely_benign, Benign/Likely_benign, and Benign below (green).",
+      "meta": {
+        "recordId": "v114"
+      },
+      "parameters": {
+        "itemId": "v114"
+      }
+    },
+    "item_v115": {
+      "baseComponent": "rate",
+      "instruction": "Does the genome-wide H3K27ac signal exceed certain abundance levels, and where do specific chromosomes begin?",
+      "meta": {
+        "recordId": "v115"
+      },
+      "parameters": {
+        "itemId": "v115"
+      }
+    },
+    "item_v116": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore this breast cancer genome in multiple views: a circular whole-genome overview, a linear chr1 detail, and BAM read pileups at two loci.",
+      "meta": {
+        "recordId": "v116"
+      },
+      "parameters": {
+        "itemId": "v116"
+      }
+    },
+    "item_v117": {
+      "baseComponent": "rate",
+      "instruction": "How do chromatin contacts in HFFc6 cells differ between Micro-C and Hi-C on chromosome 7 from 77.7 to 81 Mb, and how do they relate to the epigenomic landscape at that locus?",
+      "meta": {
+        "recordId": "v117"
+      },
+      "parameters": {
+        "itemId": "v117"
+      }
+    },
+    "item_v118": {
+      "baseComponent": "rate",
+      "instruction": "How conserved is the p53 sequence around positions 350 to 396, and what are the gaps and amino acid composition across aligned sequences?",
+      "meta": {
+        "recordId": "v118"
+      },
+      "parameters": {
+        "itemId": "v118"
+      }
+    },
+    "item_v119": {
+      "baseComponent": "rate",
+      "instruction": "What types of somatic insertions and deletions are present in this sample, and how are they distributed across chromosomes?",
+      "meta": {
+        "recordId": "v119"
+      },
+      "parameters": {
+        "itemId": "v119"
+      }
+    },
+    "item_v120": {
+      "baseComponent": "rate",
+      "instruction": "What structural variants are present in the chromosome 6 region between 50 and 130 Mb of this tumor sample, and what are the rearrangement types (deletions, duplications, inversions, translocations)?",
+      "meta": {
+        "recordId": "v120"
+      },
+      "parameters": {
+        "itemId": "v120"
+      }
+    },
+    "item_v121": {
+      "baseComponent": "rate",
+      "instruction": "I want a genome overview of my H3K27ac data and SV rearrangements linked to two linear detail views.",
+      "meta": {
+        "recordId": "v121"
+      },
+      "parameters": {
+        "itemId": "v121"
+      }
+    },
+    "item_v122": {
+      "baseComponent": "rate",
+      "instruction": "Create a two-panel line chart of sample 1 from H3K27ac-resgen.multivec where I can brush over an overview of chr1 to zoom into a smaller region of chr1 in the detail view below.",
+      "meta": {
+        "recordId": "v122"
+      },
+      "parameters": {
+        "itemId": "v122"
+      }
+    },
+    "item_v123": {
+      "baseComponent": "rate",
+      "instruction": "Give me a circular view of my H3K27ac signal on chr1 with an ideogram.",
+      "meta": {
+        "recordId": "v123"
+      },
+      "parameters": {
+        "itemId": "v123"
+      }
+    },
+    "item_v124": {
+      "baseComponent": "rate",
+      "instruction": "I want to show the cytobands for chromosomes 1 through 5 and also see the H3K27ac signal.",
+      "meta": {
+        "recordId": "v124"
+      },
+      "parameters": {
+        "itemId": "v124"
+      }
+    },
+    "item_v125": {
+      "baseComponent": "rate",
+      "instruction": "Using H3K27ac.multivec, show three coordinated views of the first four samples, each stratified into separate rows in distinct colors: a static circular overview bar chart of chr1 and a linear (not static) overview bar chart of chr1 side by side, with a zoomed linear detail view of chr1:160,000,000-200,000,000 below, whose region is shown by a brush on each overview.",
+      "meta": {
+        "recordId": "v125"
+      },
+      "parameters": {
+        "itemId": "v125"
+      }
+    },
+    "item_v126": {
+      "baseComponent": "rate",
+      "instruction": "I want a genome-wide chromosome ideogram that shows more detail when I zoom in.",
+      "meta": {
+        "recordId": "v126"
+      },
+      "parameters": {
+        "itemId": "v126"
+      }
+    },
+    "item_v127": {
+      "baseComponent": "rate",
+      "instruction": "Plot two views side by side, one at chr8:127,734,000-127,744,000 and one at chr12:10,140,000-10,210,000 (hg38), each with a gene annotation track from genes.hg38.beddb and bar charts of ATAC-seq insertion signal for Microglia, Oligodendrocytes, and Astrocytes from Microglia-insertions_bin100_RIPnorm-resgen.vector, Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector, and Astrocytes-insertions_bin100_RIPnorm-resgen.vector, with all tracks in the chr8 view in amber and all tracks in the chr12 view in blue.",
+      "meta": {
+        "recordId": "v127"
+      },
+      "parameters": {
+        "itemId": "v127"
+      }
+    },
+    "item_v128": {
+      "baseComponent": "rate",
+      "instruction": "Display a single linear view on chr1 with five tracks: an ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, gene annotations with strand-direction triangles in separate rows per strand from genes.hg38.beddb, copy number LOH rectangles in red and gain rectangles in green (two tracks) from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) with a tooltip showing start position, end position, and SV class from rearrangement.PD35930a.csv.",
+      "meta": {
+        "recordId": "v128"
+      },
+      "parameters": {
+        "itemId": "v128"
+      }
+    },
+    "item_v129": {
+      "baseComponent": "rate",
+      "instruction": "I want to see gene annotations, a nucleotide sequence, and a chromosome ideogram in three separate views.",
+      "meta": {
+        "recordId": "v129"
+      },
+      "parameters": {
+        "itemId": "v129"
+      }
+    },
+    "item_v130": {
+      "baseComponent": "rate",
+      "instruction": "I want to see the nucleotide sequence at a specific region on chr1.",
+      "meta": {
+        "recordId": "v130"
+      },
+      "parameters": {
+        "itemId": "v130"
+      }
+    },
+    "item_v131": {
+      "baseComponent": "rate",
+      "instruction": "What is the mutational spectrum of this tumor sample, and are there any hypermutation clusters across the genome?",
+      "meta": {
+        "recordId": "v131"
+      },
+      "parameters": {
+        "itemId": "v131"
+      }
+    },
+    "item_v132": {
+      "baseComponent": "rate",
+      "instruction": "Where are pathogenic versus benign ClinVar variants located on chr3, and how are they distributed along the chromosome?",
+      "meta": {
+        "recordId": "v132"
+      },
+      "parameters": {
+        "itemId": "v132"
+      }
+    },
+    "item_v133": {
+      "baseComponent": "rate",
+      "instruction": "Show me my H3K27ac signal genome-wide with reference lines at specific signal thresholds and chromosome positions.",
+      "meta": {
+        "recordId": "v133"
+      },
+      "parameters": {
+        "itemId": "v133"
+      }
+    },
+    "item_v134": {
+      "baseComponent": "rate",
+      "instruction": "How does H3K27ac signal compare across samples from all of chr1 down to a specific region on it?",
+      "meta": {
+        "recordId": "v134"
+      },
+      "parameters": {
+        "itemId": "v134"
+      }
+    },
+    "item_v135": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore this breast cancer genome in multiple views: a circular whole-genome overview, a linear chr1 detail, and BAM read pileups at two loci.",
+      "meta": {
+        "recordId": "v135"
+      },
+      "parameters": {
+        "itemId": "v135"
+      }
+    },
+    "item_v136": {
+      "baseComponent": "rate",
+      "instruction": "I want to compare two cancer genomes (one on hg38 and one on hg19), showing the copy number changes and structural rearrangements for each in two views side by side.",
+      "meta": {
+        "recordId": "v136"
+      },
+      "parameters": {
+        "itemId": "v136"
+      }
+    },
+    "item_v137": {
+      "baseComponent": "rate",
+      "instruction": "Show me the segmental duplication connections across the genome alongside my ATAC-seq signal.",
+      "meta": {
+        "recordId": "v137"
+      },
+      "parameters": {
+        "itemId": "v137"
+      }
+    },
+    "item_v138": {
+      "baseComponent": "rate",
+      "instruction": "I want a genome-wide chromosome ideogram that shows more detail when I zoom in.",
+      "meta": {
+        "recordId": "v138"
+      },
+      "parameters": {
+        "itemId": "v138"
+      }
+    },
+    "item_v139": {
+      "baseComponent": "rate",
+      "instruction": "I want to build a three-view visualization: a gene annotation track at chr3:52,168,000-52,890,000 in translucent gray, showing gene body lines, exon blocks, strand-direction arrows, and gene name labels from genes.hg38.beddb; a sequence track at chr1:77,925,299-77,925,320 with nucleotide base-colored bars and individual letters appearing when zoomed in from sequence.hg38.multivec; and a chromosome 1 ideogram with band labels from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "meta": {
+        "recordId": "v139"
+      },
+      "parameters": {
+        "itemId": "v139"
+      }
+    },
+    "item_v140": {
+      "baseComponent": "rate",
+      "instruction": "Show me the nucleotide sequence at chr1:3,000,000-3,000,010 as base-colored bars from sequence.hg38.multivec, with nucleotide letters appearing when zoomed in sufficiently.",
+      "meta": {
+        "recordId": "v140"
+      },
+      "parameters": {
+        "itemId": "v140"
+      }
+    },
+    "item_v141": {
+      "baseComponent": "rate",
+      "instruction": "What is the pathogenicity landscape of ClinVar variants across the BRCA2 gene on chromosome 13 between 32.3 and 32.4 Mb, and which genes overlap that region?",
+      "meta": {
+        "recordId": "v141"
+      },
+      "parameters": {
+        "itemId": "v141"
+      }
+    },
+    "item_v142": {
+      "baseComponent": "rate",
+      "instruction": "What does the chromatin accessibility landscape look like for three brain cell types at the chromosome 8 and chromosome 12 loci, and how do the two chromosomal regions compare in their gene context?",
+      "meta": {
+        "recordId": "v142"
+      },
+      "parameters": {
+        "itemId": "v142"
+      }
+    },
+    "item_v143": {
+      "baseComponent": "rate",
+      "instruction": "I want to see my somatic point mutations distributed across the genome.",
+      "meta": {
+        "recordId": "v143"
+      },
+      "parameters": {
+        "itemId": "v143"
+      }
+    },
+    "item_v144": {
+      "baseComponent": "rate",
+      "instruction": "What CDS intervals are annotated in the first 2 Mb of chromosome 1 across standard and extended BED annotation formats?",
+      "meta": {
+        "recordId": "v144"
+      },
+      "parameters": {
+        "itemId": "v144"
+      }
+    },
+    "item_v145": {
+      "baseComponent": "rate",
+      "instruction": "Show segmental duplications within chr1 (both ends on chr1) at chr1:103,900,000-104,100,000 from circos-segdup-edited.txt as four stacked interval rows (first region, second region, first region, second region) of translucent green rectangles, joined by translucent green link bands between neighbouring rows, with a tooltip showing the start and end position of each interval rectangle on hover.",
+      "meta": {
+        "recordId": "v145"
+      },
+      "parameters": {
+        "itemId": "v145"
+      }
+    },
+    "item_v146": {
+      "baseComponent": "rate",
+      "instruction": "Display insertions and deletions from somatic.indel.sorted.vcf across the whole genome as rectangles spanning each variant, stratified into separate rows by mutation type in distinct colors, with white \"REF \u2192 ALT\" text labels appearing when zoomed in, and a tooltip on hover showing position, end position, mutation type, REF and ALT alleles, and quality score.",
+      "meta": {
+        "recordId": "v146"
+      },
+      "parameters": {
+        "itemId": "v146"
+      }
+    },
+    "item_v147": {
+      "baseComponent": "rate",
+      "instruction": "What is the genome-wide H3K27ac signal distribution across samples, and how does it look at the regions on chr5 and chr16 on either side of a structural variant breakpoint?",
+      "meta": {
+        "recordId": "v147"
+      },
+      "parameters": {
+        "itemId": "v147"
+      }
+    },
+    "item_v148": {
+      "baseComponent": "rate",
+      "instruction": "What does the H3K27ac signal profile look like across chromosome 1, and can I zoom into a region of interest for more detail?",
+      "meta": {
+        "recordId": "v148"
+      },
+      "parameters": {
+        "itemId": "v148"
+      }
+    },
+    "item_v149": {
+      "baseComponent": "rate",
+      "instruction": "Create two circular views side by side comparing cancer genomes on hg38 and hg19 assemblies. The hg38 view has four tracks: a cytoband ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv, copy number gain rectangles in sky blue (filtered total_cn >= 5) and LOH rectangles in burnt orange (filtered minor_cn near 0) from SRR7890943.ascat.v3.cnv.tsv, and SV arcs as withinLink marks from SVTYPE_SV_test_tumor_normal_with_panel.bedpe in one ring band per SV class (class derived from the breakpoint strands, translocations innermost), colored by SV class (Translocation in light gray, Duplication in teal, Deletion in blue, Inversion TtT in pink, Inversion HtH in amber) with a tooltip showing start1, end2, strand1, strand2, svclass, sv_id, and pe_support. The hg19 view has the same four track types, with the same colors and filters: a cytoband ideogram from UCSC.HG19.Human.CytoBandIdeogram.csv, copy number gain and LOH rectangles from gosling-sv-7a921087.somatic.cna.annotated.txt, and SV arcs from gosling-sv-7a921087.somatic.sv.bedpe with a tooltip showing the same fields.",
+      "meta": {
+        "recordId": "v149"
+      },
+      "parameters": {
+        "itemId": "v149"
+      }
+    },
+    "item_v150": {
+      "baseComponent": "rate",
+      "instruction": "Show a circular stacked bar chart of the first four samples from H3K27ac-resgen.multivec on chr1 in distinct colors, with a cytoband ideogram on the inner ring made of rectangles spanning each band, colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender) and omitting centromere bands, from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "meta": {
+        "recordId": "v150"
+      },
+      "parameters": {
+        "itemId": "v150"
+      }
+    },
+    "item_v151": {
+      "baseComponent": "rate",
+      "instruction": "Show the segmental duplications in the chr1:103.9-104.1 Mb region.",
+      "meta": {
+        "recordId": "v151"
+      },
+      "parameters": {
+        "itemId": "v151"
+      }
+    },
+    "item_v152": {
+      "baseComponent": "rate",
+      "instruction": "I want to see gene annotations, a nucleotide sequence, and a chromosome ideogram in three separate views.",
+      "meta": {
+        "recordId": "v152"
+      },
+      "parameters": {
+        "itemId": "v152"
+      }
+    },
+    "item_v153": {
+      "baseComponent": "rate",
+      "instruction": "How do chromatin contacts in HFFc6 cells differ between Micro-C and Hi-C on chromosome 7 from 77.7 to 81 Mb, and how do they relate to the epigenomic landscape at that locus?",
+      "meta": {
+        "recordId": "v153"
+      },
+      "parameters": {
+        "itemId": "v153"
+      }
+    },
+    "item_v154": {
+      "baseComponent": "rate",
+      "instruction": "What structural variants are present in the chromosome 6 region between 50 and 130 Mb of this tumor sample, and what are the rearrangement types (deletions, duplications, inversions, translocations)?",
+      "meta": {
+        "recordId": "v154"
+      },
+      "parameters": {
+        "itemId": "v154"
+      }
+    },
+    "item_v155": {
+      "baseComponent": "rate",
+      "instruction": "Generate a static Circos layout with a circular bar chart of peak values in light yellow from ExcitatoryNeurons-insertions_bin100_RIPnorm-resgen.vector, a greyscale cytoband ideogram (centromeres included) from UCSC.HG38.Human.CytoBandIdeogram.csv, and two overlaid within-link tracks from segdup.txt: non-chr1 connections in light gray and chr1-originating connections colored by target chromosome.",
+      "meta": {
+        "recordId": "v155"
+      },
+      "parameters": {
+        "itemId": "v155"
+      }
+    },
+    "item_v156": {
+      "baseComponent": "rate",
+      "instruction": "I want a genome-wide chromosome ideogram that shows more detail when I zoom in.",
+      "meta": {
+        "recordId": "v156"
+      },
+      "parameters": {
+        "itemId": "v156"
+      }
+    },
+    "item_v157": {
+      "baseComponent": "rate",
+      "instruction": "I want to explore my p53 sequence alignment with an overview and a zoomed detail view.",
+      "meta": {
+        "recordId": "v157"
+      },
+      "parameters": {
+        "itemId": "v157"
+      }
+    },
+    "item_v158": {
+      "baseComponent": "rate",
+      "instruction": "What is the mutational spectrum of this tumor sample, and are there any hypermutation clusters across the genome?",
+      "meta": {
+        "recordId": "v158"
+      },
+      "parameters": {
+        "itemId": "v158"
+      }
+    },
+    "item_v159": {
+      "baseComponent": "rate",
+      "instruction": "Show me the copy number alterations, structural rearrangements, and gene annotations for this breast cancer sample on chr1.",
+      "meta": {
+        "recordId": "v159"
+      },
+      "parameters": {
+        "itemId": "v159"
+      }
+    },
+    "item_v160": {
+      "baseComponent": "rate",
+      "instruction": "Does the genome-wide H3K27ac signal exceed certain abundance levels, and where do specific chromosomes begin?",
+      "meta": {
+        "recordId": "v160"
+      },
+      "parameters": {
+        "itemId": "v160"
+      }
+    },
+    "item_v161": {
+      "baseComponent": "rate",
+      "instruction": "What does the H3K27ac signal profile look like across chromosome 1, and can I zoom into a region of interest for more detail?",
+      "meta": {
+        "recordId": "v161"
+      },
+      "parameters": {
+        "itemId": "v161"
+      }
+    },
+    "item_v162": {
+      "baseComponent": "rate",
+      "instruction": "Build a breast cancer variant browser in four views: (1) a circular overview with an ideogram, driver gene text labels for sample PD35930a from driver.df.scanb.complete.csv, LOH rectangles in red and gain rectangles in green from cnv.PD35930a.csv, and SV arcs colored by rearrangement class (tandem duplications in green, translocations in blue, deletions in red, inversions in orange) from rearrangement.PD35930a.csv; (2) a linear chr1 detail linked by brush with an ideogram, gene annotations in separate rows per strand from genes.hg38.beddb, LOH and gain copy number rectangles from cnv.PD35930a.csv, and SV arcs and a tooltip showing start, end, and SV class from rearrangement.PD35930a.csv; (3) two side-by-side BAM pileup views from example_higlass.bam at chr1:205,000-207,000 and chr1:490,000-496,000, each with a coverage bar and read pileup rows colored by SV type, with clipped bases in dark gray, and a tooltip showing insert size and SV type on hover. Use UCSC.HG38.Human.CytoBandIdeogram.csv for the ideograms.",
+      "meta": {
+        "recordId": "v162"
+      },
+      "parameters": {
+        "itemId": "v162"
+      }
+    },
+    "item_v163": {
+      "baseComponent": "rate",
+      "instruction": "I want to show the cytobands for chromosomes 1 through 5 and also see the H3K27ac signal.",
+      "meta": {
+        "recordId": "v163"
+      },
+      "parameters": {
+        "itemId": "v163"
+      }
+    },
+    "item_v164": {
+      "baseComponent": "rate",
+      "instruction": "What does the chromatin accessibility landscape look like for three brain cell types at the chromosome 8 and chromosome 12 loci, and how do the two chromosomal regions compare in their gene context?",
+      "meta": {
+        "recordId": "v164"
+      },
+      "parameters": {
+        "itemId": "v164"
+      }
+    }
+  },
+  "sequence": {
+    "order": "fixed",
+    "components": [
+      {
+        "id": "batch1",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v001",
+          "item_v002",
+          "item_v003",
+          "item_v004",
+          "item_v005",
+          "item_v006",
+          "item_v007",
+          "item_v008",
+          "item_v009",
+          "item_v010",
+          "item_v011",
+          "item_v012",
+          "item_v013",
+          "item_v014",
+          "item_v015",
+          "item_v016",
+          "item_v017",
+          "item_v018",
+          "item_v019",
+          "item_v020"
+        ]
+      },
+      {
+        "id": "batch2",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v021",
+          "item_v022",
+          "item_v023",
+          "item_v024",
+          "item_v025",
+          "item_v026",
+          "item_v010",
+          "item_v018",
+          "item_v027",
+          "item_v028",
+          "item_v029",
+          "item_v030",
+          "item_v031",
+          "item_v032",
+          "item_v033",
+          "item_v034",
+          "item_v008",
+          "item_v035",
+          "item_v036",
+          "item_v011"
+        ]
+      },
+      {
+        "id": "batch3",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v011",
+          "item_v037",
+          "item_v038",
+          "item_v039",
+          "item_v040",
+          "item_v010",
+          "item_v041",
+          "item_v042",
+          "item_v043",
+          "item_v018",
+          "item_v044",
+          "item_v045",
+          "item_v046",
+          "item_v008",
+          "item_v047",
+          "item_v048",
+          "item_v049",
+          "item_v050",
+          "item_v051",
+          "item_v052"
+        ]
+      },
+      {
+        "id": "batch4",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v053",
+          "item_v054",
+          "item_v055",
+          "item_v056",
+          "item_v057",
+          "item_v058",
+          "item_v059",
+          "item_v008",
+          "item_v060",
+          "item_v010",
+          "item_v061",
+          "item_v011",
+          "item_v062",
+          "item_v063",
+          "item_v064",
+          "item_v065",
+          "item_v018",
+          "item_v066",
+          "item_v067",
+          "item_v068"
+        ]
+      },
+      {
+        "id": "batch5",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v011",
+          "item_v069",
+          "item_v070",
+          "item_v071",
+          "item_v072",
+          "item_v073",
+          "item_v074",
+          "item_v075",
+          "item_v076",
+          "item_v077",
+          "item_v078",
+          "item_v079",
+          "item_v018",
+          "item_v080",
+          "item_v081",
+          "item_v082",
+          "item_v008",
+          "item_v083",
+          "item_v084",
+          "item_v010"
+        ]
+      },
+      {
+        "id": "batch6",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v085",
+          "item_v011",
+          "item_v086",
+          "item_v087",
+          "item_v088",
+          "item_v010",
+          "item_v089",
+          "item_v090",
+          "item_v091",
+          "item_v092",
+          "item_v008",
+          "item_v093",
+          "item_v094",
+          "item_v018",
+          "item_v095",
+          "item_v096",
+          "item_v097",
+          "item_v098",
+          "item_v099",
+          "item_v100"
+        ]
+      },
+      {
+        "id": "batch7",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v101",
+          "item_v102",
+          "item_v103",
+          "item_v104",
+          "item_v105",
+          "item_v106",
+          "item_v107",
+          "item_v108",
+          "item_v008",
+          "item_v109",
+          "item_v110",
+          "item_v111",
+          "item_v112",
+          "item_v113",
+          "item_v010",
+          "item_v114",
+          "item_v018",
+          "item_v011",
+          "item_v115",
+          "item_v116"
+        ]
+      },
+      {
+        "id": "batch8",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v117",
+          "item_v118",
+          "item_v010",
+          "item_v119",
+          "item_v120",
+          "item_v121",
+          "item_v122",
+          "item_v123",
+          "item_v011",
+          "item_v124",
+          "item_v125",
+          "item_v126",
+          "item_v127",
+          "item_v128",
+          "item_v129",
+          "item_v008",
+          "item_v130",
+          "item_v131",
+          "item_v018",
+          "item_v132"
+        ]
+      },
+      {
+        "id": "batch9",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v133",
+          "item_v010",
+          "item_v134",
+          "item_v135",
+          "item_v136",
+          "item_v137",
+          "item_v008",
+          "item_v138",
+          "item_v139",
+          "item_v011",
+          "item_v140",
+          "item_v141",
+          "item_v142",
+          "item_v018",
+          "item_v143",
+          "item_v144",
+          "item_v145",
+          "item_v146",
+          "item_v147",
+          "item_v148"
+        ]
+      },
+      {
+        "id": "batch10",
+        "conditional": true,
+        "order": "fixed",
+        "components": [
+          "item_v149",
+          "item_v150",
+          "item_v151",
+          "item_v152",
+          "item_v010",
+          "item_v153",
+          "item_v154",
+          "item_v011",
+          "item_v155",
+          "item_v156",
+          "item_v157",
+          "item_v158",
+          "item_v159",
+          "item_v160",
+          "item_v161",
+          "item_v162",
+          "item_v018",
+          "item_v163",
+          "item_v008",
+          "item_v164"
+        ]
+      }
+    ]
+  }
+}

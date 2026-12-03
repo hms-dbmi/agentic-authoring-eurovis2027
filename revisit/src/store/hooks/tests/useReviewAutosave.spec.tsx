@@ -1,0 +1,40 @@
+import { renderHook, act, cleanup } from '@testing-library/react';
+import { expect, test, vi, afterEach } from 'vitest';
+const fixture=vi.hoisted(()=>({ save:vi.fn(), dispatch:vi.fn(), validation:{sidebar:{values:{rating:'',comment:'',failure_dimensions:{},'comment-dontKnow':false}}}, answers:{item_1:{identifier:'item_1',answer:{},endTime:-1}} }));
+vi.mock('../../../routes/utils',()=>({useCurrentIdentifier:()=> 'item_1',useStudyId:()=> 'prelim-assigned'}));
+vi.mock('../../store',()=>({useStoreSelector:(fn:any)=>fn({answers:fixture.answers,trialValidation:{item_1:fixture.validation}}),useStoreDispatch:()=>fixture.dispatch,useStoreActions:()=>({saveTrialAnswer:vi.fn()})}));
+vi.mock('../../../storage/storageEngineHooks',()=>({useStorageEngine:()=>({storageEngine:{saveReviewAnswer:fixture.save}})}));
+vi.mock('../useIsAnalysis',()=>({useIsAnalysis:()=>false}));
+import { useReviewAutosave } from '../useReviewAutosave';
+import { markReviewEdit, clearReviewEdit, reviewEditVersion } from '../../../utils/reviewEdits';
+afterEach(()=>{cleanup();vi.useRealTimers();});
+test('initial defaults and render-status changes never trigger a response write',async()=>{
+ vi.useFakeTimers();const h=renderHook(()=>useReviewAutosave());await act(async()=>{await vi.advanceTimersByTimeAsync(1500)});expect(fixture.save).not.toHaveBeenCalled();
+ fixture.validation.sidebar.values={...fixture.validation.sidebar.values,render_status:'rendered'} as any;h.rerender();await act(async()=>{await vi.advanceTimersByTimeAsync(1500)});expect(fixture.save).not.toHaveBeenCalled();expect(h.result.current.status).toBe('');
+});
+test('an older completed save cannot clear newer edits',()=>{const first=markReviewEdit('revision-test');clearReviewEdit('revision-test',first);const second=markReviewEdit('revision-test');clearReviewEdit('revision-test',first);expect(reviewEditVersion('revision-test')).toBe(second);clearReviewEdit('revision-test',second);});
+
+test('Saved appears only after server acknowledgement and never for a missing draft', async () => {
+ vi.useFakeTimers();fixture.save.mockClear();
+ let acknowledge: () => void = () => {};
+ fixture.save.mockImplementationOnce(() => new Promise<void>(resolve => { acknowledge = resolve; }));
+ markReviewEdit('item_1');
+ const h = renderHook(() => useReviewAutosave());
+ await act(async () => { await vi.advanceTimersByTimeAsync(800); });
+ expect(h.result.current.status).toBe('Saving…');
+ await act(async () => { acknowledge(); });
+ expect(h.result.current.status).toBe('Saved');
+ fixture.validation.sidebar.values = { ...fixture.validation.sidebar.values, render_status: 'rendered-again' } as any;
+ h.rerender();
+ expect(h.result.current.status).toBe('Saved');
+ expect(fixture.save).toHaveBeenCalledTimes(1);
+ const original = fixture.answers;
+ fixture.answers = {} as typeof original;
+ markReviewEdit('item_1');
+ fixture.validation.sidebar.values.rating = '3';
+ h.rerender();
+ expect(h.result.current.status).toBe('Could not save');
+ expect(fixture.save).toHaveBeenCalledTimes(1);
+ fixture.answers = original;
+ clearReviewEdit('item_1', reviewEditVersion('item_1'));
+});

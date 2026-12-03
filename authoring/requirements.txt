@@ -1,0 +1,14 @@
+autogen-agentchat
+autogen-ext[openai]
+openai
+anthropic
+python-dotenv
+pillow
+pandas
+numpy
+requests
+pyBigWig
+pysam
+pydantic
+pyyaml
+pytest

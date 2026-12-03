@@ -1,0 +1,16 @@
+{
+  "name": "gosling-renderer-bundle",
+  "private": true,
+  "type": "module",
+  "description": "gosling.js build inlined into the renderer pages (see ../build-bundle.mjs).",
+  "scripts": {
+    "postinstall": "node patch-gosling.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "gosling.js": "1.0.7",
+    "pixi.js": "^6.5.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
