@@ -1,0 +1,50 @@
+name: Deploy supplementary site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Check site size (< 1 GB)
+        run: |
+          bytes=$(find docs -type f -print0 | xargs -0 stat -c %s | awk '{s+=$1} END {print s+0}')
+          echo "docs/ contains ${bytes} bytes of files"
+          if [ "${bytes}" -ge 1000000000 ]; then
+            echo "::error::docs/ is ${bytes} bytes; GitHub Pages sites must stay under 1 GB."
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

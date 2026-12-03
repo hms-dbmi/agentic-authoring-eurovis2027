@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/revisit-studies/study/v2.4.4/src/parser/GlobalConfigSchema.json",
+  "configsList": [
+    "prelim-assigned"
+  ],
+  "configs": {
+    "prelim-assigned": {
+      "path": "prelim-assigned/config.json"
+    }
+  }
+}

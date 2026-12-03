@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation Framework and Resources — Agentic Authoring of Multiscale and Multiview Visualizations in Genomics — Supplementary Materials</title>
+  <meta name="description" content="Overview of the evaluation resources: comparative explorer, expert study explorer, and source code.">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-nav="overview">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">Agentic Authoring in Genomics<small>Supplementary Materials</small></a>
+      <div class="institution-logos"><img class="lab-logo" src="../assets/hidive-lab-logo-primary-black.svg" alt="HIDIVE Lab" width="517" height="158">
+        <img class="hms-logo" src="../assets/hms-logo.jpg" alt="Harvard Medical School" width="1000" height="253"></div>
+    </div>
+    <div class="site-nav"><div class="container"><nav aria-label="Main"><ul class="nav-links"><li><a data-nav="miscellaneous" href="../miscellaneous.html">01 · Design Process and Methods</a></li>
+<li><a data-nav="overview" href="../evaluation/index.html" aria-current="page">02 · Evaluation Framework and Resources</a></li>
+<li><a data-nav="replication" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb">03 · Statistical Analysis Replication</a></li></ul></nav></div></div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-heading">
+        <h1>Evaluation Framework and Resources</h1>
+      </div>
+
+      <section class="section" aria-labelledby="resources-title">
+        <h2 id="resources-title">Explore the Results</h2>
+        <div class="resource-list">
+          <article class="resource-item">
+            <h3>Comparative explorer</h3>
+            <p>Each record pairs an authoring request with the result produced by one authoring scheme. For every record you can view, where available:</p>
+            <ul class="small">
+              <li>the original query text;</li>
+              <li>the final visualization and the reference visualization;</li>
+              <li>the final and reference specifications, shown as text;</li>
+              <li>the judge score, gate results and judge output;</li>
+              <li>the authoring interaction trace, including tool calls and images.</li>
+            </ul>
+            <div class="card-actions"><a class="button" href="comparative.html">Comparative explorer</a></div>
+          </article>
+          <article class="resource-item">
+            <h3>Expert study explorer</h3>
+            <p>The stimuli and responses collected in the expert feedback study.</p>
+            <div class="card-actions"><a class="button" href="expert.html">Expert study explorer</a></div>
+          </article>
+          <article class="resource-item">
+            <h3><a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027" rel="noopener">Source code on GitHub</a></h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="methods-title">
+        <h2 id="methods-title">Evaluation Methods</h2>
+        <div id="methods-root">
+          <noscript><p class="muted">The evaluation methods require JavaScript. The source code links above remain available.</p></noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { el, clear, fetchJSON, statusLoading, statusError, humanizeKey, siteURL, markCurrentNav, jsonTree } from '../assets/common.js';
+
+    markCurrentNav();
+    const root = document.getElementById('methods-root');
+
+    // Links from methods.json: only http(s) URLs or plain docs-relative paths are turned into anchors.
+    // Relative paths are linked only from explicit url/href fields and must look like a file or directory path.
+    function linkFor(href, label, allowRelative = false) {
+      if (typeof href !== 'string') return null;
+      const h = href.trim();
+      if (/^https?:\/\//i.test(h)) return el('a', { class: 'ext', attrs: { href: h, rel: 'noopener' }, text: label || h });
+      if (allowRelative && /^[A-Za-z0-9._\-/#]+$/.test(h) && !h.includes('..') && !h.startsWith('/') &&
+          (/\.[A-Za-z0-9]{2,6}(#.*)?$/.test(h) || h.endsWith('/'))) {
+        return el('a', { attrs: { href: siteURL(h) }, text: label || h });
+      }
+      return null;
+    }
+
+    function paragraphs(v) {
+      const out = [];
+      const list = Array.isArray(v) ? v : [v];
+      for (const p of list) {
+        if (typeof p === 'string') { for (const part of p.split(/\n{2,}/)) if (part.trim()) out.push(el('p', { class: 'prose', text: part.trim() })); }
+        else out.push(renderValue(p, 3));
+      }
+      return out;
+    }
+
+    function renderValue(v, level) {
+      if (v === null || v === undefined) return null;
+      if (typeof v === 'string') return linkFor(v) ? el('p', {}, linkFor(v)) : paragraphs(v);
+      if (typeof v === 'number' || typeof v === 'boolean') return el('p', { text: String(v) });
+      if (Array.isArray(v)) {
+        if (v.every((x) => typeof x === 'string' || typeof x === 'number')) {
+          return el('ul', { class: 'prose' }, v.map((x) => el('li', {}, linkFor(String(x)) || String(x))));
+        }
+        const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+        // Link lists: [{label, url}]
+        if (v.every((x) => isObj(x) && typeof (x.url ?? x.href) === 'string')) {
+          return el('ul', { class: 'link-list' }, v.map((x) => el('li', {},
+            linkFor(x.url ?? x.href, x.label ?? x.title ?? x.name, true) || el('span', { text: x.label ?? x.url ?? x.href }),
+            x.description ? el('div', { class: 'muted small', text: x.description }) : null)));
+        }
+        // Flat records: render as a table.
+        if (v.length && v.every((x) => isObj(x) && Object.values(x).every((y) => y === null || typeof y !== 'object'))) {
+          const cols = [...new Set(v.flatMap((x) => Object.keys(x)))];
+          return el('div', { class: 'table-wrap' }, el('table', {},
+            el('thead', {}, el('tr', {}, cols.map((c) => el('th', { attrs: { scope: 'col' }, text: humanizeKey(c) })))),
+            el('tbody', {}, v.map((x) => el('tr', {}, cols.map((c) => el('td', {},
+              x[c] === undefined || x[c] === null ? el('span', { class: 'missing', text: '—' }) : (linkFor(String(x[c])) || String(x[c])))))))));
+        }
+        return el('div', { class: 'grid two' }, v.map((x) => el('article', { class: 'card soft' }, renderObject(x, level + 1))));
+      }
+      return renderObject(v, level);
+    }
+
+    const TITLE_KEYS = ['title', 'heading', 'name', 'label'];
+    const BODY_KEYS = ['summary', 'description', 'intro', 'body', 'text', 'paragraphs', 'content'];
+    const LIST_KEYS = ['items', 'bullets', 'points'];
+
+    function renderObject(obj, level) {
+      if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return renderValue(obj, level);
+      const frag = document.createDocumentFragment();
+      const h = `h${Math.min(6, Math.max(3, level + 1))}`;
+      const titleKey = TITLE_KEYS.find((k) => typeof obj[k] === 'string');
+      if (titleKey) frag.append(el(h, { text: obj[titleKey] }));
+      for (const k of BODY_KEYS) if (k in obj) frag.append(...[renderValue(obj[k], level)].flat().filter(Boolean));
+      for (const k of LIST_KEYS) if (Array.isArray(obj[k])) frag.append(renderValue(obj[k], level));
+      if (typeof obj.url === 'string' || typeof obj.href === 'string') {
+        const a = linkFor(obj.url ?? obj.href, obj.linkLabel || obj.label || undefined, true);
+        if (a) frag.append(el('p', {}, a));
+      }
+      if (Array.isArray(obj.sections)) {
+        for (const s of obj.sections) frag.append(el('div', { class: 'section' }, renderObject(s, level + 1)));
+      }
+      const handled = new Set([...TITLE_KEYS.filter((k) => k === titleKey), ...BODY_KEYS, ...LIST_KEYS, 'sections', 'url', 'href', 'linkLabel', 'schemaVersion', 'id', 'records']);
+      for (const [k, v] of Object.entries(obj)) {
+        if (handled.has(k) || v === null || v === undefined) continue;
+        frag.append(el(`h${Math.min(6, level + 1)}`, { text: humanizeKey(k) }));
+        const r = renderValue(v, level + 1);
+        if (r) frag.append(...[r].flat());
+      }
+      return frag;
+    }
+
+    async function load() {
+      clear(root).append(statusLoading('Loading evaluation methods…'));
+      try {
+        const data = await fetchJSON('assets/methods.json');
+        clear(root);
+        const content = el('div');
+        try { content.append(...[renderValue(Object.fromEntries(Object.entries(data).filter(([key]) => !['title', 'designRules'].includes(key))), 1)].flat().filter(Boolean)); }
+        catch { content.append(jsonTree(data, { openDepth: 2 })); }
+        if (!content.childNodes.length) {
+          root.append(el('p', { class: 'muted', text: 'No evaluation methods is included in this release.' }));
+        } else root.append(content);
+      } catch (err) {
+        clear(root);
+        if (err.status === 404) {
+          root.append(el('p', { class: 'muted', text: 'A evaluation methods is not included on this site. Please refer to the manuscript and the source code linked above.' }));
+        } else {
+          root.append(statusError(err.message || 'Unknown error.', load));
+        }
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

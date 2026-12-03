@@ -1,0 +1,397 @@
+{
+  "description": "Original visualization",
+  "layout": "linear",
+  "style": {
+    "outlineWidth": 1,
+    "outline": "lightgray",
+    "enableSmoothPath": true
+  },
+  "views": [
+    {
+      "xDomain": {"chromosome": "chr6", "interval": [50000000, 130000000]},
+      "tracks": [
+        {
+          "title": "Ideogram",
+          "id": "SRR7890905-mid-ideogram",
+          "alignment": "overlay",
+          "data": {
+            "url": "https://raw.githubusercontent.com/sehilyi/gemini-datasets/master/data/UCSC.HG38.Human.CytoBandIdeogram.csv",
+            "type": "csv",
+            "chromosomeField": "Chromosome",
+            "genomicFields": ["chromStart", "chromEnd"]
+          },
+          "tracks": [
+            {
+              "mark": "rect",
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "Stain",
+                  "oneOf": ["acen"],
+                  "not": true
+                }
+              ]
+            },
+            {
+              "mark": "triangleRight",
+              "dataTransform": [
+                {"type": "filter", "field": "Stain", "oneOf": ["acen"]},
+                {"type": "filter", "field": "Name", "include": "q"}
+              ]
+            },
+            {
+              "mark": "triangleLeft",
+              "dataTransform": [
+                {"type": "filter", "field": "Stain", "oneOf": ["acen"]},
+                {"type": "filter", "field": "Name", "include": "p"}
+              ]
+            }
+          ],
+          "color": {
+            "field": "Stain",
+            "type": "nominal",
+            "domain": [
+              "gneg",
+              "gpos25",
+              "gpos50",
+              "gpos75",
+              "gpos100",
+              "gvar",
+              "acen"
+            ],
+            "range": [
+              "white",
+              "lightgray",
+              "gray",
+              "gray",
+              "black",
+              "#7B9CC8",
+              "#DC4542"
+            ]
+          },
+          "size": {"value": 18},
+          "x": {"field": "chromStart", "type": "genomic"},
+          "xe": {"field": "chromEnd", "type": "genomic"},
+          "strokeWidth": {"value": 0},
+          "width": 600,
+          "height": 18
+        },
+        {
+          "id": "SRR7890905-mid-sv",
+          "title": "Structural Variants",
+          "alignment": "overlay",
+          "mouseEvents": {
+            "click": true,
+            "mouseOver": true,
+            "groupMarksByField": "sv_id"
+          },
+          "data": {
+            "url": "https://somatic-browser-test.s3.amazonaws.com/SVTYPE_SV_test_tumor_normal_with_panel.bedpe",
+            "type": "csv",
+            "separator": "\t",
+            "genomicFieldsToConvert": [
+              {
+                "chromosomeField": "chrom1",
+                "genomicFields": ["start1", "end1"]
+              },
+              {"chromosomeField": "chrom2", "genomicFields": ["start2", "end2"]}
+            ]
+          },
+          "mark": "withinLink",
+          "tracks": [
+            {
+              "dataTransform": [
+                {
+                  "type": "svType",
+                  "firstBp": {
+                    "chrField": "chrom1",
+                    "posField": "start1",
+                    "strandField": "strand1"
+                  },
+                  "secondBp": {
+                    "chrField": "chrom2",
+                    "posField": "start2",
+                    "strandField": "strand2"
+                  },
+                  "newField": "svclass"
+                },
+                {
+                  "type": "replace",
+                  "field": "svclass",
+                  "replace": [
+                    {"from": "DUP", "to": "Duplication"},
+                    {"from": "TRA", "to": "Translocation"},
+                    {"from": "DEL", "to": "Deletion"},
+                    {"from": "t2tINV", "to": "Inversion (TtT)"},
+                    {"from": "h2hINV", "to": "Inversion (HtH)"}
+                  ],
+                  "newField": "svclass"
+                },
+                {
+                  "type": "filter",
+                  "field": "sv_id",
+                  "oneOf": [""],
+                  "not": true
+                },
+                {
+                  "type": "filter",
+                  "field": "svclass",
+                  "oneOf": ["Translocation"],
+                  "not": false
+                }
+              ],
+              "x": {"field": "start1", "type": "genomic"},
+              "xe": {"field": "end2", "type": "genomic"},
+              "y": {"value": 200},
+              "ye": {"value": 250},
+              "flipY": true
+            },
+            {
+              "dataTransform": [
+                {
+                  "type": "svType",
+                  "firstBp": {
+                    "chrField": "chrom1",
+                    "posField": "start1",
+                    "strandField": "strand1"
+                  },
+                  "secondBp": {
+                    "chrField": "chrom2",
+                    "posField": "start2",
+                    "strandField": "strand2"
+                  },
+                  "newField": "svclass"
+                },
+                {
+                  "type": "replace",
+                  "field": "svclass",
+                  "replace": [
+                    {"from": "DUP", "to": "Duplication"},
+                    {"from": "TRA", "to": "Translocation"},
+                    {"from": "DEL", "to": "Deletion"},
+                    {"from": "t2tINV", "to": "Inversion (TtT)"},
+                    {"from": "h2hINV", "to": "Inversion (HtH)"}
+                  ],
+                  "newField": "svclass"
+                },
+                {
+                  "type": "filter",
+                  "field": "sv_id",
+                  "oneOf": [""],
+                  "not": true
+                },
+                {
+                  "type": "filter",
+                  "field": "svclass",
+                  "oneOf": ["Duplication"],
+                  "not": false
+                }
+              ],
+              "x": {"field": "start1", "type": "genomic"},
+              "xe": {"field": "end2", "type": "genomic"},
+              "y": {"value": 50},
+              "ye": {"value": 100},
+              "flipY": true
+            },
+            {
+              "dataTransform": [
+                {
+                  "type": "svType",
+                  "firstBp": {
+                    "chrField": "chrom1",
+                    "posField": "start1",
+                    "strandField": "strand1"
+                  },
+                  "secondBp": {
+                    "chrField": "chrom2",
+                    "posField": "start2",
+                    "strandField": "strand2"
+                  },
+                  "newField": "svclass"
+                },
+                {
+                  "type": "replace",
+                  "field": "svclass",
+                  "replace": [
+                    {"from": "DUP", "to": "Duplication"},
+                    {"from": "TRA", "to": "Translocation"},
+                    {"from": "DEL", "to": "Deletion"},
+                    {"from": "t2tINV", "to": "Inversion (TtT)"},
+                    {"from": "h2hINV", "to": "Inversion (HtH)"}
+                  ],
+                  "newField": "svclass"
+                },
+                {
+                  "type": "filter",
+                  "field": "sv_id",
+                  "oneOf": [""],
+                  "not": true
+                },
+                {
+                  "type": "filter",
+                  "field": "svclass",
+                  "oneOf": ["Deletion"],
+                  "not": false
+                }
+              ],
+              "x": {"field": "start1", "type": "genomic"},
+              "xe": {"field": "end2", "type": "genomic"},
+              "y": {"value": 50},
+              "ye": {"value": 1},
+              "flipY": true
+            },
+            {
+              "dataTransform": [
+                {
+                  "type": "svType",
+                  "firstBp": {
+                    "chrField": "chrom1",
+                    "posField": "start1",
+                    "strandField": "strand1"
+                  },
+                  "secondBp": {
+                    "chrField": "chrom2",
+                    "posField": "start2",
+                    "strandField": "strand2"
+                  },
+                  "newField": "svclass"
+                },
+                {
+                  "type": "replace",
+                  "field": "svclass",
+                  "replace": [
+                    {"from": "DUP", "to": "Duplication"},
+                    {"from": "TRA", "to": "Translocation"},
+                    {"from": "DEL", "to": "Deletion"},
+                    {"from": "t2tINV", "to": "Inversion (TtT)"},
+                    {"from": "h2hINV", "to": "Inversion (HtH)"}
+                  ],
+                  "newField": "svclass"
+                },
+                {
+                  "type": "filter",
+                  "field": "sv_id",
+                  "oneOf": [""],
+                  "not": true
+                },
+                {
+                  "type": "filter",
+                  "field": "svclass",
+                  "oneOf": ["Inversion (TtT)"],
+                  "not": false
+                }
+              ],
+              "x": {"field": "start1", "type": "genomic"},
+              "xe": {"field": "end2", "type": "genomic"},
+              "y": {"value": 150},
+              "ye": {"value": 100},
+              "flipY": true
+            },
+            {
+              "dataTransform": [
+                {
+                  "type": "svType",
+                  "firstBp": {
+                    "chrField": "chrom1",
+                    "posField": "start1",
+                    "strandField": "strand1"
+                  },
+                  "secondBp": {
+                    "chrField": "chrom2",
+                    "posField": "start2",
+                    "strandField": "strand2"
+                  },
+                  "newField": "svclass"
+                },
+                {
+                  "type": "replace",
+                  "field": "svclass",
+                  "replace": [
+                    {"from": "DUP", "to": "Duplication"},
+                    {"from": "TRA", "to": "Translocation"},
+                    {"from": "DEL", "to": "Deletion"},
+                    {"from": "t2tINV", "to": "Inversion (TtT)"},
+                    {"from": "h2hINV", "to": "Inversion (HtH)"}
+                  ],
+                  "newField": "svclass"
+                },
+                {
+                  "type": "filter",
+                  "field": "sv_id",
+                  "oneOf": [""],
+                  "not": true
+                },
+                {
+                  "type": "filter",
+                  "field": "svclass",
+                  "oneOf": ["Inversion (HtH)"],
+                  "not": false
+                }
+              ],
+              "x": {"field": "start1", "type": "genomic"},
+              "xe": {"field": "end2", "type": "genomic"},
+              "y": {"value": 150},
+              "ye": {"value": 200},
+              "flipY": true
+            }
+          ],
+          "y": {"value": 50},
+          "color": {
+            "field": "svclass",
+            "type": "nominal",
+            "legend": true,
+            "domain": [
+              "Gain",
+              "LOH",
+              "Translocation",
+              "Duplication",
+              "Deletion",
+              "Inversion (TtT)",
+              "Inversion (HtH)"
+            ],
+            "range": [
+              "#5CB6EA",
+              "#D6641E",
+              "lightgrey",
+              "#409F7A",
+              "#3275B4",
+              "#CC7DAA",
+              "#E6A01B"
+            ]
+          },
+          "stroke": {
+            "field": "svclass",
+            "type": "nominal",
+            "domain": [
+              "Translocation",
+              "Duplication",
+              "Deletion",
+              "Inversion (TtT)",
+              "Inversion (HtH)"
+            ],
+            "range": ["lightgrey", "#409F7A", "#3275B4", "#CC7DAA", "#E6A01B"]
+          },
+          "strokeWidth": {"value": 1},
+          "opacity": {"value": 0.7},
+          "tooltip": [
+            {"field": "start1", "type": "genomic"},
+            {"field": "end2", "type": "genomic"},
+            {"field": "strand1", "type": "nominal"},
+            {"field": "strand2", "type": "nominal"},
+            {"field": "svclass", "type": "nominal"},
+            {"field": "sv_id", "type": "nominal"},
+            {"field": "pe_support", "type": "nominal"}
+          ],
+          "style": {
+            "linkStyle": "elliptical",
+            "linkMinHeight": 0.7,
+            "mouseOver": {"stroke": "#242424", "strokeWidth": 1},
+            "withinLinkVerticalLines": true
+          },
+          "width": 600,
+          "height": 250
+        }
+      ]
+    }
+  ]
+}
