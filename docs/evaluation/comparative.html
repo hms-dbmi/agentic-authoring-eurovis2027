@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparative explorer — Agentic Authoring of Multiscale and Multiview Visualizations in Genomics — Supplementary Materials</title>
+  <meta name="description" content="Search, filter and compare authoring records: queries, visualizations, specifications, judge results and interaction traces.">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-nav="comparative">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">Agentic Authoring in Genomics<small>Supplementary Materials</small></a>
+      <img class="lab-logo" src="../assets/hidive-lab-logo-primary-black.svg" alt="HIDIVE Lab" width="517" height="158">
+    </div>
+    <div class="site-nav">
+      <div class="container">
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a data-nav="overview" href="./">Evaluation overview</a></li>
+            <li><a data-nav="comparative" href="comparative.html">Comparative explorer</a></li>
+            <li><a data-nav="expert" href="expert.html">Expert study explorer</a></li>
+            <li><a data-nav="replication" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb">Replication</a></li>
+            <li><a data-nav="miscellaneous" href="../miscellaneous.html">Miscellaneous</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-heading">
+        <p class="eyebrow">Evaluation Framework and Experiment Code &amp; Data</p>
+        <h1>Comparative explorer</h1>
+        <p class="lede">Filter authoring records, select up to three for a side-by-side comparison, and open any record to inspect its query, visualizations, specifications, judge results and interaction trace.</p>
+        <p id="summary" class="muted small" aria-live="polite"></p>
+      </div>
+
+      <noscript><div class="status error">The comparative explorer requires JavaScript.</div></noscript>
+
+      <div class="explorer-layout">
+        <aside class="filters card" aria-labelledby="filters-title">
+          <form id="filter-form" role="search" autocomplete="off">
+            <fieldset>
+              <legend id="filters-title">Filter records</legend>
+              <div class="filter-fields">
+                <div class="field">
+                  <label for="f-q">Search</label>
+                  <input id="f-q" name="q" type="search" placeholder="Record ID, specification or scheme">
+                </div>
+                <div class="field"><label for="f-scenario">Scenario</label><select id="f-scenario" name="scenario"><option value="">All scenarios</option></select></div>
+                <div class="field"><label for="f-scheme">Scheme</label><select id="f-scheme" name="scheme"><option value="">All schemes</option></select></div>
+                <div class="field"><label for="f-repeat">Repetition</label><select id="f-repeat" name="repeat"><option value="">All repetitions</option></select></div>
+                <div class="field"><label for="f-spec">Specification</label><select id="f-spec" name="spec"><option value="">All specifications</option></select></div>
+                <div class="field"><label for="f-level">Level</label><select id="f-level" name="level"><option value="">All levels</option></select></div>
+              </div>
+              <div class="button-row">
+                <button type="reset" class="button ghost small" id="reset-filters">Reset filters</button>
+              </div>
+            </fieldset>
+          </form>
+        </aside>
+
+        <div class="results">
+          <div id="selection-tray" class="selection-tray" hidden aria-live="polite"></div>
+
+          <section id="compare-section" class="section" hidden aria-labelledby="compare-title" tabindex="-1">
+            <div class="results-bar">
+              <h2 id="compare-title">Side-by-side comparison</h2>
+              <button type="button" class="button ghost small" id="close-compare">Hide comparison</button>
+            </div>
+            <div id="compare-root"></div>
+          </section>
+
+          <section aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Records</h2>
+            <div class="results-bar">
+              <span class="count" id="result-count" aria-live="polite"></span>
+              <div class="button-row">
+                <label class="inline-field" for="f-sort">Sort
+                  <select id="f-sort">
+                    <option value="default">Default order</option>
+                    <option value="score-desc">Score, high to low</option>
+                    <option value="score-asc">Score, low to high</option>
+                    <option value="id">Record ID</option>
+                  </select>
+                </label>
+                <label class="inline-field" for="f-pagesize">Per page
+                  <select id="f-pagesize">
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div id="results-root"></div>
+            <nav class="pagination" id="pagination" aria-label="Result pages" hidden></nav>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="record-dialog" class="record-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 id="dialog-title">Record details</h2>
+        <div class="button-row">
+          <button type="button" class="button secondary small" id="dialog-export" disabled>Export record JSON</button>
+          <button type="button" class="button ghost small" id="dialog-close" aria-label="Close record details">Close</button>
+        </div>
+      </div>
+      <nav class="dialog-toc" id="dialog-toc" aria-label="Record sections"></nav>
+      <div class="dialog-body" id="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Code: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/authoring" rel="noopener">authoring/ on GitHub</a> · Source repository: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027" rel="noopener">hms-dbmi/agentic-authoring-eurovis2027</a></p>
+      <img class="hms-logo" src="../assets/hms-logo.jpg" alt="Harvard Medical School" width="1000" height="253">
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/comparative.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miscellaneous · Agentic Authoring of Genomics Visualizations</title>
+  <meta name="description" content="Design process, formative inspection, design-rule provenance, and request construction for the agentic Gosling authoring evaluation.">
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/common.js"></script>
+</head>
+<body data-nav="miscellaneous">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Agentic Authoring in Genomics<small>Supplementary Materials</small></a>
+      <img class="lab-logo" src="assets/hidive-lab-logo-primary-black.svg" alt="HIDIVE Lab" width="517" height="158">
+    </div>
+    <div class="site-nav">
+      <div class="container">
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a data-nav="overview" href="evaluation/index.html">Evaluation overview</a></li>
+            <li><a data-nav="comparative" href="evaluation/comparative.html">Comparative explorer</a></li>
+            <li><a data-nav="expert" href="evaluation/expert.html">Expert study explorer</a></li>
+            <li><a data-nav="replication" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb">Replication</a></li>
+            <li><a data-nav="miscellaneous" href="miscellaneous.html" aria-current="page">Miscellaneous</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <h1>Miscellaneous</h1>
+      <p class="lede">Design process, formative inspection, provenance of the genomics design rules, and how the evaluation requests are structured. Methods and results of the current study are on the Evaluation Framework pages.</p>
+      <nav aria-label="On this page">
+        <a href="#design-process">Design process</a> ·
+        <a href="#formative-inspection">Formative inspection</a> ·
+        <a href="#initial-study">Initial comparative study</a> ·
+        <a href="#refinements">Refinements</a> ·
+        <a href="#requests">Request construction</a> ·
+        <a href="#design-rules">Design rules</a> ·
+        <a href="#code">Code resources</a>
+      </nav>
+    </div>
+
+    <section class="section card" id="design-process">
+      <h2>Design process</h2>
+      <p>The evaluation framework was refined through several iterations that revised the dataset, the authoring schemes, and the LLM judge. The process had three phases followed by expert feedback:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Phase</th><th>Purpose</th><th>Outcome</th></tr></thead>
+          <tbody>
+            <tr><td>v0 · Formative inspection</td><td>Inspect direct-generation outputs on reference specifications at three complexity levels and three request scenarios.</td><td>Eight quality dimensions (D1–D8) that organize the authoring schemes, design rules, and judge rubric.</td></tr>
+            <tr><td>v1 · Initial comparative study</td><td>Compare direct generation, a fixed pipeline, and iterative single- and multi-agent authoring with and without a reviewer.</td><td>Exposed weaknesses in specialist contributions and in how the rubric treated fundamental failures.</td></tr>
+            <tr><td>v2 · Refined comparative study</td><td>Re-run the six schemes after a dataset audit, with data and interaction feedback and a gated judge.</td><td>Current results: 2,700 attempts, 2,693 generated outputs.</td></tr>
+            <tr><td>Expert feedback</td><td>Ten experts assess outputs of the four agentic schemes from the refined study.</td><td>200 blinded assessments of usefulness and issues.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card" id="formative-inspection">
+      <h2>Formative inspection</h2>
+      <p>The formative inspection examined the limitations of direct generation for complex genomics visualizations. <code>gpt-5.4-2026-03-05</code> received a natural-language request, Gosling documentation, and a data catalog containing metadata, field statistics, and sample rows, and produced a complete Gosling specification in one call, with instructions to preserve catalog URLs and field names. For unarticulated and open-ended analytic requests, a simulated user prompted with the reference specification and dataset metadata answered clarification questions.</p>
+      <p>The first author manually inspected the outputs for all three requests of 45% of the specifications, comparing rendered outputs with the requests and references: for unambiguous requests, how faithfully the output reproduced the reference; for unarticulated requests, whether it was a reasonable interpretation; for open-ended analytic requests, whether it served the analytical goal. Notes were grouped into eight quality dimensions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Dimension</th><th>Recurring problems in direct generation</th></tr></thead>
+          <tbody>
+            <tr><td>D1</td><td>Mark &amp; Encoding Appropriateness</td><td>Composite genomic glyphs were fragile: gene tracks lacked directionality or exon structure, cytobands lacked centromere triangles or visibility-dependent labels, and structural-variant links used incorrect endpoint fields. The same quantity was sometimes mapped redundantly to height and color.</td></tr>
+            <tr><td>D2</td><td>Query Compliance</td><td>For intermediate and complex specifications, outputs omitted requested tracks, views, filters, or stratifications, or displayed the wrong genomic region.</td></tr>
+            <tr><td>D3</td><td>Layout &amp; Composition</td><td>Tracks intended to be overlaid appeared as separate views, related tracks were misaligned, and detail views preceded their overviews.</td></tr>
+            <tr><td>D4</td><td>Interaction &amp; Coordination</td><td>Brushes were absent or non-functional in most cases, the most consistent failure observed. Coordinated zooming and semantic zoom worked inconsistently.</td></tr>
+            <tr><td>D5</td><td>Axes &amp; Legends</td><td>Genomic axes, titles, and legends were often missing, making tracks hard to identify or locate.</td></tr>
+            <tr><td>D6</td><td>Proactive Enhancements</td><td>Added tooltips, cytobands, and gene annotations could provide context but were sometimes poorly placed, incorrectly rendered, or uninformative.</td></tr>
+            <tr><td>D7</td><td>Styling &amp; Visual Clarity</td><td>Similar colors reduced discriminability, and inconsistent colors for the same variable hindered comparison across linked views.</td></tr>
+            <tr><td>D8</td><td>Data Compliance</td><td>Incorrect field mappings and transformations produced empty or misleading tracks that could resemble encoding errors or omitted requirements.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Failures grew with complexity and shaped the authoring schemes in three ways. Many appeared only after rendering or interaction, motivating iterative authoring with rendered, data, and interaction feedback. They clustered by the knowledge needed to fix them, which became the three specialists' responsibilities: request and data (D2, D6, D8), encoding and presentation (D1, D5, D7), and coordinated views (D3, D4). Several arose between views rather than within them, motivating a reviewer of the full visualization.</p>
+    </section>
+
+    <section class="section card" id="initial-study">
+      <h2>Initial comparative study</h2>
+      <p>The initial study introduced iterative single-agent and multi-agent authoring, with and without a reviewer, and compared them with direct generation and a fixed pipeline. It used an earlier dataset version of 53 reference specifications (20 L1, 22 L2, 11 L3), crossed with three scenarios, six schemes, and three repetitions (2,862 attempts). An LLM judge rated outputs on the eight dimensions using a 1–5 scale.</p>
+      <p>Inspection of outputs and execution traces showed that the judge compressed all six schemes into a narrow score range and still gave mid-scale scores to specifications that did not compile, and that the seemingly best-performing scheme owed part of its lead to fabricated data values rather than the requested datasets. These findings guided the revisions below.</p>
+    </section>
+
+    <section class="section card" id="refinements">
+      <h2>Refinements for the current study</h2>
+      <ul>
+        <li><strong>Dataset audit.</strong> Inconsistencies among requests, data sources, and reference specifications were corrected, giving the current set of 50 specifications (18 L1, 21 L2, 11 L3) and 150 requests.</li>
+        <li><strong>Authoring feedback.</strong> The six scheme configurations were retained while their responsibilities and feedback were refined. Beyond screenshots, iterative authors receive information about rendered data and the behavior of interactions.</li>
+        <li><strong>Gated judging.</strong> The judge adopted schema (G1) and data (G2) gates so that fundamental failures cannot be offset by favorable scores on other dimensions, rates seven dimensions on a 0–2 scale, and does not see the reference specification.</li>
+        <li><strong>Models.</strong> All schemes used <code>gpt-6.1-sol</code>; the judge used <code>gpt-6-luna</code> with medium reasoning effort.</li>
+      </ul>
+    </section>
+
+    <section class="section card" id="requests">
+      <h2>Request construction</h2>
+      <p>Requests were generated by an LLM from the reference specifications and refined in a human feedback pass. Each reference specification has one request per scenario. In the released JSON files, each specification ID maps to a record with <code>query</code> (the text given to the authoring scheme), <code>task</code>, <code>datasets</code>, <code>authoring_difficulty</code> (1–3 for L1–L3), and <code>scenario</code>. S2 and S3 records also store the matching unambiguous request as <code>Q</code>; it is not shown to the authoring schemes.</p>
+      <p>Example for one L1 specification (<code>BAR_sw_1_0_s_1_0_oc</code>, task <code>SUMMARIZE</code>, dataset <code>H3K27ac-resgen.multivec</code>):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th>Request</th></tr></thead>
+          <tbody>
+            <tr><td>S1 · Unambiguous</td><td>Create a bar chart of peak values for sample 1 across the whole hg38 genome from H3K27ac-resgen.multivec.</td></tr>
+            <tr><td>S2 · Unarticulated</td><td>Show me my H3K27ac ChIP-seq data across the whole genome.</td></tr>
+            <tr><td>S3 · Open-ended analytic</td><td>Where are the H3K27ac enrichment peaks distributed across the genome?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For S2, the simulated user receives the reference specification and dataset names as private context; for S3, it receives the analytical request and dataset names only and stays open on visual choices. It answers only what is asked, in one or two sentences of domain language. S1 proceeds without clarification.</p>
+      <p>
+        <a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/authoring/src/eval/datasets/v3">v3 requests and data catalogs</a> ·
+        <a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/eval/user_proxy.py">Simulated user</a> ·
+        <a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/eval/testset.py">Reference specification lookup</a>
+      </p>
+    </section>
+
+    <section class="section card" id="design-rules">
+      <h2>Genomics design rules and provenance</h2>
+      <p>All six schemes receive the same 16 genomics design rules, organized by quality dimension. They describe default practice when a request is silent; a clear request overrides them. Each rule carries one or more source tags from the rule file:</p>
+      <ul>
+        <li><strong>inspection</strong>: from inspection by genomics visualization experts (8 rules);</li>
+        <li><strong>synthesized</strong>: synthesized from the design knowledge features of Kim, L'Yi, Gehlenborg, and Heer, “Automatic Synthesis of Visualization Design Knowledge Bases” (CHI 2026) (5 rules);</li>
+        <li><strong>corpus</strong>: inferred from those features over a specification corpus (5 rules).</li>
+      </ul>
+      <p class="muted">Two rules carry two tags, so the counts sum to more than 16. The rule file defines no rules for Data, Query, Axes &amp; Legends, or Additions.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Dimension</th><th>Rule</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td><code>ENC-1</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When displaying a quantitative signal (bigwig, vector), use a bar chart by default; area or line are fine, and rect with colour (heatmap) suits short tracks with many samples, because position along y is read most accurately, for perceptual accuracy.</td><td>inspection</td></tr>
+            <tr><td><code>ENC-2</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When displaying several samples of a multivec, give each sample its own row (`row` on the sample field) with bars by default; use area or line for sequential data, rect with colour (heatmap) for dense comparisons, and stacked bars or areas only when part-to-whole matters; do not overlay lines or points of several samples in one row, because colour alone does not separate overlapping lines while rows keep samples apart and values keep position, for accurate per-sample comparison.</td><td>inspection; corpus</td></tr>
+            <tr><td><code>ENC-3</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When displaying structural variants with a `withinLink` mark, use `style.linkStyle: &quot;elliptical&quot;` by default, because elliptical arcs make breakpoint positions easier to read with less clutter, for readable SV events.</td><td>inspection</td></tr>
+            <tr><td><code>ENC-4</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When displaying a nucleotide sequence, use semantic zoom: aggregate base composition when zoomed out and nucleotide letters when zoomed in; use separate rows per base only when per-base comparison is the task, because what can be read changes with scale, for zoom-appropriate detail.</td><td>inspection</td></tr>
+            <tr><td><code>ENC-5</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When displaying BAM data, show coverage as area or bar directly above the reads, because area or bar shows depth as magnitude and the coverage summarises the reads below it, for multi-scale context. Do not flip the reads track, because `displace` stacks reads downward, for consistent orientation.</td><td>inspection (first sentence); synthesized (second sentence)</td></tr>
+            <tr><td><code>ENC-6</code></td><td>D1 Mark &amp; Encoding Appropriateness</td><td>When a track uses both x and y as genomic axes (a contact matrix), put at most one such track in a view, because it uses both positional axes, for avoiding encoding conflicts.</td><td>synthesized</td></tr>
+            <tr><td><code>LAY-1</code></td><td>D3 Layout &amp; Composition</td><td>When adding context tracks (cytoband, gene annotation), place them first, at the top, because readers scan top to bottom and expect context first, for a natural reading flow.</td><td>synthesized</td></tr>
+            <tr><td><code>LAY-2</code></td><td>D3 Layout &amp; Composition</td><td>When organizing several tracks, group them by file type, because similar encodings sitting together are easier to compare, for reduced cognitive load.</td><td>inspection</td></tr>
+            <tr><td><code>LAY-3</code></td><td>D3 Layout &amp; Composition</td><td>When showing different loci, place them side by side (`arrangement: &quot;horizontal&quot;`), because stacking views vertically suggests the same locus, so different loci stacked can be read as one region, for unambiguous locus identity.</td><td>inspection</td></tr>
+            <tr><td><code>LAY-4</code></td><td>D3 Layout &amp; Composition</td><td>When using a circular layout, show the whole genome or whole chromosomes, not small regions, because a small region on a circle draws as a partial, misleading arc, for correct spatial representation.</td><td>corpus</td></tr>
+            <tr><td><code>LAY-5</code></td><td>D3 Layout &amp; Composition</td><td>When several views show the same data type, use the same chart type, because a change of chart type reads as a meaningful difference, for visual consistency.</td><td>corpus</td></tr>
+            <tr><td><code>STY-1</code></td><td>D7 Styling &amp; Visual Clarity</td><td>When several views colour the same variable, keep one colour per sample or category in every view and declare `domain` and `range`, because a category in a different colour reads as a different thing, for visual consistency.</td><td>inspection</td></tr>
+            <tr><td><code>STY-2</code></td><td>D7 Styling &amp; Visual Clarity</td><td>When colour encodes a nominal field, use at most about 6 categories and switch to rows beyond that, because more hues are hard to tell apart, for perceptual discriminability.</td><td>corpus</td></tr>
+            <tr><td><code>STY-3</code></td><td>D7 Styling &amp; Visual Clarity</td><td>When overlaying tracks, give the overlaid marks an opacity around 0.5–0.7, because otherwise lower layers are hidden, for visibility of every layer.</td><td>corpus</td></tr>
+            <tr><td><code>INT-1</code></td><td>D4 Interaction &amp; Coordination</td><td>When views show the same region, share a `linkingId` on the x channel (or on the view), because matching domains alone do not synchronise zoom and pan, for coordinated navigation.</td><td>synthesized</td></tr>
+            <tr><td><code>INT-2</code></td><td>D4 Interaction &amp; Coordination</td><td>When text marks span intervals (gene names, band labels, letters), add a `visibility` condition, because intervals drawn at every zoom level overplot when zoomed out, for zoom-appropriate detail.</td><td>synthesized</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/authoring/kb/genomics_kim2026.md">Rule file (genomics_kim2026.md)</a> · <a href="assets/methods.json">Machine-readable rules (methods.json)</a></p>
+    </section>
+
+    <section class="section card" id="code">
+      <h2>Code resources</h2>
+      <p>Prompts, tools, and rubrics are maintained in the code repository rather than reproduced here.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Authoring</h3>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/authoring/src/authoring/schemes">Scheme prompts and runners</a></p>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/authoring/src/authoring/kb">Knowledge base</a></p>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/eval/runner.py">Experiment runner</a></p>
+        </div>
+        <div class="card">
+          <h3>Judging</h3>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/analysis/judge_v2/prompt.py">Judge prompt</a></p>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/analysis/rubrics_v2.yaml">Rubric</a></p>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/authoring/src/analysis/judge_v2/gates.py">Schema and data gates</a></p>
+        </div>
+        <div class="card">
+          <h3>Replication and study</h3>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb">Replication notebook</a></p>
+          <p><a class="button" href="downloads/authoring-reproducibility.zip">Replication package (ZIP)</a> <a class="button" href="downloads/manuscript-reproduction.pdf">Notebook (PDF)</a></p>
+          <p><a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/revisit">Expert study runtime (reVISit)</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Source repository: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027" rel="noopener">hms-dbmi/agentic-authoring-eurovis2027</a></p>
+      <img class="hms-logo" src="assets/hms-logo.jpg" alt="Harvard Medical School" width="1000" height="253">
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function signedIn() { return request.auth != null; }
+  function admin() { return signedIn() && request.auth.token.email_verified == true && request.auth.token.email == 'YOUR_VERIFIED_ADMIN_EMAIL'; }
+
+  match /{allPaths=**} { allow read, write: if admin(); }
+
+  function ownsAssigned(file) {
+   return signedIn() && firestore.get(/databases/(default)/documents/preliminary-invites/$(file.split('_')[0])).data.studyId == 'prelim-assigned' && request.auth.uid in firestore.get(/databases/(default)/documents/preliminary-invites/$(file.split('_')[0])).data.get('allowedUids', []);
+  }
+  match /prod-prelim-assigned/configs/{file} { allow read: if signedIn(); allow write: if admin(); }
+  match /prod-prelim-assigned/_sequenceArray { allow read: if signedIn(); allow write: if admin(); }
+  match /prod-prelim-assigned/participants/{file} {
+   allow read: if admin() || ownsAssigned(file);
+   allow write: if admin() || (ownsAssigned(file) && request.resource.size < 10 * 1024 * 1024);
+  }
+  match /prod-prelim-assigned/provenance/{file} {
+   allow read, delete: if admin() || ownsAssigned(file);
+   allow create, update: if admin() || (ownsAssigned(file) && request.resource.size < 10 * 1024 * 1024);
+  }
+
+ }
+}

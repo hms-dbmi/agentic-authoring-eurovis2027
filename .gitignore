@@ -1,0 +1,16 @@
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/dist/
+**/private/
+**/.env
+**/.env.*
+!**/.env.example
+**/.firebase/
+**/experiments/
+**/artifacts/
+**/analyses/
+**/vendor/gosling-bundle.js
+**/*.pyc
+.DS_Store

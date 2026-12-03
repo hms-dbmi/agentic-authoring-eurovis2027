@@ -1,0 +1,245 @@
+{
+  "band_connection_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show segmental duplications within chr1 (both ends on chr1) at chr1:103,900,000-104,100,000 from circos-segdup-edited.txt as four stacked interval rows (first region, second region, first region, second region) of translucent green rectangles, joined by translucent green link bands between neighbouring rows, with a tooltip showing the start and end position of each interval rectangle on hover.",
+      "task": "LOOKUP",
+      "authoring_difficulty": 2,
+      "datasets": [
+        "circos-segdup-edited.txt"
+      ],
+      "scenario": "S1"
+    }
+  ],
+  "BED_DEMO_sw_0_7_s_0_7_oc_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show four stacked BED tracks on chr1:1-2,000,000, each drawing its intervals as rectangles with black outlines and titled by its BED format: BED12 from chr1_CDS_BED12.bed.gz; BED6 from chr1_CDS_BED6.bed.gz; BED6+6 from chr1_CDS_BED12.bed.gz, drawing columns 7-8 (the coding span) instead of chromStart-chromEnd; and BED12+1 from chr1_CDS_BED12+1.bed.gz.",
+      "task": "BROWSE",
+      "datasets": [
+        "chr1_CDS_BED12+1.bed.gz",
+        "chr1_CDS_BED12.bed.gz",
+        "chr1_CDS_BED6.bed.gz"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "BRUSH_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a two-panel line chart of sample 1 from H3K27ac-resgen.multivec where I can brush over an overview of chr1 to zoom into a smaller region of chr1 in the detail view below.",
+      "task": "BROWSE",
+      "datasets": [
+        "H3K27ac-resgen.multivec"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "EX_SPEC_ALIGNMENT_CHART_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a p53 sequence alignment viewer from alignment_viewer_p53.fasta.csv, alignment_viewer_p53.conservation.csv, and alignment_viewer_p53.gap.csv in two linked views: (1) a zoomable detail at positions 350-396 with gray bars whose height encodes the gap value, bars whose height and color encode the conservation score, and the aligned sequences as one row per sequence of base-colored rectangles with amino acid letters appearing when zoomed in; (2) a static overview of positions 0-396 below it with the same sequence rows, conservation bars, and gap bars, and a brush that sets the detail view's region.",
+      "task": "BROWSE",
+      "datasets": [
+        "alignment_viewer_p53.conservation.csv",
+        "alignment_viewer_p53.fasta.csv",
+        "alignment_viewer_p53.gap.csv"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "EX_SPEC_CIRCULAR_OVERVIEW_LINEAR_DETAIL_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a 3-view layout with a static circular genome overview on top showing H3K27ac bar charts for samples 1-4 in separate rows, with SV rearrangement arcs on the inner ring in distinct colors by SV type from rearrangements.bulk.1639.simple.filtered.pub, keeping only SVs with both ends on chromosomes 1, 3, 5, 6, 9, 14, or 16; and two linear bar chart detail views of the same samples in separate rows, side by side below it, using H3K27ac.multivec. Add two brushes on the circular overview: a blue one on chr5 that sets the left detail view and a red one on chr16 that sets the right detail view, with each detail view's background tinted to match its brush.",
+      "task": "SUMMARIZE",
+      "datasets": [
+        "rearrangements.bulk.1639.simple.filtered.pub",
+        "H3K27ac.multivec"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "EX_SPEC_LINKING_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Using H3K27ac.multivec, show three coordinated views of the first four samples, each stratified into separate rows in distinct colors: a static circular overview bar chart of chr1 and a linear (not static) overview bar chart of chr1 side by side, with a zoomed linear detail view of chr1:160,000,000-200,000,000 below, whose region is shown by a brush on each overview.",
+      "task": "EXPLORE",
+      "datasets": [
+        "H3K27ac.multivec"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "EX_SPEC_PILEUP_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a BAM pileup visualization for chr1:136,750-139,450 with a light gray coverage bar chart on top and individual read rectangles below, colored by structural variant type (normal reads in light gray, deletions in orange, inversions in green and blue, duplications in pink, reads with more than two mates in light blue, reads whose mate is not found on the chromosome in red, clipping in dark gray) from example_higlass.bam, with a tooltip on each read showing start position, end position, insert size, SV type, strand, number of mates, and mate IDs.",
+      "task": "BROWSE",
+      "datasets": [
+        "example_higlass.bam"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "EX_SPEC_SEQUENCE_TRACK_sw_1_2_s_1_0_oc": [
+    {
+      "query": "Show me the nucleotide sequence at chr1:3,000,000-3,000,010 as base-colored bars from sequence.hg38.multivec, with nucleotide letters appearing when zoomed in sufficiently.",
+      "task": "LOOKUP",
+      "datasets": [
+        "sequence.hg38.multivec"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "gene_annotation_single_1_s_1_0_oc": [
+    {
+      "query": "Display gene annotations from genes.hg38.beddb on chr3:52,168,000-52,890,000, with + strand genes in blue in the top row and \u2212 strand genes in red in the bottom row, showing gene body lines, exon blocks, a small marker at the downstream end of each gene, and text labels for gene names.",
+      "task": "LOOKUP",
+      "datasets": [
+        "genes.hg38.beddb"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "multi_view_circular_ideograms_m_3_sw_1_0_s_1_0_oc_oc": [
+    {
+      "query": "Show a circular stacked bar chart of the first four samples from H3K27ac-resgen.multivec on chr1 in distinct colors, with a cytoband ideogram on the inner ring made of rectangles spanning each band, colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender) and omitting centromere bands, from UCSC.HG38.Human.CytoBandIdeogram.csv.",
+      "task": "BROWSE",
+      "authoring_difficulty": 2,
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv",
+        "H3K27ac-resgen.multivec"
+      ],
+      "scenario": "S1"
+    }
+  ],
+  "OVERLAY_TRACKS_BAR_POINT_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Plot ClinVar variants on chr3 from clinvar_20200824_hg38.beddb as a lollipop plot, a point on a thin vertical stem for each variant, with a diverging y-axis centered on Uncertain_significance as baseline: Pathogenic, Pathogenic/Likely_pathogenic, and Likely_pathogenic above (orange), Uncertain_significance at center (black), and Likely_benign, Benign/Likely_benign, and Benign below (green).",
+      "task": "BROWSE",
+      "datasets": [
+        "clinvar_20200824_hg38.beddb"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "RECT_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Display a chromosome 1 ideogram using rectangles spanning each band with gray outlines from UCSC.HG38.Human.CytoBandIdeogram.csv, with Giemsa stain categories colored: gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, and gvar lavender.",
+      "task": "LOOKUP",
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "rule-mark_p_0_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show a genome-wide bar chart of H3K27ac sample 1 from H3K27ac.multivec in light gray, overlaid with dashed red horizontal rule marks at signal values 0.0001, 0.0004, and 0.0009, and dashed blue vertical rule marks at chr2, chr5, and chr10 positions.",
+      "task": "BROWSE",
+      "authoring_difficulty": 2,
+      "datasets": [
+        "H3K27ac.multivec"
+      ],
+      "scenario": "S1"
+    }
+  ],
+  "SEMANTIC_ZOOM_CYTO_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a genome-wide ideogram from UCSC.HG38.Human.CytoBandIdeogram.csv with semantic zoom: at overview level, chromosomes alternate between off-white and gray; when zoomed in, each band is colored by Giemsa stain (gneg white, gpos25 light gray, gpos50 medium gray, gpos75 dark gray, gpos100 black, gvar lavender), with red centromere triangles and band name text labels appearing at high zoom.",
+      "task": "BROWSE",
+      "datasets": [
+        "UCSC.HG38.Human.CytoBandIdeogram.csv"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "SEMANTIC_ZOOM_SEQUENCE_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Generate a stacked bar chart of nucleotide counts (A, T, G, C) from sequence.hg38.multivec with each base in a distinct color, and white nucleotide letter labels appearing on each bar when zoomed in close enough.",
+      "task": "BROWSE",
+      "datasets": [
+        "sequence.hg38.multivec"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "TRIANGLE_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Show genome-wide gene annotations from genes.hg38.beddb using right-pointing triangles in blue for + strand genes and left-pointing triangles in pink for - strand genes, each strand in its own row.",
+      "task": "BROWSE",
+      "datasets": [
+        "genes.hg38.beddb"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "VCF_INDELS_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Display insertions and deletions from somatic.indel.sorted.vcf across the whole genome as rectangles spanning each variant, stratified into separate rows by mutation type in distinct colors, with white \"REF \u2192 ALT\" text labels appearing when zoomed in, and a tooltip on hover showing position, end position, mutation type, REF and ALT alleles, and quality score.",
+      "task": "SUMMARIZE",
+      "datasets": [
+        "somatic.indel.sorted.vcf"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "VCF_POINT_MUTATIONS_sw_1_0_s_1_0_oc": [
+    {
+      "query": "Create a scatter plot of somatic point mutations from SNV_test_tumor_normal_with_panel.vcf.gz with genomic position on the x-axis, log-transformed distance to the previous mutation on the y-axis, colored by mutation subtype (C>A, C>G, C>T, T>A, T>C, T>G) in distinct colors, with a tooltip showing log-distance and genomic position on hover.",
+      "task": "SUMMARIZE",
+      "datasets": [
+        "SNV_test_tumor_normal_with_panel.vcf"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "ex_one_locus_color_cell": [
+    {
+      "query": "Create a gene annotation track from genes.hg38.beddb and bar charts of ATAC-seq insertion signal for Microglia, Oligodendrocytes, and Astrocytes from Microglia-insertions_bin100_RIPnorm-resgen.vector, Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector, and Astrocytes-insertions_bin100_RIPnorm-resgen.vector at chr12:10,140,000-10,210,000 (hg38), with each cell type in a distinct color: Microglia in amber, Oligodendrocytes in green, and Astrocytes in blue.",
+      "task": "COMPARE",
+      "datasets": [
+        "genes.hg38.beddb",
+        "Microglia-insertions_bin100_RIPnorm-resgen.vector",
+        "Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector",
+        "Astrocytes-insertions_bin100_RIPnorm-resgen.vector"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "ex_two_loci_serial_color_chr": [
+    {
+      "query": "Plot two views side by side, one at chr8:127,734,000-127,744,000 and one at chr12:10,140,000-10,210,000 (hg38), each with a gene annotation track from genes.hg38.beddb and bar charts of ATAC-seq insertion signal for Microglia, Oligodendrocytes, and Astrocytes from Microglia-insertions_bin100_RIPnorm-resgen.vector, Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector, and Astrocytes-insertions_bin100_RIPnorm-resgen.vector, with all tracks in the chr8 view in amber and all tracks in the chr12 view in blue.",
+      "task": "COMPARE",
+      "datasets": [
+        "genes.hg38.beddb",
+        "Microglia-insertions_bin100_RIPnorm-resgen.vector",
+        "Oligodendrocytes-insertions_bin100_RIPnorm-resgen.vector",
+        "Astrocytes-insertions_bin100_RIPnorm-resgen.vector"
+      ],
+      "authoring_difficulty": 2,
+      "scenario": "S1"
+    }
+  ],
+  "pathogenicity-dots-1": [
+    {
+      "query": "Display ClinVar variants at chr17:43,080,000-43,120,000 as a point mark scatter plot from clinvar.beddb, colored by clinical significance (Pathogenic in magenta, Pathogenic/Likely_pathogenic in pink, Likely_pathogenic in light pink, Uncertain_significance in gray, Likely_benign in teal, Benign/Likely_benign in green-gray, Benign in green-gray), with points piled up to avoid overlap.",
+      "task": "LOOKUP",
+      "scenario": "S1",
+      "authoring_difficulty": 2,
+      "datasets": [
+        "clinvar.beddb"
+      ]
+    }
+  ]
+}

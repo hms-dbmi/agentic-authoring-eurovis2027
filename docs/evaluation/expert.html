@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expert Study Explorer · Agentic Visualization Authoring</title>
+  <meta name="description" content="Browse expert ratings, verbatim comments and failure-dimension flags from the expert study of agentic visualization authoring.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Expert-explorer-specific styles. Shared layout comes from site.css. */
+    /* Chrome tokens map to the HIDIVE brand palette defined in site.css. */
+    .xp {
+      --xp-ink: var(--brand-darkslate);
+      --xp-accent: var(--brand-crimson);
+      --xp-accent-soft: rgba(165, 29, 48, 0.06);
+      --xp-fine: var(--brand-teal);
+      --xp-fine-soft: rgba(2, 171, 152, 0.1);
+      --xp-line: var(--brand-lightslate);
+      --xp-line-soft: rgba(186, 193, 197, 0.5);
+      --xp-muted: var(--brand-goodslate);
+      --xp-warn: #8a4b00;
+      --xp-warn-soft: #fff4e0;
+      --xp-err: var(--brand-crimson);
+      --xp-err-soft: #fbeff0;
+      color: var(--xp-ink);
+    }
+    .xp-skip { position: absolute; left: -9999px; top: 0; }
+    .xp-skip:focus { left: 1rem; top: 1rem; z-index: 100; background: #fff; padding: .5rem .75rem; border: 2px solid var(--xp-accent); }
+    .xp :focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 2px; }
+    .xp-intro { max-width: 70ch; color: var(--xp-muted); font-size: 1.05rem; }
+    .xp-method { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) { .xp-method.has-shot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .xp-method figure { margin: 0; }
+    .xp-method img { max-width: 100%; height: auto; border: 1px solid var(--xp-line); border-radius: 3px; }
+    .xp-method figcaption { font-size: .85rem; color: var(--xp-muted); margin-top: .4rem; }
+    .xp-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .75rem 0 1rem; padding: 0; }
+    .xp-facts div { display: flex; gap: .4rem; align-items: baseline; }
+    .xp-facts dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--xp-muted); }
+    .xp-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--brand-black); }
+
+    .xp-filters { border: 1px solid var(--xp-line); border-radius: 4px; padding: 1.25rem; margin: 1.75rem 0 1.25rem; background: #fff; }
+    .xp-filters legend { font-weight: 600; padding: 0; color: var(--brand-black); }
+    .xp-filter-grid { display: grid; gap: .85rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); }
+    .xp-field { display: flex; flex-direction: column; gap: .3rem; font-size: .9rem; min-width: 0; }
+    .xp-field label { font-weight: 600; font-size: .82rem; color: var(--xp-muted); }
+    .xp-field select, .xp-field input {
+      font: inherit; padding: .4rem .55rem; border: 1px solid var(--brand-slate); border-radius: 3px; background: #fff; color: inherit; min-height: 2.25rem; min-width: 0; max-width: 100%;
+    }
+    .xp-field select:hover, .xp-field input:hover { border-color: var(--brand-goodslate); }
+    .xp-field select:focus-visible, .xp-field input:focus-visible { border-color: var(--xp-accent); outline-offset: 1px; }
+    .xp-field.xp-search { grid-column: 1 / -1; }
+    @media (min-width: 700px) { .xp-field.xp-search { grid-column: span 2; } }
+    .xp-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1rem; }
+    .xp-btn {
+      font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; border-radius: 3px; padding: .4rem .85rem; min-height: 2.25rem;
+      border: 1px solid var(--xp-line); background: #fff; color: var(--xp-ink);
+    }
+    .xp-btn:hover { background: var(--brand-parchment); border-color: var(--brand-goodslate); color: var(--brand-black); }
+    .xp-btn.primary { background: var(--xp-accent); border-color: var(--xp-accent); color: #fff; }
+    .xp-btn.primary:hover { background: var(--brand-darkslate); border-color: var(--brand-darkslate); color: #fff; }
+    .xp-btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .xp-btn[disabled]:hover { background: #fff; border-color: var(--xp-line); color: var(--xp-ink); }
+    .xp-btn.primary[disabled]:hover { background: var(--xp-accent); border-color: var(--xp-accent); color: #fff; }
+
+    .xp-status { padding: .85rem 1rem; border-radius: 4px; border: 1px solid var(--xp-line); margin: 1rem 0; background: #fff; }
+    .xp-status[hidden] { display: none; }
+    .xp-status.is-error { border-color: var(--xp-err); background: var(--xp-err-soft); color: var(--xp-err); }
+    .xp-status.is-loading { background: #fff; color: var(--xp-muted); }
+    .xp-status p { margin: 0 0 .5rem; }
+    .xp-status p:last-child { margin-bottom: 0; }
+
+    .xp-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 1100px) {
+      .xp-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+      .xp-detail { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+    }
+    .xp-layout > section { min-width: 0; }
+    .xp-count { font-variant-numeric: tabular-nums; margin: 0 0 .6rem; color: var(--xp-muted); font-size: .92rem; }
+    .xp-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .xp-table caption { text-align: left; font-weight: 600; padding: .7rem .8rem .5rem; color: var(--brand-black); }
+    .table-wrap .xp-table th, .table-wrap .xp-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--xp-line-soft); text-align: left; vertical-align: top; }
+    .table-wrap .xp-table thead th { background: var(--brand-parchment); color: var(--xp-muted); font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; border-bottom: 1px solid var(--xp-line); }
+    .table-wrap .xp-table td.num { font-variant-numeric: tabular-nums; text-align: center; }
+    .xp-table tbody tr.is-selected { background: var(--xp-accent-soft); box-shadow: inset 3px 0 0 var(--xp-accent); }
+    .xp-table .xp-comment-cell { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .xp-rowbtn { font: inherit; font-weight: 600; color: var(--xp-accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-align: left; overflow-wrap: anywhere; }
+    .xp-rowbtn:hover { color: var(--brand-darkslate); text-decoration-thickness: 2px; }
+    .xp-pager { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .9rem; }
+    .xp-pager .xp-pageinfo { font-variant-numeric: tabular-nums; color: var(--xp-muted); font-size: .9rem; }
+
+    .xp-badge { display: inline-block; font-size: .74rem; font-weight: 600; padding: .1rem .45rem; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; line-height: 1.4; }
+    .xp-badge.anchor { color: var(--xp-warn); background: var(--xp-warn-soft); border-style: dashed; }
+    .xp-badge.flag-wrong { color: var(--xp-err); background: var(--xp-err-soft); }
+    .xp-badge.flag-fine { color: var(--brand-darkslate); background: var(--xp-fine-soft); border-color: var(--xp-fine); }
+    .xp-badge.flag-cannot { color: var(--xp-muted); background: var(--brand-parchment); border-color: var(--brand-slate); }
+    .xp-badge.flag-other { color: var(--xp-ink); background: #fff; border-color: var(--brand-goodslate); }
+    .xp-badges { display: flex; flex-wrap: wrap; gap: .25rem; }
+
+    .xp-detail { border: 1px solid var(--xp-line); border-radius: 4px; padding: 1.25rem 1.35rem; background: #fff; min-width: 0; }
+    .xp-detail h2 { margin-top: 0; font-size: 1.2rem; padding-bottom: .5rem; border-bottom: 1px solid var(--xp-line); }
+    .xp-detail h3 { font-size: .98rem; margin: 1.4rem 0 .5rem; }
+    .xp-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem .9rem; margin: 0; font-size: .92rem; }
+    .xp-kv dt { color: var(--xp-muted); font-weight: 600; }
+    .xp-kv dd { margin: 0; overflow-wrap: anywhere; }
+    .xp-rating { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--brand-black); }
+    .xp-rating small { font-size: .85rem; font-weight: 400; color: var(--xp-muted); }
+    .xp-quote { margin: 0; padding: .8rem 1rem; border-left: 3px solid var(--xp-accent); background: var(--brand-parchment); white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+    .xp-empty-note { color: var(--xp-muted); font-style: italic; }
+    .xp-flags { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .xp-flags th, .xp-flags td { padding: .35rem .45rem; border-bottom: 1px solid var(--xp-line-soft); text-align: left; }
+    .xp-flags th { color: var(--xp-muted); font-weight: 600; }
+    .xp-figure { margin: 0; }
+    .xp-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--xp-line); background: #fff; }
+    .xp-figure figcaption { font-size: .85rem; margin-top: .4rem; color: var(--xp-muted); }
+    .xp-placeholder { border: 1px dashed var(--brand-slate); border-radius: 3px; padding: 1.25rem; text-align: center; color: var(--xp-muted); background: var(--brand-parchment); }
+    .xp details { border: 1px solid var(--xp-line); border-radius: 3px; margin: .5rem 0; background: #fff; }
+    .xp details > summary { cursor: pointer; padding: .5rem .7rem; font-weight: 600; }
+    .xp details > summary:hover { background: var(--brand-parchment); }
+    .xp details[open] > summary { border-bottom: 1px solid var(--xp-line); }
+    .xp details > .xp-detail-body { padding: .55rem .7rem; min-width: 0; }
+    .xp-code { margin: 0; max-height: 28rem; overflow: auto; white-space: pre; font-size: .8rem; line-height: 1.5; background: var(--brand-darkslate); color: var(--brand-parchment); padding: .75rem .85rem; border-radius: 3px; tab-size: 2; }
+    .xp-code.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .xp-detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+    .xp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (prefers-reduced-motion: no-preference) { .xp-table tbody tr { transition: background-color .15s; } }
+    @media print { .xp-filters, .xp-pager, .xp-detail-actions, .site-header nav { display: none; } .xp-detail { position: static; max-height: none; } }
+  </style>
+</head>
+<body class="xp" data-nav="expert">
+  <a class="xp-skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">Agentic Authoring in Genomics<small>Supplementary Materials</small></a>
+      <img class="lab-logo" src="../assets/hidive-lab-logo-primary-black.svg" alt="HIDIVE Lab" width="517" height="158">
+    </div>
+    <div class="site-nav">
+      <div class="container">
+        <nav aria-label="Main">
+          <ul class="nav-links">
+            <li><a data-nav="overview" href="./">Evaluation overview</a></li>
+            <li><a data-nav="comparative" href="comparative.html">Comparative explorer</a></li>
+            <li><a data-nav="expert" href="expert.html" aria-current="page">Expert study explorer</a></li>
+            <li><a data-nav="replication" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb">Replication</a></li>
+            <li><a data-nav="miscellaneous" href="../miscellaneous.html">Miscellaneous</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <div class="page-heading">
+      <p class="muted"><a href="index.html">Evaluation</a> / Expert study</p>
+      <h1>Expert Study Explorer</h1>
+      <p class="xp-intro">
+        Every expert-study response: the usefulness rating, the expert's verbatim comment and any failure dimensions (D1–D8) they flagged.
+        Anchor stimuli are labelled.
+      </p>
+    </div>
+
+    <section class="card" aria-labelledby="method-title" id="method">
+      <h2 id="method-title">Study method</h2>
+      <div class="xp-method" id="method-body">
+        <div id="method-text">
+          <div id="method-desc"><p class="muted">Method details load with the study index.</p></div>
+          <dl class="xp-facts" id="method-facts" hidden></dl>
+          <p id="method-links">
+            See the <a href="index.html">evaluation overview</a> for the study design. The
+            <a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/revisit" rel="noopener">reVISit study code</a>
+            contains the survey the experts used. The analyses in the paper can be reproduced with the
+            <a href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/blob/main/replication/manuscript-reproduction.ipynb" rel="noopener">replication notebook</a>.
+          </p>
+        </div>
+        <figure id="method-shot" hidden></figure>
+      </div>
+    </section>
+
+    <form class="xp-filters" id="filters" role="search" aria-describedby="filters-help" hidden>
+      <fieldset style="border:0;padding:0;margin:0;min-width:0">
+        <legend>Filter responses</legend>
+        <p id="filters-help" class="muted" style="margin:.25rem 0 .75rem;font-size:.9rem">Filters apply as you change them, and all active filters must match. Search looks in record IDs, spec IDs and comment text.</p>
+        <div class="xp-filter-grid">
+          <div class="xp-field"><label for="f-expert">Expert</label><select id="f-expert" name="expert"><option value="">All experts</option></select></div>
+          <div class="xp-field"><label for="f-scheme">Condition / scheme</label><select id="f-scheme" name="scheme"><option value="">All conditions</option></select></div>
+          <div class="xp-field"><label for="f-scenario">Scenario</label><select id="f-scenario" name="scenario"><option value="">All scenarios</option></select></div>
+          <div class="xp-field"><label for="f-rating">Usefulness rating</label><select id="f-rating" name="rating"><option value="">Any rating</option></select></div>
+          <div class="xp-field"><label for="f-anchor">Anchor stimuli</label>
+            <select id="f-anchor" name="anchor">
+              <option value="">Include anchors</option>
+              <option value="exclude">Exclude anchors</option>
+              <option value="only">Anchors only</option>
+            </select>
+          </div>
+          <div class="xp-field"><label for="f-dim">Failure dimension</label><select id="f-dim" name="dim"><option value="">Any dimension</option></select></div>
+          <div class="xp-field"><label for="f-dimval">Dimension response</label>
+            <select id="f-dimval" name="dimval">
+              <option value="wrong">Marked wrong</option>
+              <option value="looks_fine">Looks fine</option>
+              <option value="cannot_assess">Cannot assess</option>
+              <option value="*">Any recorded response</option>
+            </select>
+          </div>
+          <div class="xp-field xp-search"><label for="f-search">Search</label><input id="f-search" name="q" type="search" autocomplete="off" placeholder="e.g. legend, axis, S2…"></div>
+        </div>
+        <div class="xp-filter-actions">
+          <button type="reset" class="xp-btn" id="f-reset">Reset filters</button>
+          <span class="muted" style="font-size:.9rem">The dimension response applies only when a failure dimension is selected.</span>
+        </div>
+      </fieldset>
+    </form>
+
+    <div id="index-status" class="xp-status is-loading" role="status" aria-live="polite">
+      <p>Loading expert-study index…</p>
+    </div>
+
+    <div class="xp-layout" id="explorer" hidden>
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" class="xp-sr">Responses</h2>
+        <p class="xp-count" id="result-count" role="status" aria-live="polite"></p>
+        <div id="no-results" class="xp-status" hidden>
+          <p><strong>No responses match these filters.</strong></p>
+          <p><button type="button" class="xp-btn" id="no-results-reset">Reset filters</button></p>
+        </div>
+        <div class="table-wrap" id="results-wrap">
+          <table class="xp-table" id="results">
+            <caption id="results-caption">Expert responses</caption>
+            <thead>
+              <tr>
+                <th scope="col">Record</th>
+                <th scope="col">Expert</th>
+                <th scope="col">Condition</th>
+                <th scope="col">Scen.</th>
+                <th scope="col">Rating</th>
+                <th scope="col">Flags</th>
+                <th scope="col">Comment</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <nav class="xp-pager" aria-label="Results pages" id="pager">
+          <button type="button" class="xp-btn" id="pg-first">First</button>
+          <button type="button" class="xp-btn" id="pg-prev">Previous</button>
+          <span class="xp-pageinfo" id="pg-info" aria-live="polite"></span>
+          <button type="button" class="xp-btn" id="pg-next">Next</button>
+          <button type="button" class="xp-btn" id="pg-last">Last</button>
+          <label class="xp-field" style="flex-direction:row;align-items:center;gap:.4rem;margin-left:auto">
+            <span>Per page</span>
+            <select id="pg-size"><option>10</option><option selected>25</option><option>50</option><option>100</option></select>
+          </label>
+        </nav>
+      </section>
+
+      <section class="xp-detail" id="detail" aria-labelledby="detail-title">
+        <h2 id="detail-title" tabindex="-1">Selected response</h2>
+        <div id="detail-body">
+          <p class="xp-empty-note">Select a response in the table to see the verbatim comment, rating, failure-dimension flags, rendered stimulus and its specification.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Code: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027/tree/main/authoring" rel="noopener">authoring/ on GitHub</a> · Source repository: <a class="ext" href="https://github.com/hms-dbmi/agentic-authoring-eurovis2027" rel="noopener">hms-dbmi/agentic-authoring-eurovis2027</a></p>
+      <img class="hms-logo" src="../assets/hms-logo.jpg" alt="Harvard Medical School" width="1000" height="253">
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/common.js"></script>
+  <script src="../assets/expert.js" defer></script>
+</body>
+</html>

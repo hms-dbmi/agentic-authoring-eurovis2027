@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn() { return request.auth != null; }
+  function admin() { return signedIn() && request.auth.token.email_verified == true && request.auth.token.email == 'YOUR_VERIFIED_ADMIN_EMAIL'; }
+  match /user-management/{document} { allow read: if true; allow write: if admin(); }
+
+  match /preliminary-invites/{token} {
+   allow get: if signedIn();
+   allow list, create, delete: if admin();
+   allow update: if admin() || (signedIn()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['allowedUids'])
+    && request.resource.data.allowedUids is list
+    && request.resource.data.allowedUids.toSet().hasAll(resource.data.get('allowedUids', []))
+    && request.resource.data.allowedUids.toSet().difference(resource.data.get('allowedUids', []).toSet()).hasOnly([request.auth.uid]));
+  }
+
+  match /prod-prelim-assigned/{document} { allow read: if signedIn(); allow write: if admin(); }
+  match /prod-prelim-assigned/sequenceAssignment/sequenceAssignment/{participantId} {
+   function invited() { return signedIn() && get(/databases/$(database)/documents/preliminary-invites/$(participantId)).data.studyId == 'prelim-assigned' && request.auth.uid in get(/databases/$(database)/documents/preliminary-invites/$(participantId)).data.get('allowedUids', []); }
+   allow get: if admin() || invited();
+   allow list: if admin();
+   allow create: if invited() && request.resource.data.ownerUid == request.auth.uid
+    && request.resource.data.participantId == participantId
+    && request.resource.data.conditions == get(/databases/$(database)/documents/preliminary-invites/$(participantId)).data.conditions;
+   allow update: if admin() || (invited()
+    && request.resource.data.ownerUid == resource.data.ownerUid
+    && request.resource.data.participantId == resource.data.participantId
+    && request.resource.data.conditions == resource.data.conditions);
+   allow delete: if admin();
+  }
+
+  match /prod-prelim-assigned-responses/{participantId} {
+   function invited() { return signedIn() && get(/databases/$(database)/documents/preliminary-invites/$(participantId)).data.studyId == 'prelim-assigned' && request.auth.uid in get(/databases/$(database)/documents/preliminary-invites/$(participantId)).data.get('allowedUids', []); }
+   allow get: if admin() || invited();
+   allow list, delete: if admin();
+   allow create, update: if admin() || (invited() && request.resource.data.keys().hasOnly(['answers', 'updatedAt', 'legacyBaseline', 'legacyGeneration']));
+  }
+
+ }
+}
